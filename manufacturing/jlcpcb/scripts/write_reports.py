@@ -71,7 +71,7 @@ def write(res, summary, live, stamp, sim, qty, board):
         fam = sorted({fps[r]["fp"].split(":")[1] for r in l["refs"]})
         rows.append((refs(l), "; ".join(sorted({fps[r]["value"] for r in l["refs"]})), ", ".join(fam),
                      f'{l["mpn"]} ({l["mfr"]})', l["lcsc"], d.get("package", ""),
-                     {"jlcpcb": "in BOM", "subst": "PROPOSED SUBSTITUTION"}[l["mode"]]))
+                     {"jlcpcb": "in BOM", "subst": "in BOM (approved substitution)"}[l["mode"]]))
     s += [md_table(["Designators", "Value on the board", "KiCad footprint", "Part placed", "JLCPCB #",
                     "JLCPCB package", "Status"], rows), "",
           "## Not in the BOM, and why", ""]
@@ -139,7 +139,7 @@ def write(res, summary, live, stamp, sim, qty, board):
               "![top](overlay_top.png)", "", "![bottom](overlay_bottom.png)", ""]
         rows = []
         for r in report:
-            sref = sim["with_substitutions"].get(r["ref"])
+            sref = sim["order"].get(r["ref"])
             if not sref:
                 continue
             f = fps[r["ref"]]
@@ -196,8 +196,8 @@ def write(res, summary, live, stamp, sim, qty, board):
           "`smtWeld` = machine-placed and reflowed; `manualWeld` = through-hole, hand-soldered by JLCPCB.",
           "JLCPCB's page shows no maker for the three tantalum codes (C7194, C7193, C6880185); Kyocera AVX is from LCSC's",
           "listing and the part-number series (TAJ, TCJ).", "",
-          "## Proposed substitutions (NOT in `jlcpcb_bom.csv`; only in `jlcpcb_bom_with_substitutions.csv`)", "",
-          "Each needs the owner's approval. Until approved, the part is on the customer-install list.", "",
+          "## Approved substitutions (in the BOM)", "",
+          "The owner approved these three on 2026-12-02. They are placed by JLCPCB like every other part.", "",
           md_table(hdr, [row(l, l["lcsc"]) for l in sourcing.LINES if l["mode"] == "subst"]), "",
           "Stock of the exact parts they stand in for:", "",
           md_table(["Designators", "Exact part", "JLCPCB #", "Stock", "Class"],
@@ -213,17 +213,17 @@ def write(res, summary, live, stamp, sim, qty, board):
                     for l in sourcing.LINES if l["mode"] == "customer"]), ""]
     cls = {}
     for l in sourcing.LINES:
-        if l["mode"] == "jlcpcb":
+        if l["mode"] != "customer":
             cls.setdefault(live.get(l["lcsc"], {}).get("library_class", "?"), set()).add(l["lcsc"])
     low = sorted(((live.get(l["lcsc"], {}).get("stock") or 0, refs(l), l["mpn"], l["lcsc"], l["mode"])
                   for l in sourcing.LINES if l["mode"] != "customer"))[:8]
     a += ["## Lowest stock among the placed parts", "",
           md_table(["Stock", "Designators", "Part", "JLCPCB #", "In"],
-                   [(s_, r_, m_, c_, "strict BOM" if mo == "jlcpcb" else "substitution") for s_, r_, m_, c_, mo in low]), "",
+                   [(s_, r_, m_, c_, "exact / meets specification" if mo == "jlcpcb" else "approved substitution") for s_, r_, m_, c_, mo in low]), "",
           "## Other listings checked", "",
           md_table(["JLCPCB #", "What", "Part number on the page", "Stock", "Class"],
                    [(c_, w_, live.get(c_, {}).get("mpn", "not found"), live.get(c_, {}).get("stock", "-"),
                      live.get(c_, {}).get("library_class", "-")) for c_, w_ in getattr(sourcing, "ALSO_CHECK", {}).items()]), ""]
-    a += ["## Part types by class (strict BOM)", "",
+    a += ["## Part types by class", "",
           md_table(["Class", "Part types"], [(k, len(v)) for k, v in sorted(cls.items())]), ""]
     open(os.path.join(ROOT, "component_sourcing", "component_availability.md"), "w", encoding="utf-8").write("\n".join(a))

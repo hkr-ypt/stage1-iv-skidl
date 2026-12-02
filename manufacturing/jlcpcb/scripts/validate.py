@@ -35,7 +35,7 @@ import kicad_board  # noqa: E402
 import sourcing  # noqa: E402
 import gen_bom_cpl  # noqa: E402
 
-VARIANTS = (("strict", "", ("jlcpcb",)), ("with_substitutions", "_with_substitutions", ("jlcpcb", "subst")))
+VARIANTS = (("order", "_with_substitutions", ("jlcpcb", "subst")),)
 PAD_TOL = 0.45      # mm: library land patterns differ; pad centres must still coincide
 POLAR_PREFIX = ("D", "LED", "C")
 
@@ -292,7 +292,7 @@ def main(argv) -> int:
     if "--live" in argv:
         live, stamp = live_parts(res, qty)
         sim = simulate(res, board, cache)
-        overlay(board, sim["with_substitutions"], os.path.join(ROOT, "cpl", "overlay"))
+        overlay(board, sim["order"], os.path.join(ROOT, "cpl", "overlay"))
     if "--no-reports" not in argv:
         import write_reports
         write_reports.write(res, summary, live, stamp, sim, qty, board)

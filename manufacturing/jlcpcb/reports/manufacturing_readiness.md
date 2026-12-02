@@ -7,15 +7,24 @@ jlcpcb.com/capabilities and the help centre on that date.
 ## Verdict
 
 **The design is ready to order** as a PCB plus partial assembly: JLCPCB
-fabricates the board and fits 108 of the 123 components (111 with the three
-proposed substitutions). It is **not** a board that arrives complete: 15
-parts (12 with substitutions) are fitted by the customer, because their
-exact parts are out of stock at JLCPCB, are not in its library, or are
-fitted after the wash. Before paying, the conditions the design documents
-attach to ordering must be met: the jack chosen from a drawing and the
-customer-fitted parts confirmed purchasable (`unresolved_issues.md` §1). No fabrication rule blocks the order. Two items are marginal
-against JLCPCB's stated limits and are accepted with a mitigation (A.2).
-The decisions left to the owner are in `order_configuration.md` §0.
+fabricates the board and fits 111 of the 123 components. It is **not** a
+board that arrives complete: 12 positions are fitted by the customer,
+because their exact parts are out of stock at JLCPCB, are not in its
+library, or are fitted after the wash. No fabrication rule blocks the
+order. Two items are marginal against JLCPCB's stated limits and are
+accepted with a mitigation (A.2).
+
+Status of what the design documents made a condition of ordering
+(update of 2026-12-02, second pass):
+
+| Condition | Status |
+|---|---|
+| The three substitutions (U3, D7, Y1) | Approved by the owner; there is one BOM/CPL pair |
+| The J4-J7 jack chosen from a drawing | **Met**: Hirschmann T&M BU 10 (930147000), read from the maker's drawing and instruction; fits the 6.1 mm hole and the 10.16 mm pad with no washers (`procurement/component_sourcing_report.md`, `procurement/procurement_validation.md` check 8) |
+| The customer-fitted parts confirmed purchasable | **Met for stock, open for three prices**: all seven parts were in stock at an authorized distributor on 2026-12-02. R30 is in stock only under its reel packaging code (same resistor). Mouser's prices for R10, R30 and F1/F2 could not be read by script (`procurement/parts_to_order.xlsx`) |
+
+What the owner still decides or confirms before paying is listed in
+`order_configuration.md` §0 and `unresolved_issues.md` §1.
 
 ## What was run
 
@@ -93,6 +102,19 @@ Not run: the `--autoplace` bootstrap and the fault-injection script
 | LeadFree HASL | Uneven on 0.5 mm-pitch and 0.65 mm-pitch pads; JLCPCB itself steers users away from it. Rejected |
 | **ENIG** | Flat, solderable after storage, washing and baking, inert on bare pads and contact surfaces, no HASL flux on the bare board. **Selected** |
 
+**Gold thickness.** JLCPCB's ENIG is nickel of about 3-6 µm under immersion
+gold of 1 or 2 microinches (0.025 or 0.05 µm); the page pre-selects 1 U".
+**2 U" is recommended**: 1 U" is below the minimum of every edition of
+IPC-4552 (0.05 µm, later 0.04 µm) and thinner than anything in the plating
+supplier's study that found thin gold porous; on this board about a dozen
+pad groups pass two reflow cycles bare and are soldered or clamped by hand
+after storage, which is the case gold thickness exists for. Neither penalty
+of thicker gold applies at 2 U" (half of IPC's 0.10 µm ceiling against
+nickel corrosion; 0.2-0.7 % gold by weight in the joints against the 3 %
+embrittlement threshold). Its price is not published, and that the page
+accepts it together with Standard assembly could not be tried; the ordering
+guide (§3) gives the comparison in full and the fallback.
+
 ## C. Cleaning and contamination
 
 **Sensitive nodes** (from the design documents and the netlist): U7's inputs
@@ -102,33 +124,42 @@ pins of U6 and U7, including the empty R14 pads; U5's current-limit node
 DAC_ARM (R37 100 kΩ, C48); VREF_2V5; U3's summing nodes. The bring-up
 checklist makes flux removal and a dry bake mandatory.
 
-**What JLCPCB offers** (official statements):
+**What JLCPCB offers** (official statements; second pass of 2026-12-02):
 
 | Service | Status |
 |---|---|
-| Default process | No-clean paste; "by default we do not wash the boards"; a thin, slightly tacky residue is considered acceptable |
-| Board cleaning | Offered: a "Board Cleaning" choice among the PCBA advanced options, priced about USD 0.16 per board in JLCPCB's fee list; the terms add "contact Support after placing your order" for strict requirements |
-| Method, chemistry, drying, cleanliness level | **Not published.** Whether it is ultrasonic is not stated |
+| Default process | No-clean paste; "by default we do not wash the boards"; a thin, slightly tacky residue from the hand soldering is considered acceptable |
+| Board Cleaning | Three choices: "Dry-ice cleaning" (about USD 0.16 per piece), "Solvent-based cleaning" (about USD 0.25 per piece), "Caution for Special Parts" (with a remark box); one more day. Described by JLCPCB as a service for boards with "strict appearance requirements" |
+| Method parameters, solvent, rinse, drying, ESD control, cleanliness level | **Not published** for either process |
+| Whether the three choices combine | Almost certainly not: the quote page draws every advanced option as one single-choice list |
 | Cleaning inside "Conformal Coating" | Same cleaning, followed by coating: not wanted here |
 | Ionic-contamination test or cleanliness certificate | None found |
 
-**Compatibility of the fitted parts with washing:**
+**Compatibility of the parts with cleaning** (makers' documents; detail and
+sources in `procurement/cleaning_method_assessment.md` and
+`procurement/post_pcba_cleaning_sop.md`):
 
 | Part | Finding | Consequence |
 |---|---|---|
-| SW1 Omron B3F-1000 | Maker's data sheet: "Washing: Not possible" | Not fitted by JLCPCB; you fit it after cleaning. The sealed B3W-1000 (C469122) has 1 piece in stock |
-| Y1, Y2 HC-49S crystals | Quartz crystals are commonly excluded from ultrasonic cleaning by their makers (general practice; the two parts' data sheets were not checked for it) | The remark forbids ultrasonic cleaning |
-| J1 screw terminal | Open cavities hold liquid; the checklist fits it after the wash | Not fitted by JLCPCB; you fit it after cleaning |
-| J3 USB-C | Open cavities hold liquid; the checklist fits it before the wash | Fitted by JLCPCB (its 20 fine-pitch joints are the hardest on the board); the remark asks for full drying; flush and bake on arrival if residue is visible |
-| C17/C18 polymer tantalum | Moisture-sensitive (MSL 3); maker allows only a 40 °C dry | A wash followed by a moderate bake is fine; no hot bake (remark item 4) |
-| U5, U6, U7, F1, F2, R10, R30 | Sealed or solid parts | No restriction; all but U5 are fitted after JLCPCB's wash anyway |
-| SMD electrolytics, ICs, passives | Ordinary washable SMD parts | Baking after the wash removes water from under the LQFP and SSOP bodies |
+| SW1 Omron B3F-1000 | "Standard Switches are not sealed, and cannot be washed" | Not fitted by JLCPCB; you fit it after the wash |
+| Y1, Y2 HC-49S crystals | Hermetic. Neither maker's data sheet has a cleaning rule; the general rule for quartz crystals is no ultrasonic cleaning and no shock | No ultrasonic, by anyone; the dry-ice jet kept off them |
+| J1 screw terminal | Open cavities hold liquid; the checklist fits it after the wash | Not fitted by JLCPCB |
+| J3 USB-C | Open shell, no sealing stated; fitted by JLCPCB | No liquid cleaning at JLCPCB; kept dry in your wash |
+| C5-C8 aluminium electrolytics, LED1 | Makers allow alcohol only, for limited times; halogenated solvents damage electrolytics | No unnamed solvent; your wash uses isopropyl alcohol, under five minutes |
+| C17/C18 polymer tantalum | "compatible with most PCB board cleaning systems". MSL 3: unsoldered parts are dried at 40 °C only. Soldered, the part is rated for 125 °C | No restriction on cleaning or on drying the finished board. The 40 °C figure binds JLCPCB before reflow only. (The first issue of this report read it as a limit on the bake: corrected) |
+| F1, F2 | "Avoid contact of PTC device with chemical solvent" (Bel) | Fitted after your wash |
+| R30 | Lacquer "not resistant to aggressive fluxes and cleaning solvents"; tested with isopropyl alcohol | Rosin flux and alcohol only |
+| U6, U7, R10 | No restriction found (R10: no statement) | Fitted before your wash |
 
-**Recommendation.** Order "Board Cleaning: Yes" with remark item 1 (both
-sides, rinse, full dry, no ultrasonic). Treat it as the first clean. After
-fitting your own parts, clean again with IPA (or the cleaner for your flux),
-rinse, bake 1 h at 60-70 °C, and verify with the checklist's own resistance
-readings on DAC_ARM and DAC_VREF before power.
+**Recommendation** (decision C1 of the ordering guide). The clean that
+matters is the owner's: U6, U7, R10 and R30, at the highest-impedance
+nodes, are soldered after delivery. JLCPCB's cleaning is undocumented, so
+the default is **Board Cleaning: No**, with the Assembly remark saying so;
+**"Caution for Special Parts"**, restricted by its remark to dry ice and
+naming Y1 and Y2, only after JLCPCB has confirmed four points in writing.
+Never the solvent option. The owner's procedure (inspection, alcohol wash
+of the analog section, 65 °C for an hour, local cleaning after the last
+parts, resistance checks) is `procurement/post_pcba_cleaning_sop.md`.
 
 ## D. Soldering and component-specific assembly
 
@@ -136,19 +167,19 @@ readings on DAC_ARM and DAC_VREF before power.
 |---|---|---|---|
 | U9 LQFP-64, 0.5 mm pitch | bridges | Yes, standard SMT | JLCPCB; AOI; optional flying probe |
 | U2, U4 VSSOP-8, U8 SSOP-28, 0.65 mm | bridges | Yes | JLCPCB |
-| C17, C18 polymer tantalum | reflow only, MSL 3, 260 °C max | Yes (machine-placed, MSL 3 in JLCPCB's data) | JLCPCB; remark item 4; standard paste |
+| C17, C18 polymer tantalum | reflow only, MSL 3, 260 °C max | Yes (machine-placed, MSL 3 in JLCPCB's data) | JLCPCB; remark item 3; standard paste |
 | C5-C8 SMD electrolytics, C1, C2, C29 tantalum | polarity | Yes | JLCPCB; rotation per part from JLCPCB's library, polarity confirmed from the library's own polarity marks |
 | D1-D9, LED1 | polarity; D7 and D9 on the bottom | Yes | JLCPCB; pin names in JLCPCB's library identify the cathode; simulated |
 | U12 photorelay, 4-lead SO6 | pin 1 | Yes | JLCPCB |
-| Bottom side: 21 chip passives and one or two diodes (22 parts strict, 23 with D7) | second reflow | Yes (Standard PCBA) | JLCPCB |
-| U5 OPA547T TO-220-7 | through-hole between bottom SMD parts; stock 30 | Yes, hand soldering ("manualWeld") | JLCPCB; remark item 5 |
-| J2, J3 | through-hole; ground pins in solid copper; J3 0.85 mm pitch | Yes, hand soldering | JLCPCB; remark item 6 |
+| Bottom side: 21 chip passives and two diodes (23 parts) | second reflow | Yes (Standard PCBA) | JLCPCB |
+| U5 OPA547T TO-220-7 | through-hole between bottom SMD parts; stock 30 | Yes, hand soldering ("manualWeld") | JLCPCB; remark item 4 and the attached notes |
+| J2, J3 | through-hole; ground pins in solid copper; J3 0.85 mm pitch | Yes, hand soldering | JLCPCB; the attached notes (ground joints) |
 | SW1, J1 | SW1 not washable; J1 traps liquid | Yes, but they would be washed | Customer, after cleaning, as the checklist says |
 | Y1, Y2 crystals | the board's pads are about 1 mm shorter at each outer end than the land Abracon recommends for its HC-49S SMD part (toe about 0.15 mm) | Yes | JLCPCB; look at both joints on arrival. The footprint was never compared with a maker's drawing (`docs/final_audit.md` §6) |
-| U6, U7 INA128P | exact part out of stock | Only with pre-ordered parts | Customer (or D5) |
-| F1, F2 | exact part out of stock; substitutes have a lower minimum resistance than the fault analysis allows | Only with pre-ordered parts | Customer (or D5) |
+| U6, U7 INA128P | exact part out of stock | Only with pre-ordered parts | Customer |
+| F1, F2 | exact part out of stock; substitutes have a lower minimum resistance than the fault analysis allows | Only with pre-ordered parts | Customer |
 | R10, R30 | not in the library; flat mounting / 3 mm standoff, formed leads | JLCPCB lists standoff and bent-lead mounting as paid extras, but has no stock of either part | Customer |
-| J4-J7 | panel hardware, undecided | No | Customer |
+| J4-J7 | clamped hardware (Hirschmann BU 10) | No | Customer |
 | R14 | DNP | n/a | Left empty, no paste |
 
 No part needs a special stencil, a step stencil, nitrogen or a non-standard
@@ -161,10 +192,10 @@ paste. There are no BGA, QFN or other hidden-joint packages.
 | Bare-board flying-probe test | Included; keep |
 | SPI and AOI | Part of JLCPCB's process (solder paste inspection before placement, AOI after SMT and after through-hole) |
 | X-ray | JLCPCB applies it to BGA/QFN/leadless parts. This board has none: nothing to gain |
-| Confirm Production file | Recommended: see the CAM result for J3, the mask bridges and the pours. Approves itself if not answered in time unless "Do not confirm automatically" is ticked |
-| Confirm Parts Placement | Recommended: the check on rotation and polarity before soldering, D7 and D9 above all. Same auto-approval rule |
+| Confirm Production file | Recommended, with "Do not confirm automatically" ticked: see the CAM result for J3, the mask bridges and the pours |
+| Confirm Parts Placement | Recommended, with "Do not confirm automatically" ticked: the check on rotation and polarity before soldering, D7 and D9 above all |
 | Photo Confirmation | Optional: no official description of it was found |
-| PCBA flying-probe test | The one add-on with real coverage here (opens, shorts, values, diode polarity, before through-hole assembly). Needs the ODB++ file. Owner's decision on its fee (D4) |
+| PCBA flying-probe test | The one add-on with real coverage here (opens, shorts, values, diode polarity, before through-hole assembly). "Yes (Other Design)" with the ODB++ file; selected by default, fee shown at review (decision F1) |
 | Function test | Not feasible: needs supplies, firmware and judgement |
 | 4-wire Kelvin test, inspection report | Not justified |
 

@@ -1,11 +1,21 @@
 # Text for JLCPCB's free-text fields
 
-The quote page in the capture has two free-text fields. The text to paste
-is the same as in `order_configuration.md` §6 and §9; here it is repeated
-with the reason for every sentence, what was left out, and the messages to
-send after ordering.
+The quote page has three free-text fields that matter for this order. The
+text to paste is the same as in `order_configuration.md` §6, §8 and §9; here
+it is repeated with the reason for every sentence and what was left out.
+The texts are kept in `procurement/scripts/order_texts.py`, and
+`procurement/scripts/validate_procurement.py` checks that every document
+quotes them word for word and that each fits its box.
 
-## Field 1: PCB Remark (limit 200 characters; the text is 194)
+| Field | Limit | Text | Source of the limit |
+|---|---|---|---|
+| PCB Remark | 200 | 194 characters | `maxlength:"200"` in the quote page's code |
+| Assembly remark | 500 | 495 characters, plus an attached PDF | `maxlength:"500"`; the dialog takes 3 attachments of 10 MB (jpg, png, pdf, zip, rar) |
+| Board Cleaning remark ("Caution for Special Parts") | 500 | 429 characters; used only with that choice | the same dialog serves every PCBA advanced option |
+
+The browser cuts a longer paste off without warning: read the counter.
+
+## Field 1: PCB Remark
 
 ```
 J3 USB-C: keep the 0.40 mm plated pin holes and four 0.6 mm plated slots exactly as drawn (GCT USB4085), do not reduce. The three 3.2 mm holes are NPTH. Keep solder mask bridges between IC pads.
@@ -17,67 +27,75 @@ J3 USB-C: keep the 0.40 mm plated pin holes and four 0.6 mm plated slots exactly
 | 3.2 mm holes are NPTH | They are in a separate NPTH drill file; said again because a plated mounting hole would defeat the isolated-hole design |
 | Keep solder mask bridges | JLCPCB's capability page gives 0.10 mm bridges for green, but another of its pages says bridges on 2-layer boards are made on request. The gaps concerned are 0.15 mm (U2, U4) and 0.20 mm (U9) |
 
-Left out: surface finish, colour, thickness, via covering (they are options,
-not remarks); anything about assembly.
+Left out: surface finish, gold thickness, colour, thickness, via covering
+(they are options, not remarks); anything about assembly or cleaning (the
+page says so itself: "Other remarks about the PCBA or stencil, please fill
+in the corresponding areas").
 
-## Field 2: Assembly remark (limit not visible in the capture)
-
-Full text for the `_with_substitutions` files (1414 characters):
-
-```
-Precision analog board - please read.
-1) CLEANING: after all soldering, wash both sides to remove flux residue (high-impedance circuits around U2-U7, U11, R7, C14, R11-R14, R32, R33, R35, R37, C48). Rinse and dry fully (a drying bake of about 65 C is fine). No ultrasonic cleaning (crystals Y1, Y2). No conformal coating.
-2) UNPOPULATED PADS: no solder paste and no solder on R14 (DNP) or on any pad or hole not in the BOM (U6, U7, R10, R30, F1, F2, SW1, J1, J4-J7). Keep those holes open.
-3) POLARITY: follow the silkscreen marks. C6 and C18 have + on GND and - on -15 V: this is correct. D7 and D9 are on the BOTTOM side (not labelled on the board, position per CPL): cathode at the silkscreen bar, on the pad nearer the board edge with the four 6 mm holes.
-4) C17, C18 (TCJB106M035R0200, polymer tantalum, MSL 3): reflow only, no soldering iron, peak 260 C max. No component pre-bake above 40 C before reflow.
-5) U5 (OPA547T, TO-220-7): hand solder. Four bottom-side chips (C19, R8, R9, C16) lie between its pin rows and under its body: do not move or bridge them. Trim leads carefully.
-6) J2 pin 3 and the J3 shell tabs sit in solid ground copper: use enough heat for full hole fill. J3 seated flush, all 20 joints soldered.
-7) R18 (bottom side, under U8, not labelled on the board): a +15 V track runs between its two pads; check there is no solder bridge.
-8) No part substitution without my written approval.
-```
-
-Full text for the strict files (1413 characters): the same, with
-"crystal Y2" in item 1, `U3, D7, Y1` added to item 2, and "D9 is" in item 3.
-It is printed in full in `order_configuration.md` §9.
-
-Short text (470 characters), if the box is smaller:
+## Field 2: Assembly remark
 
 ```
-Precision analog board. 1) Wash both sides after soldering to remove flux, rinse, dry fully; no ultrasonic. 2) No paste/solder on R14 or any pad/hole not in BOM; keep holes open. 3) Polarity per silkscreen; C6, C18 have + on GND (correct); bottom diodes: cathode toward the edge with the four 6 mm holes. 4) C17, C18: reflow only, no iron, no pre-bake above 40 C. 5) U5: hand solder, do not disturb C19, R8, R9, C16 beside/under it. 6) No substitutions without approval.
+1) No paste/solder on R14 or any pad/hole not in the BOM; keep holes open. 2) C6, C18: + on GND is correct. D7, D9 (bottom): cathode on the pad nearer the edge with the four 6 mm holes. 3) C17, C18: reflow only, no iron, no pre-bake above 40 C. 4) U5: do not disturb C19, R8, R9, C16 at its pins. R18 (bottom): no bridge to the track between its pads. 5) Clean only if Board Cleaning is ordered, dry ice only; never ultrasonic or solvent (crystals Y1, Y2). 6) No substitutions. See attached PDF.
 ```
+
+Attach `upload/stage1_iv_assembly_notes.pdf` in the same dialog. It is one
+page, generated by `procurement/scripts/write_order_docs.py`, and holds the
+long form of the six points plus what did not fit: the ground-joint note
+(J2 pin 3, J3 shell), the part numbers of C17/C18, the list of positions
+that stay empty, and the flying-probe note. If the dialog offers no Attach
+button, delete "See attached PDF." and send the PDF to support after
+ordering.
 
 | Item | Why it is there | Can JLCPCB be held to it? |
 |---|---|---|
-| 1 Cleaning | The checklist requires flux removal and a dry bake; the nodes named are the ones where residue becomes measurement error. Ultrasonic is excluded for the crystals | A request. JLCPCB offers cleaning but publishes no method or level |
-| 2 Unpopulated pads | JLCPCB's own hint for this box lists "unpopulated pads". Paste on the empty R14 pads would leave solder and flux across U7's gain pins; solder in the open through-holes would have to be removed before you fit your parts | Yes, ordinary instruction |
-| 3 Polarity | C6 and C18 are the two capacitors whose + is on ground (they bypass the -15 V rail); an inspector could "correct" them. D7 and D9 are the only polarised parts on the bottom, their designators are not printed, and the bottom-side angle rule is not documented by JLCPCB: the sentence gives a criterion a person can check on the board | Yes; JLCPCB places by silkscreen when it disagrees with the CPL |
-| 4 C17/C18 | Maker: no hand soldering, rework by hot air; before soldering, dry at 40 °C only. This forbids a hot component pre-bake, not the drying of the finished board in item 1 | Yes |
-| 5 U5 | Four bottom-side chips sit inside U5's hole pattern | As far as care goes: inspect on arrival |
-| 6 Ground joints | No thermal relief on the pours | As far as care goes |
-| 7 R18 | +15 V between the pads of an ADC input resistor; R18's designator is not printed, hence "under U8" | Yes |
-| 8 No substitution | JLCPCB sometimes offers alternatives for shortages | Yes |
+| 1 Unpopulated pads | JLCPCB's own hint for this box lists "unpopulated pads". Paste on the empty R14 pads would leave solder and flux across U7's gain pins; solder in the open through-holes would have to be removed before you fit your parts | Yes, ordinary instruction |
+| 2 Polarity | C6 and C18 are the two capacitors whose + is on ground (they bypass the -15 V rail); an inspector could "correct" them. D7 and D9 are the only polarised parts on the bottom, their designators are not printed, and the bottom-side angle rule is not documented by JLCPCB: the sentence gives a criterion a person can check on the board | Yes; JLCPCB places by silkscreen when it disagrees with the CPL |
+| 3 C17/C18 | Maker: no hand soldering, rework by hot air; before soldering, loose parts are dried at 40 °C only. This forbids a hot component pre-bake. It says nothing about the finished board, which may be dried at 60-70 °C (`procurement/post_pcba_cleaning_sop.md` step 4) | Yes |
+| 4 U5, R18 | Four bottom-side chips sit inside U5's hole pattern. +15 V runs between the pads of R18, an ADC input resistor whose designator is not printed | As far as care goes: inspect on arrival |
+| 5 Cleaning | Valid for both outcomes of decision C1: no cleaning unless Board Cleaning is ordered, and then dry ice only; never ultrasonic (Y1, Y2 are quartz crystals) and never a solvent (unknown chemistry on the electrolytics and LED1; liquid in J3) | A request. JLCPCB publishes no cleaning process data |
+| 6 No substitution | JLCPCB sometimes offers alternatives for shortages | Yes |
+
+Compared with the first issue of this package (a 1414-character remark that
+the box would have cut off at 500): the sentence asking JLCPCB to wash,
+rinse and bake the boards is gone, because JLCPCB's cleaning turned out to
+be dry ice or an unnamed solvent, neither documented
+(`procurement/cleaning_method_assessment.md`); the list of high-impedance
+parts is gone, because the wash is now yours; the mounting notes for U5 and
+J3 moved to the PDF.
 
 Left out on purpose: mounting instructions for R10, R30, F1, F2 (not fitted
-by JLCPCB); any electrical test; packaging demands beyond the default;
-"IPC class 3" (not an option on this order type).
+by JLCPCB); packaging demands beyond the default; "IPC class 3" (not an
+option on this order type).
 
-## After the order is placed
-
-JLCPCB's terms say cleaning requirements should also go to support after
-ordering. Message to send through the order's support chat or e-mail:
+## Field 3: Board Cleaning remark, only with "Caution for Special Parts"
 
 ```
-Order <number>: this is a precision analog measurement board. Please confirm that board cleaning (flux removal on both sides, rinse, complete drying) will be done after all soldering, and that no ultrasonic cleaning is used. Please tell me which cleaning method you use. The full assembly remark is: <paste the full text above>
+Y1 (Huiyuan HY7680M49SSMDOB2R20) and Y2 (Abracon ABLS-8.000MHZ-B2-T) are HC-49S quartz crystals (crystal oscillator parts): no ultrasonic cleaning, and do not aim the dry-ice jet at them. Please clean with dry ice only, with ESD protection (grounded fixture, ionizer). No solvent or liquid cleaning: aluminium electrolytics C5-C8, LED1 and the open USB connector J3. If this cannot be done, do not clean the boards and e-mail me.
 ```
 
-If the PCBA flying-probe test is ordered, attach
-`upload/stage1_iv_odb.zip` to the same message.
+| Sentence | Why | Basis |
+|---|---|---|
+| Y1 and Y2, with part numbers, as quartz crystals | JLCPCB asks for "the designators or part number" of "crystal oscillators" and other sensitive parts | JLCPCB's help text for the option; the BOM |
+| No ultrasonic cleaning | "Ultrasonic cleaning should be avoided due to the risk of damage to the crystal blank" | general rule for quartz crystals (Jauch); neither Huiyuan nor Abracon states a rule of its own |
+| Do not aim the dry-ice jet at them | A stream of solid particles; quartz crystals are to be kept from shock | JLCPCB lists crystal oscillators as sensitive; Huiyuan's handling note |
+| Dry ice only, with ESD protection | The dry process leaves no film and no liquid; CO2 blasting charges the board, and JLCPCB states no control | `procurement/cleaning_method_assessment.md` §4 |
+| No solvent or liquid: C5-C8, LED1, J3 | Their makers allow alcohol only (Nichicon, Lite-On); J3 is an open, unsealed connector | data sheets |
+| If this cannot be done, do not clean | The untouched board is a known state | |
 
-What JLCPCB will ask, and what happens if you do not answer:
+C17 and C18 are not named: nothing in their maker's documents restricts
+cleaning of the soldered part ("compatible with most PCB board cleaning
+systems").
+
+## What JLCPCB will ask, and what happens if you do not answer
+
+Messages to send before and after ordering are in
+`procurement/jlcpcb_support_messages.md`.
 
 | JLCPCB asks | If unanswered | Check | Reply |
 |---|---|---|---|
-| Confirm production file | **approved automatically** after the stated hours, unless "Do not confirm automatically" was ticked | Both pours present; J3 holes 0.40 mm, slots 0.6 mm; mask bridges between the pads of U2, U4, U9; three 3.2 mm NPTH; outline 107.25 x 62.25 mm plus rails | approve, or describe the difference |
-| Confirm parts placement | **approved automatically**, same rule | The pass criteria of `order_configuration.md` §11 step 4, D7 and D9 first | approve, or name the part and where its pin 1 / cathode belongs |
+| Confirm production file | Waits for you, if "Do not confirm automatically" was ticked; otherwise **approved automatically** after the stated hours | Both pours present; J3 holes 0.40 mm, slots 0.6 mm; mask bridges between the pads of U2, U4, U9; three 3.2 mm NPTH; outline 107.25 x 62.25 mm plus rails | message 5 |
+| Confirm parts placement | the same | The pass criteria of `order_configuration.md` §12, D7 and D9 first | message 6 |
+| Advanced-options review: a fee for the flying-probe test (and for cleaning, if ordered) | The order waits for payment with "Review Before Payment" | That the fee is in proportion (decision F1) | pay, or ask for the option to be removed |
+| A question about the ODB++ file | order waits | `upload/stage1_iv_odb.zip` is the file; re-pack inside one folder if asked | message 3 |
 | Photo confirmation (if ordered; behaviour not verified) | not known | Polarity of the same parts; R14 pads empty; open holes free of solder | approve |
-| A part is short | order waits | No alternative unless it is in `component_sourcing/component_availability.md` | "leave unplaced" |
+| A part is short | order waits | No alternative unless it is in `component_sourcing/component_availability.md` | message 7 |

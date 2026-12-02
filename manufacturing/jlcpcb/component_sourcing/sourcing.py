@@ -9,10 +9,9 @@ One entry per BOM line. Fields:
   mpn, mfr  what that number is (checked live by scripts/validate.py --live)
   mode      "jlcpcb"    in the assembly BOM/CPL: exact part or meets the
                         design's generic specification, in JLCPCB stock
-            "subst"     a PROPOSED SUBSTITUTION for a part that is not in
-                        stock: only in the *_with_substitutions files, and
-                        only after the owner approves it (see
-                        component_availability.md)
+            "subst"     an APPROVED SUBSTITUTION for an exact part that is
+                        not in JLCPCB stock. The owner approved all three
+                        on 2026-12-02; they are placed like any other part
             "customer"  not placed by JLCPCB; installed after delivery
   exact     LCSC code of the exact design part when `lcsc` is a substitute
             or the part is customer-installed (for pre-ordering), else None
@@ -115,7 +114,7 @@ LINES = [
       why="exact part (stagger-formed leads); hand-soldered by JLCPCB"),
     L("J2", "Header 1x5 2.54mm", "PinHeader_1x05_P2.54", "C2935911", "DZ254R-11-05-63", "DEALON", why="generic 1x5 straight header"),
     L("J3", "USB4085-GF-A", "USB-C_GCT_USB4085", "C7095263", "USB4085-GF-A", "Global Connector Technology", why="exact part"),
-    # ---- proposed substitutions: exact part not in JLCPCB stock ---------
+    # ---- substitutions approved by the owner on 2026-12-02 ----------------
     L("U3", "OPA2277U (higher grade of OPA2277UA)", "SOIC-8", "C485984", "OPA2277U/2K5", "Texas Instruments",
       mode="subst", exact="C962986",
       why="OPA2277UA (C962986, C24460, C179908) has zero stock; OPA2277U is the same device in TI's tighter grade"),

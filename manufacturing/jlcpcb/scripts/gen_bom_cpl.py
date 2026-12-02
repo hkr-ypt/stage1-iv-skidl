@@ -10,15 +10,12 @@ Inputs (nothing is typed by hand):
   ../cpl/rotation_db.json                 per-part rotation / origin offsets
                                           (scripts/derive_rotation_db.py)
 
-Outputs, in two variants:
-  bom/jlcpcb_bom.csv, cpl/jlcpcb_cpl.csv
-        only parts that are the exact design part, or meet the design's
-        generic specification, and are in JLCPCB stock
+Outputs (the order of record; the three substitutions of sourcing mode
+"subst" were approved by the owner on 2026-12-02, so there is one variant):
   bom/jlcpcb_bom_with_substitutions.csv, cpl/jlcpcb_cpl_with_substitutions.csv
-        the same plus the PROPOSED SUBSTITUTIONS (sourcing mode "subst");
-        upload these only after approving every substitution
-  bom/customer_install.csv
-        everything JLCPCB does not place, per variant
+        every part JLCPCB places
+  bom/customer_install_with_substitutions.csv
+        everything JLCPCB does not place
 
 File formats follow JLCPCB's published samples:
   BOM  Comment, Designator, Footprint, JLCPCB Part #     (one row per part number)
@@ -128,8 +125,7 @@ def customer_rows(board: dict, modes: tuple) -> list:
             continue
         for ref in sorted(line["refs"], key=kicad_board.natural_key):
             fp = fps[ref]
-            what = ("proposed substitution not approved: fit the exact part" if line["mode"] == "subst"
-                    else "customer-installed")
+            what = "customer-installed"
             exact = line["exact"] or ""
             mpn = line["mpn"] if line["mode"] == "customer" else fps[ref]["mpn"] or line["mpn"]
             rows.append([ref, fp["value"], mpn, fp["fp"].split(":")[1], fp["side"],
@@ -143,7 +139,7 @@ def build() -> dict:
     rotdb = json.load(open(ROTDB))["parts"]
     files = {}
     report = {}
-    for tag, modes in (("", ("jlcpcb",)), ("_with_substitutions", ("jlcpcb", "subst"))):
+    for tag, modes in (("_with_substitutions", ("jlcpcb", "subst")),):
         pl = placements(board, rotdb, modes)
         files[f"bom/jlcpcb_bom{tag}.csv"] = to_csv(BOM_HEADER, bom_rows(modes))
         files[f"cpl/jlcpcb_cpl{tag}.csv"] = to_csv(
@@ -151,7 +147,7 @@ def build() -> dict:
         files[f"bom/customer_install{tag}.csv"] = to_csv(
             ["Ref", "Value", "MPN", "KiCad footprint", "Side", "X (mm)", "Y (mm)", "LCSC code of exact part",
              "Status", "Why"], customer_rows(board, modes))
-        report[tag or "strict"] = pl
+        report[tag] = pl
     files["cpl/placement_report.json"] = json.dumps(report, indent=1, sort_keys=True) + "\n"
     return files
 

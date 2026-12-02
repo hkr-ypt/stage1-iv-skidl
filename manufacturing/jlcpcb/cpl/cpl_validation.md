@@ -37,39 +37,24 @@ only pad-centre coordinates are used.
 | non-parts (DNP, test pads, mounting holes) are documented and never sourced | PASS | H1, H2, H3, R14, TP1, TP2, TP3, TP4, TP5, TP6, TP7, TP8 |
 | board DNP flags agree with the sourcing table | PASS | ['R14'] |
 | generated files are current (gen_bom_cpl.py --check) | PASS |  |
-| [strict] BOM header is JLCPCB's | PASS | Comment,Designator,Footprint,JLCPCB Part # |
-| [strict] CPL header is JLCPCB's | PASS | Designator,Mid X,Mid Y,Layer,Rotation |
-| [strict] no designator appears twice in the BOM | PASS |  |
-| [strict] no designator appears twice in the CPL | PASS |  |
-| [strict] BOM and CPL designator sets are identical | PASS | 108 parts, 55 BOM rows |
-| [strict] every BOM/CPL designator exists on the board | PASS |  |
-| [strict] placed set = sourcing lines of this variant | PASS |  |
-| [strict] no DNP / test pad / mounting hole / customer part is in BOM or CPL | PASS |  |
-| [strict] every BOM row has a well-formed LCSC part number | PASS |  |
-| [strict] CPL layer matches the board side of every part | PASS | [] |
-| [strict] every CPL coordinate lies inside the board outline | PASS | outline x 69.25..176.5, y -95.0..-32.75 (Gerber frame) |
-| [strict] every rotation is in [0, 360) and a multiple of 90 (as the board's are) | PASS |  |
-| [strict] BOM package agrees with the KiCad footprint of every designator | PASS | [] |
-| [strict] customer_install lists exactly the parts JLCPCB does not place | PASS | 15 parts |
-| [with_substitutions] BOM header is JLCPCB's | PASS | Comment,Designator,Footprint,JLCPCB Part # |
-| [with_substitutions] CPL header is JLCPCB's | PASS | Designator,Mid X,Mid Y,Layer,Rotation |
-| [with_substitutions] no designator appears twice in the BOM | PASS |  |
-| [with_substitutions] no designator appears twice in the CPL | PASS |  |
-| [with_substitutions] BOM and CPL designator sets are identical | PASS | 111 parts, 58 BOM rows |
-| [with_substitutions] every BOM/CPL designator exists on the board | PASS |  |
-| [with_substitutions] placed set = sourcing lines of this variant | PASS |  |
-| [with_substitutions] no DNP / test pad / mounting hole / customer part is in BOM or CPL | PASS |  |
-| [with_substitutions] every BOM row has a well-formed LCSC part number | PASS |  |
-| [with_substitutions] CPL layer matches the board side of every part | PASS | [] |
-| [with_substitutions] every CPL coordinate lies inside the board outline | PASS | outline x 69.25..176.5, y -95.0..-32.75 (Gerber frame) |
-| [with_substitutions] every rotation is in [0, 360) and a multiple of 90 (as the board's are) | PASS |  |
-| [with_substitutions] BOM package agrees with the KiCad footprint of every designator | PASS | [] |
-| [with_substitutions] customer_install lists exactly the parts JLCPCB does not place | PASS | 12 parts |
+| [order] BOM header is JLCPCB's | PASS | Comment,Designator,Footprint,JLCPCB Part # |
+| [order] CPL header is JLCPCB's | PASS | Designator,Mid X,Mid Y,Layer,Rotation |
+| [order] no designator appears twice in the BOM | PASS |  |
+| [order] no designator appears twice in the CPL | PASS |  |
+| [order] BOM and CPL designator sets are identical | PASS | 111 parts, 58 BOM rows |
+| [order] every BOM/CPL designator exists on the board | PASS |  |
+| [order] placed set = sourcing lines of this variant | PASS |  |
+| [order] no DNP / test pad / mounting hole / customer part is in BOM or CPL | PASS |  |
+| [order] every BOM row has a well-formed LCSC part number | PASS |  |
+| [order] CPL layer matches the board side of every part | PASS | [] |
+| [order] every CPL coordinate lies inside the board outline | PASS | outline x 69.25..176.5, y -95.0..-32.75 (Gerber frame) |
+| [order] every rotation is in [0, 360) and a multiple of 90 (as the board's are) | PASS |  |
+| [order] BOM package agrees with the KiCad footprint of every designator | PASS | [] |
+| [order] customer_install lists exactly the parts JLCPCB does not place | PASS | 12 parts |
 | [live] every LCSC code resolves on jlcpcb.com | PASS | [] |
 | [live] the manufacturer part number on JLCPCB's page is the one in the sourcing table | PASS |  |
 | [live] JLCPCB stock covers 5 boards plus attrition for every placed part | PASS |  |
-| [strict] simulated JLCPCB placement lands pad-on-pad for every part (tolerance 0.45 mm) | PASS | 108 parts, worst pad-centre mismatch 0.43 mm |
-| [with_substitutions] simulated JLCPCB placement lands pad-on-pad for every part (tolerance 0.45 mm) | PASS | 111 parts, worst pad-centre mismatch 0.43 mm |
+| [order] simulated JLCPCB placement lands pad-on-pad for every part (tolerance 0.45 mm) | PASS | 111 parts, worst pad-centre mismatch 0.43 mm |
 
 ## Offsets by part
 
