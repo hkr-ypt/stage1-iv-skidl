@@ -37,8 +37,9 @@ def messages():
       "offer.\n")
     A("| # | When | Purpose | Needed? |")
     A("|---|---|---|---|")
-    A("| 1 | Before paying | Board cleaning: what the options are and do | Only if you want JLCPCB to clean (decision C1). "
-      "Without it, order with Board Cleaning \"No\" |")
+    A("| 1 | Before paying | Board cleaning options; the flying-probe file route for a KiCad design; 2 U\" gold with "
+      "assembly | Recommended. Required before choosing \"Caution for Special Parts\" (decision C1); without an answer, "
+      "order with Board Cleaning \"No\" |")
     A("| 2a | Right after ordering, C1 = No | Confirm that the boards are not cleaned | Recommended |")
     A("| 2b | Right after ordering, C1 = Caution for Special Parts | Confirm the special-parts handling | Required in that case |")
     A("| 3 | Right after ordering, if Flying Probe Test is ordered | ODB++ file, scope and fee | Required if the page gave no "
@@ -49,12 +50,14 @@ def messages():
     A("Where to send: the chat on jlcpcb.com (\"Support\"), or the e-mail thread JLCPCB opens for the order. Keep the "
       "answers; the decision rule for cleaning needs them in writing.\n")
 
-    A("## 1. Before paying: board cleaning\n")
+    A("## 1. Before paying: cleaning, flying probe, gold thickness\n")
     A(block(T.MSG_PREORDER))
-    A("How to read the answer (`cleaning_method_assessment.md` §7): choose \"Caution for Special Parts\" only if questions 1 "
-      "to 4 each get a clear yes: the board is still cleaned and your remark reaches the operator; dry ice only is possible; "
-      "ESD protection is used; the boards are dry afterwards. Otherwise choose \"No\". The answers to 5 and 6 are for your "
-      "records.\n")
+    A("How to read the answer (`cleaning_method_assessment.md` §7). Choose \"Caution for Special Parts\" (with \"Dry-ice "
+      "cleaning\" if they are separate options) only if all five of these are a clear yes, in writing: question 1, the "
+      "boards are still cleaned with it; question 2, the remark reaches the operator; question 3, dry ice only is possible "
+      "and the jet can be kept off Y1 and Y2; question 4, an ESD control is used and named; question 5, the boards are "
+      "completely dry when packed. Otherwise choose Board Cleaning \"No\". Questions 6 to 8 are for information. "
+      "Questions 9 to 11 confirm the flying-probe file route and the gold thickness before you pay.\n")
 
     A("## 2a. After ordering, Board Cleaning = No\n")
     A(block(T.MSG_ORDER_NO_CLEANING))
@@ -105,10 +108,13 @@ def notes_pdf():
     s = ParagraphStyle("s", parent=b, fontSize=9, leading=12, textColor="#333333")
     flow = [Paragraph(T.FULL_NOTES_TITLE, h),
             Paragraph("Precision analog measurement board, 2 layers, 107.25 x 62.25 mm, Standard PCBA on both sides. BOM and "
-                      "CPL: jlcpcb_bom_with_substitutions.csv / jlcpcb_cpl_with_substitutions.csv. The numbered points of "
-                      "the Assembly remark, in full:", s), Spacer(1, 4)]
+                      "CPL: jlcpcb_bom_with_substitutions.csv / jlcpcb_cpl_with_substitutions.csv. Points 1 to 6 are the "
+                      "points of the Assembly remark box, in full and with the same numbers; A and B did not fit in the box.", s), Spacer(1, 4)]
     for i, (title, text) in enumerate(T.FULL_NOTES, 1):
         flow.append(Paragraph(f"<b>{i}. {title}.</b> {text}", b))
+    flow.append(Paragraph("Further notes (not in the remark box):", s))
+    for letter, (title, text) in zip("AB", T.EXTRA_NOTES):
+        flow.append(Paragraph(f"<b>{letter}. {title}.</b> {text or T.FLYING_PROBE_NOTE}", b))
     flow.append(Spacer(1, 4))
     flow.append(Paragraph("Text of the Assembly remark box, for reference: " + T.ASSEMBLY_REMARK, s))
     doc.build(flow)

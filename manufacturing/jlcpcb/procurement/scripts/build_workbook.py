@@ -84,12 +84,33 @@ def breaks(offer):
     return offer.get("price_breaks") or offer.get("ref_price_breaks") or []
 
 
+BASES = ("SUPPLIER PAGE", "AGGREGATOR SNAPSHOT", "REFERENCE, NOT VERIFIED", "ENTERED BY HAND", "NO PRICE READ")
+
+
 def basis(offer):
+    """Where the price used for the estimate came from (one of BASES)."""
     if offer.get("price_breaks"):
-        return "Verified"
+        return "SUPPLIER PAGE" if offer.get("price_src") == "supplier" else "AGGREGATOR SNAPSHOT"
     if offer.get("ref_price_breaks"):
         return "REFERENCE, NOT VERIFIED"
     return "NO PRICE READ"
+
+
+def moq_status(offer):
+    return "VERIFIED" if offer.get("moq_verified", True) else "NOT VERIFIED (inferred)"
+
+
+def order_code(item):
+    return item.get("order_code") or item["mpn"]
+
+
+def order_code_text(item):
+    c = order_code(item)
+    return c if c == item["mpn"] else f"{c} (design MPN {item['mpn']}, same part)"
+
+
+def xl_str(text):
+    return '"' + str(text).replace('"', '""')[:240] + '"'
 
 
 def qty_to_buy(item, offer, boards, spares_on=True):
@@ -168,12 +189,13 @@ def build():
     sc_cols = ["Item (designators)", "Component", "Supplier", "Recommendation", "Exact MPN (as the supplier lists it)",
                "Authorized source?", "Stock", "Unit price (USD, at the minimum order)", "Pack size", "Minimum order quantity",
                "Order multiple", "Shipping restrictions (to California, USA)", "Direct link", "Advantages / disadvantages",
-               "Data status", "Checked (UTC)", "Price basis"]
+               "Data status", "Checked (UTC)", "Price basis", "Minimum order status", "Price note"]
     for i in range(1, MAX_BREAKS + 1):
         sc_cols += [f"Break {i} qty", f"Break {i} price (USD)"]
-    sc_w = [16, 26, 22, 17, 24, 24, 16, 14, 16, 11, 9, 34, 30, 48, 30, 17, 16] + [9, 11] * MAX_BREAKS
+    sc_w = [16, 26, 22, 17, 24, 24, 16, 14, 16, 11, 9, 34, 30, 48, 30, 17, 16, 14, 34] + [9, 11] * MAX_BREAKS
     header(sc, 1, sc_cols, sc_w)
-    BRK0 = 18  # first "Break 1 qty" column
+    BRK0 = 20  # first "Break 1 qty" column
+    P1 = L(BRK0 + 1)  # "Break 1 price" column
     r = 2
     for it in items:
         for o in offers_of(it["key"]):
@@ -189,10 +211,8 @@ def build():
             stock = o.get("stock")
             put(sc, r, 7, stock if stock is not None else o.get("stock_text", "NOT VERIFIED"), fmt=QTY,
                 font=F_WARN if stock in (None, 0) else F_BASE)
-            if breaks(o):
-                put(sc, r, 8, f"={L(BRK0 + 1)}{r}", fmt=USD4)
-            else:
-                put(sc, r, 8, o.get("price_text", "NOT VERIFIED"), font=F_WARN)
+            put(sc, r, 8, f'=IF(ISNUMBER({P1}{r}),{P1}{r},"see Price note")', fmt=USD4,
+                font=F_BASE if breaks(o) else F_WARN)
             put(sc, r, 9, o.get("pack", ""))
             put(sc, r, 10, o.get("moq") or 1, fmt=QTY)
             put(sc, r, 11, o.get("multiple") or 1, fmt=QTY)
@@ -203,7 +223,14 @@ def build():
             put(sc, r, 15, ds, font=F_WARN if ds.upper().startswith("NOT") else F_BASE)
             put(sc, r, 16, o.get("checked", D.META["checked_utc"]))
             b = basis(o)
-            put(sc, r, 17, b, font=F_BASE if b == "Verified" else F_WARN)
+            if breaks(o):   # a price typed over the one read becomes ENTERED BY HAND
+                f_basis = f'=IF(ISNUMBER({P1}{r}),IF({P1}{r}={breaks(o)[0][1]!r},"{b}","ENTERED BY HAND"),"NO PRICE READ")'
+            else:
+                f_basis = f'=IF(ISNUMBER({P1}{r}),"ENTERED BY HAND","NO PRICE READ")'
+            put(sc, r, 17, f_basis, font=F_BASE if b in ("SUPPLIER PAGE", "AGGREGATOR SNAPSHOT") else F_WARN)
+            ms = moq_status(o)
+            put(sc, r, 18, ms, font=F_BASE if ms == "VERIFIED" else F_WARN)
+            put(sc, r, 19, o.get("price_text", "") if not o.get("price_breaks") else "")
             blue = Font(name=FONT, size=10, color="0000FF")
             for i, (q, p) in enumerate(breaks(o)[:MAX_BREAKS]):
                 put(sc, r, BRK0 + 2 * i, q, fmt=QTY, font=blue)
@@ -249,7 +276,7 @@ def build():
     dv2 = DataValidation(type="list", formula1='"Yes,No"', allow_blank=False, showErrorMessage=True)
     qp.add_data_validation(dv2)
     dv2.add("B3")
-    qp_cols = ["Designators", "Component", "Exact MPN", "Supplier (recommended)", "Required quantity per board",
+    qp_cols = ["Designators", "Component", "Order code (exact MPN)", "Supplier (recommended)", "Required quantity per board",
                "Recommended spare quantity", "Minimum order quantity", "Order multiple"]
     for n in SCENARIOS:
         qp_cols += [f"{n} boards: required", f"{n} boards: to purchase", f"{n} boards: cost (USD)"]
@@ -266,7 +293,7 @@ def build():
         qp_row[it["key"]] = r
         put(qp, r, 1, it["refs"], font=F_BOLD)
         put(qp, r, 2, it["desc"])
-        put(qp, r, 3, it["mpn"])
+        put(qp, r, 3, order_code_text(it))
         put(qp, r, 4, o["supplier"])
         put(qp, r, 5, it["per_board"], fmt=QTY, font=Font(name=FONT, size=10, color="0000FF"))
         put(qp, r, 6, it["spares"], fmt=QTY, font=Font(name=FONT, size=10, color="0000FF"))
@@ -288,13 +315,14 @@ def build():
         put(qp, r, col + 3, price_formula(o, f"{s_buy}{r}"), fmt=USD4)
         put(qp, r, col + 4, f'=IF(ISNUMBER({s_price}{r}),{s_buy}{r}*{s_price}{r},"")', fmt=USD, font=F_BOLD)
         put(qp, r, col + 5,
-            f'=IF({s_buy}{r}>=3*({s_req}{r}+{s_sp}{r}),"MINIMUM ORDER FAR ABOVE NEED: "&{s_buy}{r}&" bought, "'
+            f'=IF({SC}!$R${orow}<>"VERIFIED","MINIMUM ORDER NOT VERIFIED. ","")&'
+            f'IF({s_buy}{r}>=3*({s_req}{r}+{s_sp}{r}),"MINIMUM ORDER FAR ABOVE NEED: "&{s_buy}{r}&" bought, "'
             f'&({s_req}{r}+{s_sp}{r})&" needed","")', font=F_WARN)
         r += 1
     qp_last = r - 1
     SEL = 9 + 3 * len(SCENARIOS)   # first "Selected" column
     tot = qp_last + 2
-    put(qp, tot, 1, "TOTAL (rows that have a price; see the Shopping List for the verified / reference split)", font=F_BOLD)
+    put(qp, tot, 1, "TOTAL (rows that have a price; the Shopping List splits it by price basis)", font=F_BOLD)
     col = 9
     for n in SCENARIOS:
         put(qp, tot, col + 2, f"=SUM({L(col + 2)}{QH + 1}:{L(col + 2)}{qp_last})", fmt=USD, font=F_BOLD)
@@ -324,14 +352,19 @@ def build():
 
     # ----- Shopping List
     sl = wb.create_sheet("Shopping List", 0)
-    sl_cols = ["Designators", "Component description", "Exact manufacturer", "Exact MPN", "Package/footprint",
-               "Required quantity per board", "Number of boards selected", "Total required quantity",
-               "Recommended spare quantity", "Quantity to purchase", "Supplier", "Direct purchase URL", "Unit price (USD)",
-               "Pack price (USD, minimum order)", "Minimum order quantity", "Total estimated cost (USD)", "Stock availability",
-               "Datasheet URL", "Mechanical drawing URL", "Notes", "Price basis", "Data status",
-               "Checked (UTC)", "Flag"]
-    sl_w = [14, 30, 18, 22, 22, 10, 10, 10, 11, 10, 22, 34, 11, 13, 10, 13, 22, 34, 34, 60, 16, 30, 17, 30]
-    header(sl, 1, sl_cols, sl_w)
+    spec = [("Designators", 14), ("Component description", 30), ("Exact manufacturer", 18), ("Exact MPN", 20),
+            ("Order code (put this in the cart)", 22), ("Package/footprint", 22), ("Required quantity per board", 10),
+            ("Number of boards selected", 10), ("Total required quantity", 10), ("Recommended spare quantity", 11),
+            ("Quantity to purchase", 10), ("Supplier", 22), ("Direct purchase URL", 34), ("Unit price (USD)", 11),
+            ("Pack price (USD, minimum order)", 13), ("Minimum order quantity", 10), ("Total estimated cost (USD)", 13),
+            ("Stock availability", 22), ("Datasheet URL", 34), ("Mechanical drawing URL", 34), ("Notes", 60),
+            ("Price basis", 18), ("Minimum order status", 14), ("Data status", 34), ("Checked (UTC)", 17), ("Flag", 30)]
+    sl_cols = [n for n, _ in spec]
+    header(sl, 1, sl_cols, [w for _, w in spec])
+    C = {n: L(i) for i, n in enumerate(sl_cols, 1)}
+    ci = {n: i for i, n in enumerate(sl_cols, 1)}
+    REQ, SPR, BUY = C["Total required quantity"], C["Recommended spare quantity"], C["Quantity to purchase"]
+    PRICE, MOQC, COST, BASIS = C["Unit price (USD)"], C["Minimum order quantity"], C["Total estimated cost (USD)"], C["Price basis"]
     sl_row = {}
     r = 2
     for it in items:
@@ -339,59 +372,79 @@ def build():
         orow = offer_row[o["id"]]
         q = qp_row[it["key"]]
         sl_row[it["key"]] = r
-        hard = it.get("status", "").upper().startswith(("DIFFICULT", "UNAVAILABLE", "BLOCK"))
-        put(sl, r, 1, it["refs"], font=F_BOLD)
-        put(sl, r, 2, it["desc"])
-        put(sl, r, 3, it["mfr"])
-        put(sl, r, 4, it["mpn"], font=F_BOLD)
-        put(sl, r, 5, it["package"])
-        put(sl, r, 6, f"={QP}!$E${q}", fmt=QTY)
-        put(sl, r, 7, f"={QP}!$B$2", fmt=QTY)
-        put(sl, r, 8, f"=F{r}*G{r}", fmt=QTY)
-        put(sl, r, 9, f"={QP}!${L(SEL + 1)}${q}", fmt=QTY)
-        put(sl, r, 10, f"=IF(H{r}+I{r}=0,0,MAX(O{r},CEILING(H{r}+I{r},{SC}!$K${orow})))", fmt=QTY, font=F_BOLD)
-        put(sl, r, 11, o["supplier"], font=F_BOLD)
-        link(sl, r, 12, o["url"])
-        put(sl, r, 13, price_formula(o, f"J{r}"), fmt=USD4)
-        put(sl, r, 14, f'=IF(ISNUMBER({SC}!$H${orow}),{SC}!$H${orow}*O{r},"")', fmt=USD)
-        put(sl, r, 15, f"={SC}!$J${orow}", fmt=QTY)
-        put(sl, r, 16, f'=IF(ISNUMBER(M{r}),J{r}*M{r},"")', fmt=USD, font=F_BOLD)
+        hard = it.get("status", "").upper().startswith(("DIFFICULT", "UNAVAILABLE", "BLOCK", "PACKAGING", "LIMITED"))
+        put(sl, r, ci["Designators"], it["refs"], font=F_BOLD)
+        put(sl, r, ci["Component description"], it["desc"])
+        put(sl, r, ci["Exact manufacturer"], it["mfr"])
+        put(sl, r, ci["Exact MPN"], it["mpn"])
+        put(sl, r, ci["Order code (put this in the cart)"], order_code(it), font=F_BOLD,
+            fill=FILL_WARN if order_code(it) != it["mpn"] else None)
+        put(sl, r, ci["Package/footprint"], it["package"])
+        put(sl, r, ci["Required quantity per board"], f"={QP}!$E${q}", fmt=QTY)
+        put(sl, r, ci["Number of boards selected"], f"={QP}!$B$2", fmt=QTY)
+        put(sl, r, ci["Total required quantity"],
+            f'={C["Required quantity per board"]}{r}*{C["Number of boards selected"]}{r}', fmt=QTY)
+        put(sl, r, ci["Recommended spare quantity"], f"={QP}!${L(SEL + 1)}${q}", fmt=QTY)
+        put(sl, r, ci["Quantity to purchase"],
+            f"=IF({REQ}{r}+{SPR}{r}=0,0,MAX({MOQC}{r},CEILING({REQ}{r}+{SPR}{r},{SC}!$K${orow})))", fmt=QTY, font=F_BOLD)
+        put(sl, r, ci["Supplier"], o["supplier"], font=F_BOLD)
+        link(sl, r, ci["Direct purchase URL"], o["url"])
+        put(sl, r, ci["Unit price (USD)"], price_formula(o, f"{BUY}{r}"), fmt=USD4)
+        put(sl, r, ci["Pack price (USD, minimum order)"],
+            f'=IF(ISNUMBER({SC}!$H${orow}),{SC}!$H${orow}*{MOQC}{r},"")', fmt=USD)
+        put(sl, r, ci["Minimum order quantity"], f"={SC}!$J${orow}", fmt=QTY)
+        put(sl, r, ci["Total estimated cost (USD)"], f'=IF(ISNUMBER({PRICE}{r}),{BUY}{r}*{PRICE}{r},"")', fmt=USD, font=F_BOLD)
         stock = o.get("stock")
         stock_text = (f"{stock:,} in stock" if isinstance(stock, int) and stock > 0 else
                       "0 - NOT IN STOCK" if stock == 0 else o.get("stock_text", "NOT VERIFIED"))
-        put(sl, r, 17, stock_text, font=F_WARN if not (isinstance(stock, int) and stock > 0) else F_BASE)
-        link(sl, r, 18, it.get("datasheet"))
-        link(sl, r, 19, it.get("drawing"))
-        put(sl, r, 20, (it.get("status", "") + " " if it.get("status") else "") + it.get("notes", ""),
+        put(sl, r, ci["Stock availability"], stock_text, font=F_WARN if not (isinstance(stock, int) and stock > 0) else F_BASE)
+        link(sl, r, ci["Datasheet URL"], it.get("datasheet"))
+        link(sl, r, ci["Mechanical drawing URL"], it.get("drawing"))
+        put(sl, r, ci["Notes"], (it.get("status", "") + " " if it.get("status") else "") + it.get("notes", ""),
             fill=FILL_WARN if hard else None)
-        put(sl, r, 21, f"={SC}!$Q${orow}", font=F_BOLD)
-        ds = o["data_status"]
-        put(sl, r, 22, ds, font=F_WARN if ds.upper().startswith("NOT") else F_BASE)
-        put(sl, r, 23, o.get("checked", D.META["checked_utc"]))
-        put(sl, r, 24, f'=IF(J{r}>=3*(H{r}+I{r}),"MINIMUM ORDER FAR ABOVE NEED","")', font=F_WARN)
-        sl.row_dimensions[r].height = 78
+        put(sl, r, ci["Price basis"], f"={SC}!$Q${orow}", font=F_BOLD)
+        put(sl, r, ci["Minimum order status"], f"={SC}!$R${orow}", font=F_BOLD)
+        put(sl, r, ci["Data status"], o["data_status"])
+        put(sl, r, ci["Checked (UTC)"], o.get("checked", D.META["checked_utc"]))
+        put(sl, r, ci["Flag"],
+            f'=IF({C["Minimum order status"]}{r}<>"VERIFIED","MINIMUM ORDER NOT VERIFIED. ","")&'
+            f'IF({BASIS}{r}="NO PRICE READ","NO PRICE. ","")&'
+            f'IF({BUY}{r}>=3*({REQ}{r}+{SPR}{r}),"MINIMUM ORDER FAR ABOVE NEED","")', font=F_WARN)
+        sl.row_dimensions[r].height = 90
         r += 1
     sl_last = r - 1
-    finish_table(sl, 1, sl_last, len(sl_cols), freeze_col=4)
+    finish_table(sl, 1, sl_last, len(sl_cols), freeze_col=5)
     t = sl_last + 2
+    cc = ci["Total estimated cost (USD)"]
+    rng = lambda col: f"{col}2:{col}{sl_last}"   # noqa: E731
     put(sl, t, 1, "TOTAL", font=F_BOLD)
     put(sl, t, 2, "Sum of 'Total estimated cost' over the rows that have a price. Shipping, tax and duty are not included.")
-    put(sl, t, 16, f"=SUM(P2:P{sl_last})", fmt=USD, font=F_BOLD)
-    put(sl, t + 1, 1, "of which verified", font=F_BOLD)
-    put(sl, t + 1, 2, "Rows whose price was read by a script from the page named in 'Data status'.")
-    put(sl, t + 1, 16, f'=SUMIF(U2:U{sl_last},"Verified",P2:P{sl_last})', fmt=USD)
-    put(sl, t + 2, 1, "of which reference", font=F_BOLD)
-    put(sl, t + 2, 2, "Rows calculated with a reference figure that is NOT a verified price (see 'Data status'). Replace it "
-                      "with the price on the supplier's page: Supplier Comparison, columns 'Break 1 qty' / 'Break 1 price'.")
-    put(sl, t + 2, 16, f'=SUMIF(U2:U{sl_last},"REFERENCE, NOT VERIFIED",P2:P{sl_last})', fmt=USD, font=F_WARN)
-    put(sl, t + 3, 1, "Unpriced rows", font=F_BOLD)
-    put(sl, t + 3, 2, "Rows for which no price at all could be read. They are NOT in the total.")
-    put(sl, t + 3, 16, f'=COUNTIF(U2:U{sl_last},"NO PRICE READ")', fmt=QTY, font=F_WARN)
-    put(sl, t + 4, 1, "Boards", font=F_BOLD)
-    put(sl, t + 4, 2, "Change the number of boards and the spares switch on the 'Quantity Planner' sheet (yellow cells B2, B3); "
-                      "every quantity and cost here follows.")
-    for k in range(5):
-        sl.row_dimensions[t + k].height = 30
+    put(sl, t, cc, f"=SUM({rng(COST)})", fmt=USD, font=F_BOLD)
+    split = [("of which: supplier page", "SUPPLIER PAGE", "Price read by a script from the supplier's own page."),
+             ("of which: aggregator snapshot", "AGGREGATOR SNAPSHOT",
+              "Price read from the FindChips aggregator; the supplier's page was not read. Check it when you order."),
+             ("of which: reference", "REFERENCE, NOT VERIFIED",
+              "A reference figure that is NOT a price read for this supplier (see 'Data status'). Replace it with the price "
+              "on the supplier's page: Supplier Comparison, 'Break 1 qty' / 'Break 1 price'."),
+             ("of which: entered by hand", "ENTERED BY HAND", "Prices you typed in on the Supplier Comparison sheet.")]
+    for k, (label, key, text) in enumerate(split, 1):
+        put(sl, t + k, 1, label, font=F_BOLD)
+        put(sl, t + k, 2, text)
+        put(sl, t + k, cc, f'=SUMIF({rng(BASIS)},"{key}",{rng(COST)})', fmt=USD,
+            font=F_WARN if key == "REFERENCE, NOT VERIFIED" else F_BASE)
+    k = len(split) + 1
+    put(sl, t + k, 1, "Unpriced rows", font=F_BOLD)
+    put(sl, t + k, 2, "Rows for which no price at all could be read. They are NOT in the total.")
+    put(sl, t + k, cc, f'=COUNTIF({rng(BASIS)},"NO PRICE READ")', fmt=QTY, font=F_WARN)
+    put(sl, t + k + 1, 1, "Minimum order not verified", font=F_BOLD)
+    put(sl, t + k + 1, 2, "Rows whose minimum order of 1 is inferred, not read. Read it on the supplier's page.")
+    put(sl, t + k + 1, cc, f'=COUNTIF({rng(C["Minimum order status"])},"NOT VERIFIED*")', fmt=QTY, font=F_WARN)
+    put(sl, t + k + 2, 1, "Boards", font=F_BOLD)
+    put(sl, t + k + 2, 2, "Change the number of boards and the spares switch on the 'Quantity Planner' sheet (yellow cells "
+                          "B2, B3); every quantity and cost here follows.")
+    for j in range(k + 3):
+        sl.row_dimensions[t + j].height = 30
+    SL_BUY = BUY
 
     # ----- Installation Map
     im = wb.create_sheet("Installation Map")
@@ -426,7 +479,7 @@ def build():
     # ----- Ordering Checklist
     oc = wb.create_sheet("Ordering Checklist")
     oc_cols = ["Component", "Supplier", "Quantity to order", "Ordered?", "Received?", "Inspected?", "Installed?",
-               "Designators", "Exact MPN", "What to inspect on receipt", "Order number / notes"]
+               "Designators", "Order code (exact MPN)", "What to inspect on receipt", "Order number / notes"]
     oc_w = [30, 24, 10, 11, 11, 11, 11, 14, 24, 60, 30]
     header(oc, 1, oc_cols, oc_w)
     r = 2
@@ -434,11 +487,11 @@ def build():
         o = recommended(it)
         put(oc, r, 1, it["desc"], font=F_BOLD)
         put(oc, r, 2, o["supplier"])
-        put(oc, r, 3, f"={SL}!$J${sl_row[it['key']]}", fmt=QTY, font=F_BOLD)
+        put(oc, r, 3, f"={SL}!${SL_BUY}${sl_row[it['key']]}", fmt=QTY, font=F_BOLD)
         for c in (4, 5, 6, 7):
             put(oc, r, c, "No", align=CENTER, font=Font(name=FONT, size=10, color="0000FF"))
         put(oc, r, 8, it["refs"])
-        put(oc, r, 9, it["mpn"])
+        put(oc, r, 9, order_code_text(it), font=F_BOLD)
         put(oc, r, 10, it.get("inspect", ""))
         put(oc, r, 11, "")
         oc.row_dimensions[r].height = 62
@@ -497,17 +550,17 @@ def build():
 def write_csvs():
     """Static copies of the purchasing list: quantities for every scenario, computed in Python."""
     rows = []
-    head = ["Designators", "Component description", "Exact manufacturer", "Exact MPN", "Package/footprint",
-            "Required quantity per board", "Recommended spare quantity", "Supplier", "Price basis",
-            "Direct purchase URL", "Minimum order quantity", "Order multiple"]
+    head = ["Designators", "Component description", "Exact manufacturer", "Exact MPN", "Order code (put this in the cart)",
+            "Package/footprint", "Required quantity per board", "Recommended spare quantity", "Supplier", "Price basis",
+            "Direct purchase URL", "Minimum order quantity", "Minimum order status", "Order multiple"]
     for n in SCENARIOS:
         head += [f"{n} boards: required", f"{n} boards: to purchase (with spares)", f"{n} boards: unit price (USD)",
                  f"{n} boards: cost (USD)"]
     head += ["Stock availability", "Data status", "Checked (UTC)", "Datasheet URL", "Mechanical drawing URL", "Notes"]
     for it in D.ITEMS:
         o = recommended(it)
-        row = [it["refs"], it["desc"], it["mfr"], it["mpn"], it["package"], it["per_board"], it["spares"], o["supplier"],
-               basis(o), o["url"], o.get("moq") or 1, o.get("multiple") or 1]
+        row = [it["refs"], it["desc"], it["mfr"], it["mpn"], order_code(it), it["package"], it["per_board"], it["spares"],
+               o["supplier"], basis(o), o["url"], o.get("moq") or 1, moq_status(o), o.get("multiple") or 1]
         for n in SCENARIOS:
             q = qty_to_buy(it, o, n)
             p = unit_price(o, q)
@@ -523,7 +576,8 @@ def write_csvs():
         w.writerow(head)
         w.writerows(rows)
     head2 = ["Item (designators)", "Component", "Supplier", "Recommendation", "Exact MPN (as the supplier lists it)",
-             "Authorized source?", "Stock", "Price breaks (qty: USD each)", "Pack size", "Minimum order quantity", "Order multiple",
+             "Authorized source?", "Stock", "Price breaks (qty: USD each)", "Pack size", "Minimum order quantity",
+             "Minimum order status", "Order multiple",
              "Shipping restrictions (to California, USA)", "Direct link", "Advantages / disadvantages", "Data status",
              "Checked (UTC)"]
     with open(os.path.join(OUT, "supplier_comparison.csv"), "w", newline="", encoding="utf-8") as f:
@@ -536,7 +590,8 @@ def write_csvs():
                 brk = (brk + (" [" + basis(o) + "]" if brk else "")) or o.get("price_text", "NOT VERIFIED")
                 w.writerow([it["refs"], it["desc"], o["supplier"], o["role"], o["mpn_listed"], o["authorized"],
                             stock if stock is not None else o.get("stock_text", "NOT VERIFIED"), brk, o.get("pack", ""),
-                            o.get("moq") or 1, o.get("multiple") or 1, o.get("shipping", ""), o["url"], o.get("pros_cons", ""),
+                            o.get("moq") or 1, moq_status(o), o.get("multiple") or 1, o.get("shipping", ""), o["url"],
+                            o.get("pros_cons", ""),
                             o["data_status"], o.get("checked", D.META["checked_utc"])])
 
 
@@ -563,7 +618,7 @@ def check() -> int:
             if (exp_c is None) != (got_c in (None, "")) or (exp_c is not None and abs(got_c - exp_c) > 0.005):
                 bad.append(f'{it["refs"]} {s} boards: cost {got_c} != {exp_c}')
         exp_q = qty_to_buy(it, o, boards, spares_on)
-        got_q = sl.cell(row=2 + i, column=10).value
+        got_q = sl.cell(row=2 + i, column=[c.column for c in sl[1] if c.value == "Quantity to purchase"][0]).value
         n += 1
         if got_q != exp_q:
             bad.append(f'{it["refs"]} Shopping List quantity {got_q} != {exp_q}')

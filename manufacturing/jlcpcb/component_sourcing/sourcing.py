@@ -138,9 +138,12 @@ LINES = [
     L("R10", "10.0R 0.1% 3W RS02B10R00BE12", "Axial P20.32", "", "RS02B10R00BE12", "Vishay Dale", mode="customer",
       why="not in the JLCPCB library; needs symmetric lead forming and flat mounting 1 mm above the board"),
     L("R30", "100R 1% 2W PR02000201000FA100", "Axial P12.7", "", "PR02000201000FA100", "Vishay", mode="customer",
-      why="not in the JLCPCB library (only the forbidden 5 % version is); must be mounted 3 mm above the board, leaning away from U12"),
-    L("J4,J5,J6,J7", "4 mm banana jack, M6 thread", "panel jack", "", "(not chosen)", "", mode="customer",
-      why="panel-mount hardware with no part number in the design; mounting stack to be settled from the jack's drawing"),
+      why="not in the JLCPCB library (only the forbidden 5 % version is); must be mounted 3 mm above the board, leaning away from "
+          "U12; bought as PR02000201000FR500, the reel code of the same resistor (procurement/component_sourcing_report.md)"),
+    L("J4,J5,J6,J7", "4 mm banana socket BU 10, M6 x 0.75", "panel jack", "", "930147000", "Hirschmann Test & Measurement",
+      mode="customer",
+      why="clamped socket, fitted last; the design names no part: chosen from the maker's drawing "
+          "(procurement/component_sourcing_report.md), mounting stack in procurement/manual_installation_guide.md section 5"),
 ]
 
 # On the board but never a BOM line: reason shown in the reports.
@@ -154,10 +157,10 @@ NOT_PARTS = {
 ALSO_CHECK = {
     "C24460": "OPA2277UA/2K5 (exact U3 part, reel)",
     "C179908": "OPA2277UA/2K5E4 (exact U3 part)",
-    "C24668": "OPA2277U (the proposed U3 substitute, tube)",
+    "C24668": "OPA2277U (same device as the approved U3 part C485984, tube packaging; not in the BOM)",
     "C2156492": "REF5025AIDGKR (U2: same device as C75881 on another reel)",
     "C1348460": "INA128PG4 (U6/U7 exact device, other ordering code)",
-    "C28937": "INA128PA (lower grade; NOT proposed)",
+    "C28937": "INA128PA (lower grade; not used)",
     "C1986495": "ABLS-7.680MHZ-D-4-Y-T (Y1: 18 pF, 100 ohm)",
     "C5729136": "HCM497680000BBET (Y1: 12 pF, 100 ohm)",
     "C469122": "B3W-1000 (sealed, washable 6 x 6 mm tact switch for SW1)",

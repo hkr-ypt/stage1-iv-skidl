@@ -9,10 +9,10 @@ installation and cleaning work was done.
 | Was open | Now |
 |---|---|
 | Approve the three substitutions (U3, D7, Y1)? | Approved by the owner. One BOM/CPL pair; the "strict" pair is removed |
-| The J4-J7 jack chosen from a drawing | Hirschmann T&M BU 10 (930147000): fits the hole and pad unchanged, no washers (`procurement/procurement_validation.md` check 8) |
-| Can the customer-fitted exact parts be bought? | All seven were in stock at an authorized distributor on 2026-12-02 (`procurement/parts_to_order.xlsx`). See 1.4 and 1.5 for the two qualifications |
+| The J4-J7 jack chosen from a drawing | Hirschmann T&M BU 10 (930147000): fits the hole and pad unchanged, no washers (`procurement/procurement_validation.md` check 8). The front-panel arrangement is not settled: 1.9 |
+| Can the customer-fitted exact parts be bought? | All seven were in stock at a listed distributor on 2026-12-02 (`procurement/parts_to_order.xlsx`). See 1.4 to 1.7 for the qualifications |
 | Who fits the out-of-stock through-hole parts | The owner (`procurement/manual_installation_guide.md`) |
-| The character limit of the Assembly remark | 500, from the page's code. The first issue's 1414-character text would have been cut off; replaced by a 495-character text plus an attached PDF |
+| The character limit of the Assembly remark | 500, from the page's code. The first issue's 1414-character text would have been cut off; replaced by a 492-character text plus an attached PDF |
 | How JLCPCB cleans boards | Two named processes, dry ice and solvent, both without published process data; see 1.1 |
 | Whether the confirmations wait for an answer | Not unless "Do not confirm automatically" is ticked in the dialog each opens; the guide says to tick it |
 
@@ -20,18 +20,22 @@ installation and cleaning work was done.
 
 | # | Issue | Options | Recommendation |
 |---|---|---|---|
-| 1.1 | **Board Cleaning (decision C1).** Neither of JLCPCB's processes is documented, and "Caution for Special Parts" almost certainly cannot be combined with "No" or with a method | "No"; or "Caution for Special Parts" with the dry-ice-only remark | "No" unless JLCPCB confirms four points in writing (pre-order message in `procurement/jlcpcb_support_messages.md`). The owner's own clean is needed in every case |
+| 1.1 | **Board Cleaning (decision C1).** Neither of JLCPCB's processes is documented, and "Caution for Special Parts" almost certainly cannot be combined with "No" or with a method | "No"; or "Caution for Special Parts" with the dry-ice-only remark | "No" unless JLCPCB confirms five points in writing (pre-order message in `procurement/jlcpcb_support_messages.md`, questions 1-5). The owner's own clean is needed in every case |
 | 1.2 | **Gold Thickness 2 U" with Standard assembly** could not be tried without operating the page; its price is not published | Click it and look | 2 U"; fall back to 1 U" with the handling rules of `order_configuration.md` §3 if the page refuses |
 | 1.3 | **Flying Probe Test fee (decision F1)** is quoted only at JLCPCB's review; whether the choice is offered for a double-sided order and shows an upload control was not observed | Yes (Other Design) with the ODB++ file; or No | Yes; pay with "Review Before Payment" so the fee is seen first |
-| 1.4 | **Prices and minimum quantities at Mouser** for R10, R30 and F1/F2 could not be read by script (stock was read from the makers' own stock-check pages) | Read them on Mouser's pages | Expected to be single-piece sales; if not, TTI and DigiKey also hold R10, and the factory-order fallbacks are in the workbook |
+| 1.4 | **Prices and minimum quantities at Mouser** for R10, R30 and F1/F2 could not be read by script (stock was read from the makers' own stock-check pages; the minimum of 1 in the workbook is inferred and flagged) | Read them on Mouser's pages | If R30's order code is sold only as a 5000 reel, use the 1000-piece back-order of the exact code (Avnet, about USD 104, lead time not shown). If R10 has a larger minimum at Mouser, TTI and DigiKey also hold it; F1/F2 have no other stock (factory box of 3000 or reel of 2000) |
 | 1.5 | **R30 is bought under the reel code PR02000201000FR500**, not the BOM's PR02000201000FA100 (out of stock everywhere; 1000-piece back-order). Same resistor per Vishay's ordering table: only the packaging field differs | Accept the reel code; or back-order 1000 pieces | Accept. It is recorded in the workbook, the sourcing report and the installation guide, and belongs in the build record |
 | 1.6 | **Single source**: R30 and F1/F2 each have stock at one distributor only (Mouser: 2,535 and 3,733 on 2026-12-02) | Buy them first | Order these two lines before, or together with, the boards |
 | 1.7 | **INA128P at ti.com**: ordering needs an account, and a purchase limit is shown only after log-in | TI; else DigiKey or Mouser (authorized, not machine-readable); else Rochester (25 minimum) | TI |
 | 1.8 | PCBA quantity (2 to 5), build time, shipping (decisions Q1, Q2) | | 5, or 3; no engineering preference on the rest |
+| 1.9 | **Front panel for the jacks.** The design carries the board's front edge on the panel-mounted jacks, but no enclosure is defined. With its two nuts a BU 10 clamps the board or a panel, not both | Per jack: a third M6 x 0.75 nut (8 mm across flats, not found as an orderable part) or a spacer; check that panel + spacer + board + nuts fit the 17.5 mm thread; with a metal panel, insulating bushings or the insulated BUG 10 | Decide before buying the jacks if a panel is planned. It does not affect the PCB order: the hole and pad suit any of these |
 
-None of these blocks the order in the sense of a missing part or an
-unverified fit. 1.1 to 1.3 are settled by looking at the page or by
-JLCPCB's reply; 1.4 to 1.7 by opening the distributors' pages.
+None of these needs a change to the order files. 1.1 to 1.3 are settled by
+looking at the page or by JLCPCB's reply; 1.4 to 1.7 by opening the
+distributors' pages; 1.9 by the enclosure design. Each hand-fitted part has
+an authorized purchase path whatever 1.4 shows (the fallbacks are named),
+so the open points decide cost and lead time, not whether the build can be
+completed.
 
 ## 2. Cannot be verified from outside JLCPCB (does not block ordering)
 
@@ -62,7 +66,6 @@ JLCPCB's reply; 1.4 to 1.7 by opening the distributors' pages.
 | 3.8 | The crystal pads are about 1 mm shorter at each outer end than Abracon's recommended land (toe about 0.15 mm at nominal lead span) | The joint still forms along the flat of the lead; inspect Y1 and Y2 on arrival; lengthen the pads on a future revision |
 | 3.9 | JLCPCB's library footprint for the OPA547T has its lead rows 4.19 mm apart; the board's are 3.70 mm (TI's KVT pattern, checked in the design audit) | Hand-soldered into 1.2 mm holes; check the lead form on arrival as the checklist says |
 | 3.10 | The jack contact is a clamped pressure contact on ENIG, on a ring 0.70 mm (top) and 0.95 mm (bottom) wide | The force path is Kelvin-sensed and carries 150 mA at most; the sense jacks feed 50 kΩ dividers. The first nut turns on the pad as it is tightened, which wipes the contact; checked to under 0.1 Ω after fitting |
-| 3.11 | With its two nuts a BU 10 socket clamps the board or a front panel, not both | A front-panel arrangement ("carry the front edge on the panel-mounted jacks") needs a third M6 x 0.75 nut or a spacer per jack and is not designed yet; it does not affect the order |
 | 3.12 | SW1 is specified by its maker for single-sided boards and 3 s of hand soldering; here its two ground pins sit in solid copper on plated holes | Spares are bought; the installation guide gives the two-attempt procedure |
 
 ## 4. The three approved substitutions, for the record
@@ -81,9 +84,9 @@ against the 3.0 Ω the J7 fault analysis needs); the 5 % PR02 for R30
 ## 5. Open items inherited from the design documents (not caused by this order)
 
 - `docs/bringup_checklist.md` §1 still says the jack is to be chosen and
-  its mounting stack written "here". The choice and the stack are in
-  `procurement/manual_installation_guide.md` §5; the design documents were
-  not edited by this work.
+  its mounting stack written "here". The choice and the board-face stack
+  are in `procurement/manual_installation_guide.md` §5; the design
+  documents were not edited by this work. The panel arrangement is 1.9.
 - `docs/FAB_CONSTRAINTS.md` still says "No fabricator has been chosen yet".
   The board meets JLCPCB's limits as it stands (readiness report A.1), so
   nothing was regenerated.

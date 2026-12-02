@@ -6,7 +6,7 @@ jlcpcb.com/capabilities and the help centre on that date.
 
 ## Verdict
 
-**The design is ready to order** as a PCB plus partial assembly: JLCPCB
+**The files are ready to order** as a PCB plus partial assembly: JLCPCB
 fabricates the board and fits 111 of the 123 components. It is **not** a
 board that arrives complete: 12 positions are fitted by the customer,
 because their exact parts are out of stock at JLCPCB, are not in its
@@ -14,14 +14,23 @@ library, or are fitted after the wash. No fabrication rule blocks the
 order. Two items are marginal against JLCPCB's stated limits and are
 accepted with a mitigation (A.2).
 
+**Before paying**, the owner still has to make the checks no script could
+make (`order_configuration.md` §0 "Before you pay"): the price and minimum
+quantity of R30, R10 and F1/F2 at Mouser, and two options on the quote
+page (Gold Thickness 2 U" with assembly; the Board Cleaning list). Every
+hand-fitted part has an authorized purchase path whatever those checks
+show: if Mouser sells R30 only by the 5000 reel, the fallback is a
+1000-piece back-order of the exact code (about USD 104, lead time not
+shown), which would delay the build but not change the order.
+
 Status of what the design documents made a condition of ordering
 (update of 2026-12-02, second pass):
 
 | Condition | Status |
 |---|---|
 | The three substitutions (U3, D7, Y1) | Approved by the owner; there is one BOM/CPL pair |
-| The J4-J7 jack chosen from a drawing | **Met**: Hirschmann T&M BU 10 (930147000), read from the maker's drawing and instruction; fits the 6.1 mm hole and the 10.16 mm pad with no washers (`procurement/component_sourcing_report.md`, `procurement/procurement_validation.md` check 8) |
-| The customer-fitted parts confirmed purchasable | **Met for stock, open for three prices**: all seven parts were in stock at an authorized distributor on 2026-12-02. R30 is in stock only under its reel packaging code (same resistor). Mouser's prices for R10, R30 and F1/F2 could not be read by script (`procurement/parts_to_order.xlsx`) |
+| The J4-J7 jack chosen from a drawing | **Met for the board**: Hirschmann T&M BU 10 (930147000), read from the maker's drawing and instruction; fits the 6.1 mm hole and the 10.16 mm pad with no washers and no change to the board (`procurement/component_sourcing_report.md`, `procurement/procurement_validation.md` check 8). **Open, and not part of this order:** how the jacks also hold a front panel; no enclosure is defined in the design (`unresolved_issues.md` 1.9) |
+| The customer-fitted parts confirmed purchasable | **Met for stock, open for three prices and three minimum quantities**: all seven parts were in stock at a listed distributor on 2026-12-02 (only the TI line was read from the supplier's own page; the others from the FindChips aggregator or the makers' stock-check feeds). R30 is in stock only under its reel packaging code (same resistor). Mouser's prices and minimum quantities for R10, R30 and F1/F2 could not be read; for R30 the minimum decides between about nine pieces and a 1000-piece back-order. Check before paying (`order_configuration.md` §0) |
 
 What the owner still decides or confirms before paying is listed in
 `order_configuration.md` §0 and `unresolved_issues.md` §1.
@@ -36,7 +45,7 @@ What the owner still decides or confirms before paying is listed in
 | `kicad-cli pcb drc --refill-zones --schematic-parity --all-track-errors` on the board | 0 errors, 0 unconnected, 0 parity issues; 2 warnings, both `silk_edge_clearance` at J3 (pre-existing, explained in A.2) |
 | Same DRC on the fabrication copy (`scripts/export_fab.sh`) | same, plus 1 expected `lib_footprint_mismatch` on R14, whose solder paste the script removes |
 | Working tree after the build | clean except `stage1_iv.net`, whose only change is its date stamp (restored) |
-| `scripts/validate.py --live` | all 39 checks PASS (`bom/bom_validation.md`, `cpl/cpl_validation.md`) |
+| `scripts/validate.py --live` | all 24 checks PASS (`bom/bom_validation.md`, `cpl/cpl_validation.md`) |
 
 Not run: the `--autoplace` bootstrap and the fault-injection script
 (`tools/test_guard_fails.sh`), which test the generators, not the board.
@@ -128,7 +137,7 @@ checklist makes flux removal and a dry bake mandatory.
 
 | Service | Status |
 |---|---|
-| Default process | No-clean paste; "by default we do not wash the boards"; a thin, slightly tacky residue from the hand soldering is considered acceptable |
+| Default process | No-clean paste; "by default we do not wash the boards"; after wave soldering "a small amount of transparent, slightly tacky flux residue may remain" (JLCPCB); similar residue is expected at the joints JLCPCB solders by hand (U5, J2, J3) |
 | Board Cleaning | Three choices: "Dry-ice cleaning" (about USD 0.16 per piece), "Solvent-based cleaning" (about USD 0.25 per piece), "Caution for Special Parts" (with a remark box); one more day. Described by JLCPCB as a service for boards with "strict appearance requirements" |
 | Method parameters, solvent, rinse, drying, ESD control, cleanliness level | **Not published** for either process |
 | Whether the three choices combine | Almost certainly not: the quote page draws every advanced option as one single-choice list |
@@ -145,7 +154,7 @@ sources in `procurement/cleaning_method_assessment.md` and
 | Y1, Y2 HC-49S crystals | Hermetic. Neither maker's data sheet has a cleaning rule; the general rule for quartz crystals is no ultrasonic cleaning and no shock | No ultrasonic, by anyone; the dry-ice jet kept off them |
 | J1 screw terminal | Open cavities hold liquid; the checklist fits it after the wash | Not fitted by JLCPCB |
 | J3 USB-C | Open shell, no sealing stated; fitted by JLCPCB | No liquid cleaning at JLCPCB; kept dry in your wash |
-| C5-C8 aluminium electrolytics, LED1 | Makers allow alcohol only, for limited times; halogenated solvents damage electrolytics | No unnamed solvent; your wash uses isopropyl alcohol, under five minutes |
+| C5-C8 aluminium electrolytics, LED1 | Nichicon (C7) recommends only isopropyl alcohol and a few named water-based cleaners, 5 min in total, cleaner at 60 °C or below, and says to consult it before using anything else; halides that get into the capacitor corrode it from inside. Rubycon (C5, C6) and Honor (C8) cleaning texts could not be obtained, so Nichicon's rule is applied to all four. Lite-On (LED1): alcohol only (ethyl or isopropyl), room temperature, under one minute | No unnamed solvent; your wash uses isopropyl alcohol, under five minutes |
 | C17/C18 polymer tantalum | "compatible with most PCB board cleaning systems". MSL 3: unsoldered parts are dried at 40 °C only. Soldered, the part is rated for 125 °C | No restriction on cleaning or on drying the finished board. The 40 °C figure binds JLCPCB before reflow only. (The first issue of this report read it as a limit on the bake: corrected) |
 | F1, F2 | "Avoid contact of PTC device with chemical solvent" (Bel) | Fitted after your wash |
 | R30 | Lacquer "not resistant to aggressive fluxes and cleaning solvents"; tested with isopropyl alcohol | Rosin flux and alcohol only |

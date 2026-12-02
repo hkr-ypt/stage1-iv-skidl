@@ -41,7 +41,7 @@ edge, R10 along the top edge.
 | Tip temperature | 330-350 °C for lead-free solder, 310-330 °C for tin-lead. **Never above 350 °C for SW1** (Omron: "350°C max. at the tip of the soldering iron") |
 | Solder wire | 0.5-0.8 mm, **rosin core, J-STD-004 type ROL0** (formerly "RMA"). Alloy Sn96.5/Ag3/Cu0.5 (SAC305), which matches JLCPCB's lead-free joints; Sn63/Pb37 is technically fine for these fresh through-hole joints if you do not need the board lead-free |
 | Extra flux | A rosin ROL0 flux pen or gel, used sparingly and only on the pour pins. No water-soluble (organic-acid) flux: the board cannot be water-washed. No "no-clean" liquid flux of unknown chemistry near U6/U7: its residue is made to stay and smears into a film under IPA |
-| Why rosin ROL0 | Its residue is non-corrosive and dissolves in isopropyl alcohol, the cleaner `docs/bringup_checklist.md` prescribes "for rosin"; R30's lacquer "is not resistant to aggressive fluxes" (Vishay doc. 28729) |
+| Why rosin ROL0 | Its residue is non-corrosive and dissolves in isopropyl alcohol, the cleaner `docs/bringup_checklist.md` prescribes "for rosin"; R30's lacquer "is not resistant to aggressive fluxes and cleaning solvents" (Vishay doc. 28729) |
 | ESD | Grounded mat and wrist strap. INA128P: charged-device model rating only ±50 V (TI SBOS051G §6.2), below the 250 V that a standard process is assumed to handle |
 | Forming | Round-nose pliers, flat-nose pliers, flush cutters, a caliper, a 1 mm and a 3 mm spacer (card or a drill shank) |
 | Jacks | Two thin 8 mm open-end spanners, or one spanner and an 8 mm hollow-shaft nut driver; a torque screwdriver or small torque wrench reading 0.6 N·m if you have one |
@@ -50,11 +50,14 @@ edge, R10 along the top edge.
 | Cleaning | See the SOP: 99 % isopropyl alcohol, lint-free swabs, a soft ESD-safe brush |
 
 **Pins in solid ground copper** (no thermal relief; `bringup_checklist.md`
-§1 "Ground pins in the pours"): U6 pin 2, R10 pad 2, both DGND pins of SW1,
-J1 pin 4. Use the large tip, a drop of flux, and hold until the solder flows
-into the hole and wets the pin all round, typically 5-8 s; do not raise the
-temperature instead. The joints JLCPCB made on J2 pin 3 and J3's shell are
-of the same kind: look at them too.
+§1 "Ground pins in the pours"): U6 pin 2, R10 pad 2, J1 pin 4, and the two
+DGND pins of SW1. For U6, R10 and J1: use the large tip, a drop of flux, and
+hold until the solder flows into the hole and wets the pin all round,
+typically 5-8 s (*practice*); do not raise the temperature instead.
+**Exception, SW1:** Omron limits hand soldering to 350 °C at the tip and
+3 s per pin, with at most two solderings five minutes apart. Never hold the
+iron on SW1 for 5-8 s; follow the SW1 section. The joints JLCPCB made on J2
+pin 3 and J3's shell are of the same kind: look at them too.
 
 **Workmanship target for every soldered joint** (the usual IPC-A-610
 criteria for plated through-holes, *practice*): solder on the bottom land
@@ -77,7 +80,8 @@ lead and not the fillet. Do not trim the pins of U6, U7, SW1 or J1.
    not with a drill (the holes are plated).
 3. Check that the two R14 pads on the bottom, next to U7, are **empty and
    clean**. They stay empty.
-4. Lay out the parts for one board and check each against §3 "Identify".
+4. Lay out the parts for one board and check each against the "Identify"
+   rows of §3 and §4 and the jack dimensions in §5.
 
 ---
 
@@ -139,12 +143,16 @@ without force. Do not bend a lead at the body.
 
 - U6: R11, the gain resistor, lies between pins 1 and 8. Do not bridge or
   disturb it.
-- U7: the two **empty R14 pads** are about 3 mm from pins 1 and 8; R32, R33,
-  D1 and D3 are 2-3 mm from the pins. Keep solder and flux off the R14 pads.
+- U7: two bottom-side neighbours. **R13** (40.2 kΩ 0.1 %, the SENSE− leg
+  of the Kelvin attenuator) lies between the two pin rows, about 3.2 mm
+  from pin 3 and 3.6 mm from pins 2 and 4; the two **empty R14 pads** are
+  about 3 mm from pins 1 and 8. Do not bridge to R13; keep solder and flux
+  off R13 and the R14 pads. (R32, R33, D1 and D3, 2-3 mm from the pins, are
+  on the top side.)
 
 **Checks.**
 - Visual: notch toward the top edge on both; eight bright fillets each; no
-  bridge between neighbouring pins or to R11 / the R14 pads.
+  bridge between neighbouring pins or to R11 / R13 / the R14 pads.
 - **Before inserting the parts** (empty holes, board unpowered), measure the
   two gain positions, because once the INA128 is in, its internal resistor
   network (25 kΩ from each RG pin to an input amplifier's output, then the
@@ -184,17 +192,25 @@ it**, so that the two terminations are at the same height and temperature.
 R10 is the current shunt; a difference between its two ends shows up as a
 thermal-EMF offset (measured in checklist §8).
 
-1. Mark each lead 10.16 mm from the middle of the body (20.32 mm between
-   the marks). With a body of maximum length that is 2.26 mm from the end
-   of the clean-lead zone.
-2. Grip the lead with flat-nose pliers between the body and the mark, and
-   bend the free end 90° over the plier jaw. Never lever against the end
-   cap. Same radius both sides.
-3. Insert with a 1 mm spacer (card) under the body; check that the body is
+1. The target: the vertical part of each lead 10.16 mm from the middle of
+   the body (20.32 mm between the two, the hole pitch). A bend is not
+   sharp, so the vertical part ends up outboard of the point where the
+   bend starts by about the bend radius plus half the lead (0.8 mm lead):
+   put the plier jaw edge about 0.8-1 mm **inside** that 10.16 mm point,
+   i.e. about 9.2-9.4 mm from the middle of the body. That is still
+   outside the maker's clean-lead zone (15.80 mm end to end, 7.90 mm from
+   the middle).
+2. Grip the lead with flat-nose pliers between the body and that point,
+   and bend the free end 90° over the plier jaw. Never lever against the
+   end cap. Same jaw position and radius both sides.
+3. Check the formed pitch against the board before going further: both
+   leads must drop into the 1.4 mm holes without being sprung. Adjust
+   both sides equally if not.
+4. Insert with a 1 mm spacer (card) under the body; check that the body is
    level and parallel to the board edge.
-4. Solder pad 1 (ISENSE_HI) normally. **Pad 2 (AGND) is a pour pin**: large
+5. Solder pad 1 (ISENSE_HI) normally. **Pad 2 (AGND) is a pour pin**: large
    tip, flux, long dwell. No soldering condition is given by the maker.
-5. Remove the spacer, trim the leads.
+6. Remove the spacer, trim the leads.
 
 **Checks.**
 - Visual: body level, 1 mm clear, both bends alike; full fillets, pad 2
@@ -207,7 +223,7 @@ thermal-EMF offset (measured in checklist §8).
 
 | | |
 |---|---|
-| Identify | Bought as **PR02000201000FR500** (the reel packaging of the design's PR02000201000FA100; same resistor, see `component_sourcing_report.md`). Five colour bands **brown-black-black-black-brown** (100 Ω, 1 %). Leads 0.78 mm and **non-magnetic** (copper). A part with four bands and a gold band is the forbidden 5 % version; a part whose leads a magnet attracts is the 1.3 W FeCu version |
+| Identify | Bought as **PR02000201000FR500** (the reel packaging of the design's PR02000201000FA100; same resistor, see `component_sourcing_report.md`). Colour code (Vishay: "four or five colored bands") ending in a **brown** tolerance band (1 %): brown-black-black-black-brown, or brown-black-brown-brown. A **gold** last band is the forbidden 5 % version. Leads 0.78 mm and **non-magnetic** (copper); a part whose leads a magnet attracts is the 1.3 W FeCu version |
 | Position | Pad 1 at (87.75, 75.70), pad 2 at (87.75, 63.00): parallel to the jack edge, between the jacks and U12 |
 | Footprint | `R_Axial_DIN0411_L9.9mm_D3.6mm_P12.70mm_Horizontal`: 12.70 mm hole pitch, 1.2 mm holes; top side |
 | Size | Body up to 10.0 mm long and 3.9 mm diameter; leads Cu 0.78 ± 0.05 mm (Vishay doc. 28729) |
@@ -267,7 +283,7 @@ side**, as the SOP's step 6 describes. Nothing in this stage is washed.
 
 | | |
 |---|---|
-| Identify | Bel Fuse (not Bourns: only the footprint name says Bourns). Yellow-ochre disc marked "bel" or "b", the current code and "RM". **Measure each part before fitting: 3.0-7.5 Ω** |
+| Identify | Bel Fuse (not Bourns: only the footprint name says Bourns). Disc marked "bel" or "b", the hold-current code and "RM" (Bel). **Measure each part before fitting: 3.0-7.5 Ω** |
 | Positions | F1: pad 1 (90.60, 92.00), pad 2 (85.50, 90.80), at the bottom board edge next to J5. F2: pad 1 (85.50, 44.85), pad 2 (90.60, 46.05), between J7 and U6 |
 | Footprint | `Fuse:Fuse_Bourns_MF-RG300`: two 1.0 mm holes, 5.1 mm apart along the board and offset 1.2 mm; top side |
 | Size | 7.9 mm wide, 13.0 mm high, 3.8 mm thick (maxima); lead spacing 5.1 mm typical, leads 0.51 mm (24 AWG), front-to-back lead offset 2.2 mm typical (Bel 0ZRM data sheet, Fig. 1) |
@@ -294,8 +310,9 @@ across its two holes.
    from the TP5 wire stub: keep them apart.
 3. Solder from the bottom, 2-3 s per joint (*practice*; Bel gives only a
    wave profile: 260 °C peak, 10 s). Trim.
-4. Leave the body free. No glue, sleeve or potting: the polymer has to
-   expand to trip (Bel cautionary note 6).
+4. Leave the body free (*practice*). Bel's note 6 says that if potting is
+   mandated, rigid compounds are to be avoided because the PTC must expand
+   to trip.
 
 Soldering raises a PTC's resistance; Bel specifies it as at most 7.5 Ω
 (R1max) an hour afterwards. That is the upper limit of the check below.
@@ -323,7 +340,9 @@ pair NRST, lower pair DGND).
 
 **Maker's rules (Omron A205-E1-04).**
 - "Manual Soldering: Soldering temperature: 350°C max. at the tip of the
-  soldering iron. Soldering time: 3 s max."
+  soldering iron. Soldering time: 3 s max. for a 1.6-mm thick, single-side
+  PCB." (This board is 1.6 mm but double-sided with plated holes, which
+  takes more heat: the limit is tight.)
 - "Do not solder the Switch more than twice, including rectification
   soldering. An interval of five minutes is required between the first and
   the second soldering."
@@ -402,13 +421,21 @@ about 6 mm inside the board edge and the screws are reached from above.
   is measured before it touches the board: the +5 V terminal is unprotected
   and next to −15 V).
 
+### After the four stage B parts
+
+Clean their twelve joints locally, `post_pcba_cleaning_sop.md` step 6,
+**before** the jacks go on: the jacks are clamped dry onto clean pads, and
+F1 and F2 sit next to J5 and J7.
+
 ---
 
 ## 5. Stage C: the jacks J4-J7
 
 **Part: Hirschmann Test & Measurement BU 10, article 930147000** (in the
 USA also under the Altech label). Bare nickel-plated brass 4 mm socket,
-thread M6 x 0.75, supplied with two hexagon nuts. Data sheet:
+thread M6 x 0.75. The maker's drawing and photograph show two hexagon
+nuts with the socket; the data sheet does not say so in words, so count
+them on receipt. Data sheet:
 <https://www.farnell.com/datasheets/4799193.pdf>; maker's instruction
 BA403: <https://www.hirschmann-testmeasurement.com/tum.download_betriebsanleitung/BA403>.
 
@@ -510,8 +537,13 @@ must be longer than that (20 mm, for example).
 - With its two nuts a socket clamps the board **or** a panel, not both. If
   the sockets are also to hold a front panel ("carry the front edge on the
   panel-mounted jacks", checklist §1 "Mechanical"), each needs a further
-  M6 x 0.75 nut or a spacer, and that arrangement is not designed yet. It
-  does not affect the order or the electrical fit.
+  M6 x 0.75 nut (8 mm across flats) or a spacer, the whole stack (panel,
+  spacer, board, nuts) must fit the 17.5 mm thread, and a metal panel needs
+  insulating bushings (or the insulated BUG 10 instead). No enclosure is
+  defined in the design, so this arrangement is **not designed and not in
+  the parts list**: it is an open decision for you
+  (`reports/unresolved_issues.md` 1.9). It does not affect the PCB order or
+  the electrical fit on the board.
 - Fixed-shroud safety plugs generally do not mate with a bare socket that
   stands only 2.5 mm proud: use plain or retractable-sleeve 4 mm plugs.
 
@@ -519,9 +551,11 @@ must be longer than that (20 mm, for example).
 
 ## 6. After the last part
 
-1. Local cleaning of the Stage B joints: SOP step 6.
-2. Electrical cleanliness checks: SOP step 7.
-3. Then `docs/bringup_checklist.md` from §2.
+1. Electrical cleanliness checks: SOP step 7.
+2. Then `docs/bringup_checklist.md` from §2.
+
+(The local cleaning of the stage B joints, SOP step 6, comes before the
+jacks: see the end of §4.)
 
 ## 7. Where each fact comes from
 

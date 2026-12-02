@@ -171,23 +171,32 @@ def c4_mpns():
 
 def c5_c6_offers():
     rec_offers = [W.recommended(it) for it in D.ITEMS]
-    auth = [f'{o["supplier"]}: {o["authorized"]}' for o in rec_offers]
-    not_flagged = [o["supplier"] for o in rec_offers if not o["authorized"].lower().startswith("yes")]
+    auth = [f'{o["supplier"]} ({it["refs"]}): {o["authorized"].split(":")[0].split(",")[0]}'
+            for it, o in zip(D.ITEMS, rec_offers)]
+    not_est = [f'{o["supplier"]} ({it["refs"]})' for it, o in zip(D.ITEMS, rec_offers)
+               if not o["authorized"].lower().startswith("yes")]
     rec(5, "Distributor authorization", "NOTE",
-        "recommended sources: " + " | ".join(sorted(set(auth))) +
-        (f". Not confirmed as authorized by any page read: {', '.join(not_flagged)} (stated in the workbook)."
-         if not_flagged else ". No broker or marketplace seller is recommended."))
-    ver = [it["refs"] for it in D.ITEMS if W.basis(W.recommended(it)) == "Verified"]
-    ref = [it["refs"] for it in D.ITEMS if W.basis(W.recommended(it)) == "REFERENCE, NOT VERIFIED"]
-    non = [it["refs"] for it in D.ITEMS if W.basis(W.recommended(it)) == "NO PRICE READ"]
-    nostock = [it["refs"] for it in D.ITEMS if not W.recommended(it).get("stock")]
-    short = [f'{it["refs"]} ({W.recommended(it)["stock"]} in stock, {W.qty_to_buy(it, W.recommended(it), 5)} wanted)'
-             for it in D.ITEMS if (W.recommended(it).get("stock") or 0) < W.qty_to_buy(it, W.recommended(it), 5)]
+        "recommended sources: " + "; ".join(auth) +
+        (f". Authorization NOT established for: {', '.join(not_est)} (stated in the workbook, with flagged-authorized "
+         "alternatives)" if not_est else "") + ". No broker or marketplace seller is recommended.")
+    kinds = {}
+    for it, o in zip(D.ITEMS, rec_offers):
+        kinds.setdefault(o["data_status"].split(" (")[0].split(":")[0].split(".")[0], []).append(it["refs"])
+    nostock = [it["refs"] for it, o in zip(D.ITEMS, rec_offers) if not o.get("stock")]
+    short = [f'{it["refs"]} ({o["stock"]} in stock, {W.qty_to_buy(it, o, 5)} wanted)'
+             for it, o in zip(D.ITEMS, rec_offers) if (o.get("stock") or 0) < W.qty_to_buy(it, o, 5)]
+    by_basis = {}
+    for it, o in zip(D.ITEMS, rec_offers):
+        by_basis.setdefault(W.basis(o), []).append(it["refs"])
+    moq = [it["refs"] for it, o in zip(D.ITEMS, rec_offers) if W.moq_status(o) != "VERIFIED"]
     rec(6, "Live stock and pricing", "FAIL" if nostock or short else "NOTE",
         (f"NO STOCK at the recommended source: {nostock}; " if nostock else "") + (f"SHORT: {short}; " if short else "") +
-        f"stock read by a script for all 7 lines and sufficient for 5 boards with spares. Price read by a script: {'; '.join(ver)}. "
-        f"Price is a labelled reference figure: {'; '.join(ref) or 'none'}. No price read: {'; '.join(non) or 'none'}. "
-        "Mouser's prices must be read on its pages.")
+        f"stock figures as read on {D.META['checked_utc']} (not re-read by this run), by kind of source: " +
+        "; ".join(f"{k}: {', '.join(v)}" for k, v in kinds.items()) +
+        ". Enough stock for 5 boards with spares on every line. Price basis: " +
+        "; ".join(f"{k}: {', '.join(v)}" for k, v in by_basis.items()) +
+        f". Minimum order NOT VERIFIED (inferred) for: {', '.join(moq) or 'none'}. Only the TI line was read from the "
+        "supplier's own purchase page; the rest must be confirmed on the supplier's page when ordering.")
 
 
 def c7_quantities():
@@ -286,9 +295,11 @@ def c9_install(board):
                 problems.append(f'{m["ref"]} pin {num}: board {nets.get(num)}, map {net}')
         if set(nets) != set(m["nets"]):
             problems.append(f'{m["ref"]}: pins {sorted(nets)}')
+    npins = sum(len({p["num"] for p in fps[m["ref"]]["pads"]}) for m in D.INSTALL)
+    nholes = sum(len(fps[m["ref"]]["pads"]) for m in D.INSTALL)
     rec(9, "Installation instructions against the design and data sheets", "FAIL" if problems else "PASS",
-        "; ".join(problems) or "all 12 rows of the Installation Map agree with the board file in position, side, footprint and "
-        "the net of every pin (48 pins). Mounting heights, lean and order are the bring-up checklist's (section 1); maker "
+        "; ".join(problems) or f"all 12 rows of the Installation Map agree with the board file in position, side, footprint and "
+        f"the net of every pin ({npins} pin numbers on {nholes} pads). Mounting heights, lean and order are the bring-up checklist's (section 1); maker "
         "limits quoted in the guide (INA128P 300 C / 10 s; B3F-1000 350 C / 3 s / two solderings / not washable; MKDS "
         "0.5-0.6 N.m; BU 10 0.6 N.m; PR02 1 mm minimum height; Bel solvent caution) were read from the makers' documents "
         "listed in sources.md.")
@@ -314,14 +325,51 @@ def c10_c11_cleaning():
         "(maker: avoid solvent contact) and SW1 (maker: cannot be washed) are fitted after the wash. Table of limits with "
         "sources: post_pcba_cleaning_sop.md.")
     sop = open(os.path.join(PROC, "post_pcba_cleaning_sop.md"), encoding="utf-8").read()
-    need = ["SW1", "J1", "J4-J7", "R14", "DAC_ARM", "DAC_VREF", "60", "isopropyl"]
-    missing = [w for w in need if w not in sop]
-    rec(11, "The cleaning procedure does not contradict the bring-up checklist", "FAIL" if missing else "PASS",
-        ("SOP does not mention " + ", ".join(missing)) if missing else
-        "checklist section 1: 'fit SW1, J1 and the jacks after the wash' (kept; F1 and F2 added to that group); 'IPA for rosin' "
-        "(kept); 'bake it dry, for example 1 h at 60-70 C' (kept, at the lower end); the high-impedance nodes it lists are the "
-        "ones the SOP cleans and checks; the SOP's resistance checks are the checklist's own section 2 values. The comparison "
-        "table is in post_pcba_cleaning_sop.md.")
+    chk = open(os.path.join(REPO, "docs", "bringup_checklist.md"), encoding="utf-8").read()
+    s1 = " ".join(chk[chk.index("## 1. Assembly"):chk.index("## 2. Unpowered checks")].split())
+    s2 = " ".join(chk[chk.index("## 2. Unpowered checks"):chk.index("## 3. First power")].split())
+    problems, done = [], []
+    m = re.search(r"(\d+) h at (\d+)[-–…](\d+) °C", s1)
+    if not m:
+        problems.append("checklist bake window not found")
+    else:
+        h, lo, hi = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        if not (lo <= D.BAKE["after_wash_c"] <= hi and D.BAKE["after_wash_min"] >= 60 * h):
+            problems.append(f"SOP bake {D.BAKE['after_wash_c']} C / {D.BAKE['after_wash_min']} min outside the checklist's "
+                            f"{h} h at {lo}-{hi} C")
+        else:
+            done.append(f"bake: checklist '{m.group(0)}', SOP {D.BAKE['after_wash_c']} °C for {D.BAKE['after_wash_min']} min")
+    tab = sop[sop.index("Parts that must **not** be on the board during the wash"):sop.index("## Step 1.")]
+    for part in ("SW1", "J1", "J4-J7"):
+        if part not in tab:
+            problems.append(f"{part} missing from the SOP's after-the-wash table")
+    if "fit SW1, J1 and the jacks after the wash" not in s1:
+        problems.append("checklist wording for the after-wash parts changed")
+    else:
+        done.append("after-wash parts: checklist 'fit SW1, J1 and the jacks after the wash', SOP table SW1, J1, J4-J7 "
+                    "(plus F1, F2)")
+    if "IPA for rosin" not in s1 or "isopropyl alcohol" not in sop.lower():
+        problems.append("cleaner differs from the checklist's 'IPA for rosin'")
+    else:
+        done.append("cleaner: checklist 'IPA for rosin', SOP isopropyl alcohol with rosin flux")
+    st7 = sop[sop.index("### Checks that are already in the bring-up checklist"):sop.index("### Additional checks proposed here")]
+    pairs = [("≈ 100 kΩ", "≈ 100 kΩ"), ("between about 0.3 and 1 MΩ", "between about 0.3 and 1 MΩ"),
+             ("open, more than 10 MΩ", "open (> 10 MΩ)"), ("30-50 kΩ", "30…50 kΩ"), ("> 10 MΩ", "> 10 MΩ"),
+             ("13-17.5", "13…17.5"), ("≈ 0 Ω", "≈ 0 Ω")]
+    n = 0
+    for in_sop, in_chk in pairs:
+        if in_sop.replace("> 10 MΩ", "more than 10 MΩ") in st7 or in_sop in st7:
+            n += 1
+            if in_chk not in s2:
+                problems.append(f"SOP step 7 value '{in_sop}' not found in checklist section 2 as '{in_chk}'")
+    done.append(f"{n} step-7 values each found in checklist section 2")
+    for node in ("R14", "R7", "C14", "R35", "R37", "C48", "U7"):
+        if node not in sop:
+            problems.append(f"{node} (checklist flux-removal list) not in the SOP")
+    done.append("the checklist's flux-removal nodes (U7, R14, R7, C14, R35, R37, C48) are all in the SOP's wash priorities")
+    rec(11, "The cleaning procedure does not contradict the bring-up checklist", "FAIL" if problems else "PASS",
+        "; ".join(problems) or "compared by the script: " + "; ".join(done) + ". The full comparison table is at the end of "
+        "post_pcba_cleaning_sop.md.")
 
 
 def c12_c13():
@@ -371,7 +419,7 @@ def c16_design_untouched():
     design = [p for p in outside if any(p == d or p.startswith(d + "/") for d in DESIGN_PATHS)]
     rec(16, "No PCB, schematic, SKiDL or firmware change was introduced", "FAIL" if design else "PASS",
         (f"design files changed: {design}" if design else
-         f"compared with the branch point {base[:9]}: {len(changed)} paths differ, all under manufacturing/jlcpcb/"
+         f"compared with the branch point {base[:9]}: every changed or new path is under manufacturing/jlcpcb/"
          + (f" except {outside}" if outside else "") + "; the board, schematic, netlist, SKiDL sources, libraries, firmware and "
          "docs/ are byte-identical."))
 

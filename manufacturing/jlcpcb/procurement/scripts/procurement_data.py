@@ -9,9 +9,13 @@ figure that could not be read by a script says so in `data_status`.
 Reading the offers:
   stock         integer as read, or None when no script could read it
   price_breaks  [(quantity, USD each), ...] as read; [] when not read
-  data_status   starts with "Verified" only when both stock and price were read
-                by a script; "Stock verified, PRICE NOT VERIFIED" when only the
-                stock was; "NOT VERIFIED" when neither was
+  data_status   starts with the kind of source: SUPPLIER PAGE (the supplier's own
+                page, read by a script), AGGREGATOR SNAPSHOT (FindChips; the
+                supplier's page was not read), MAKER STOCK-CHECK FEED (Vishay or
+                Bel; the supplier's page was not read), or NOT VERIFIED
+  price_src     "supplier" when price_breaks come from the supplier's own page;
+                otherwise they are the aggregator's
+  moq_verified  False when the minimum order was not read (it is then inferred)
   ref_price_breaks  a reference figure used for the cost estimate when no
                 price could be read; its source is named in data_status and
                 the workbook labels it "REFERENCE, NOT VERIFIED"
@@ -19,7 +23,7 @@ Reading the offers:
 """
 
 META = dict(
-    checked_utc="2026-12-02 16:10-16:40 UTC",
+    checked_utc="2026-12-02 16:05-16:40 UTC",
     checked_note="Each row carries its own check time and method (columns 'Data status' and 'Checked (UTC)'). Stock and price "
                  "move daily: confirm on the supplier's page when you add the part to the cart. DigiKey, Mouser, TTI, Newark "
                  "and RS refuse automated reads, so their figures here come from the makers' own stock-check pages or from the "
@@ -30,9 +34,15 @@ META = dict(
                  "the top (component) side and are soldered on the bottom side, except the jacks, which are clamped, not soldered.",
 )
 
-T_FC = "FindChips aggregator, read by procurement/scripts/findchips.py"
-T_VI = "Vishay's own inventory search (vishay.com, netCOMPONENTS feed), read by procurement/scripts/vishay_stock.py"
-US_OK = "US distributor; ships to California by ground or express from US stock"
+# Three kinds of source, named the same way everywhere (workbook "Data status", reports):
+AGG = "AGGREGATOR SNAPSHOT (FindChips, read by procurement/scripts/findchips.py); supplier page not read"
+FEED_VI = ("MAKER STOCK-CHECK FEED (Vishay inventory search, netCOMPONENTS, read by procurement/scripts/vishay_stock.py); "
+           "supplier page not read")
+FEED_BEL = "MAKER STOCK-CHECK FEED (Stock Check panel of Bel Fuse's product page, OEM Secrets); supplier page not read"
+SUPPLIER = "SUPPLIER PAGE read by script"
+T_FC, T_VI = AGG, FEED_VI          # older names, kept for the rows below
+US_OK = ("US distributor. Shipping options, charges and any order minimum were not read (the site refuses automated "
+         "reads): see them at checkout")
 
 # ---------------------------------------------------------------------------
 # ITEMS: one row per thing to buy
@@ -43,8 +53,8 @@ ITEMS = [
          datasheet="https://www.ti.com/lit/ds/symlink/ina128.pdf",
          drawing="https://www.ti.com/lit/ml/mpdi001a/mpdi001a.pdf",
          buy_from="ti-ina128p", status="",
-         notes="Orderable names of the same device per TI: INA128P, INA128PG4, INA128P.A. NOT the INA128PA / INA128PAG4 "
-               "(lower grade: wider offset, gain error and CMRR limits). No socket. Out of stock at JLCPCB (C1348601), which "
+         notes="Orderable names of the same device per TI: INA128P, INA128PG4, INA128P.A. NOT the INA128PA / INA128PA.A "
+               "(marked 'INA128P A'; lower grade: wider offset, drift and CMRR limits). No socket. Out of stock at JLCPCB (C1348601), which "
                "is why JLCPCB does not fit it.",
          inspect="Marking INA128P (no A after the P). Tube or ESD bag unopened; leads straight and bright; handle at an ESD-safe "
                  "bench."),
@@ -58,7 +68,8 @@ ITEMS = [
                "3.0 ohm; the Bourns MF-R010, Bel 0ZRR/0ZRC and similar 100 mA parts are 2.5 ohm and are NOT equivalent. The taped "
                "version 0ZRM0010FF2C is the same device (no stock anywhere). Spares: a PTC that has tripped during bring-up reads "
                "higher afterwards.",
-         inspect="Marking 'bel' or 'b', the hold-current code and 'RM'. Measure each before fitting: 3.0 to 7.5 ohm."),
+         inspect="Marking 'bel' or 'b', the hold-current code and 'RM'. Measure each before fitting: 3.0 to 7.5 ohm. If the "
+                 "taped code 0ZRM0010FF2C was bought, check the lead form against Bel's Fig. 1."),
     dict(key="J1", refs="J1", per_board=1, spares=1,
          desc="PCB terminal block, 4-way, 5.08 mm, screw (MKDS 1,5/ 4-5,08)", mfr="Phoenix Contact", mpn="1715747",
          package="Through-hole, 4 pins on 5.08 mm, 1.3 mm holes; footprint TerminalBlock_Phoenix_MKDS-1,5-4-5.08",
@@ -68,18 +79,22 @@ ITEMS = [
          notes="Stocked by JLCPCB (C5443561) but deliberately not assembled: the bring-up checklist fits it after the wash.",
          inspect="Green, four positions, marking MKDS 1,5; screws present and turning freely; pins straight."),
     dict(key="JACK", refs="J4, J5, J6, J7", per_board=4, spares=2,
-         desc="4 mm banana socket, bare metal, M6 x 0.75 thread, with two nuts (BU 10)", mfr="Hirschmann Test & Measurement",
+         desc="4 mm banana socket BU 10, bare metal, M6 x 0.75 thread; two nuts drawn by the maker (inclusion not stated in "
+              "words: confirm on the listing)", mfr="Hirschmann Test & Measurement",
          mpn="930147000",
          package="Panel socket clamped in the 6.1 mm plated hole; board footprint Banana_Jack_1Pin (10.16 mm pad)",
          datasheet="https://www.farnell.com/datasheets/4799193.pdf",
-         drawing="https://www.hirschmann-testmeasurement.com/tum.download_betriebsanleitung/BA403",
+         drawing="https://www.farnell.com/datasheets/4799193.pdf",
          buy_from="rs-jack", status="",
-         notes="Model name BU 10; sold in the USA under the Altech label with the same number. Fits the board as built, with "
-               "NO washers: collar 7.5 mm, nuts 8 mm across flats (9.24 mm across corners), both inside the 10.16 mm pad. Do not "
-               "add an M6 washer (12 mm: it would bridge to the ground pour). Tighten to 0.6 N.m at most. The gold-plated "
-               "BU 10 Au (930147700) has the same drawing.",
-         inspect="With a caliper: collar 7.5 mm, nuts 8.0 mm across flats, two nuts per socket, thread enters the board hole "
-                 "freely. Reject nuts wider than 8.6 mm across flats."),
+         notes="Model name BU 10; also listed under the Altech label with the same number. Fits the board as built, with NO "
+               "washers: collar 7.5 mm, nuts 8 mm across flats (9.24 mm across corners), both inside the 10.16 mm pad. Do not "
+               "add an M6 washer (12 mm: it would bridge to the ground pour). Mounting instruction BA403 "
+               "(https://www.hirschmann-testmeasurement.com/tum.download_betriebsanleitung/BA403): 6.0 mm drill, AF 8, 0.6 N.m "
+               "max. If the listing has no nuts, do not use ordinary M6 nuts (1.0 mm pitch): the thread is M6 x 0.75. NOT "
+               "INCLUDED: hardware for a front panel (a third nut or a spacer per jack); the panel arrangement is not designed "
+               "yet. The gold-plated BU 10 Au (930147700) has the same drawing.",
+         inspect="Count two nuts per socket. With a caliper: collar 7.5 mm, nuts 8.0 mm across flats, thread enters the board "
+                 "hole freely. Reject nuts wider than 8.6 mm across flats."),
     dict(key="R10", refs="R10", per_board=1, spares=1,
          desc="Wirewound resistor 10.00 ohm 0.1 % 3 W, axial (RS-2B)", mfr="Vishay Dale", mpn="RS02B10R00BE12",
          package="Axial, body 14.22 x 4.75 mm nominal, 0.81 mm leads; footprint R_Axial_DIN0614, 20.32 mm pitch",
@@ -96,14 +111,19 @@ ITEMS = [
          datasheet="https://www.vishay.com/docs/28729/pr010203.pdf",
          drawing="https://www.vishay.com/docs/28729/pr010203.pdf",
          buy_from="mouser-r30",
-         status="PACKAGING VARIANT: buy as PR02000201000FR500.",
+         status="PACKAGING VARIANT: order as PR02000201000FR500. MINIMUM ORDER AT MOUSER NOT VERIFIED.",
+         order_code="PR02000201000FR500",
          notes="The design's order code ...FA100 (ammo pack of 1000) is out of stock everywhere and is a 1000-piece back-order. "
                "PR02000201000FR500 is the same resistor on a reel (Vishay's ordering table: only the packaging field differs, "
                "A1 ammo 1000 / R5 reel 5000; same Cu 0.78 mm wire, same F = 1 %). It is NOT a substitution, but it is a different "
-               "order code, so it is recorded here. Never the 5 % part (...JA100, ...JR500), which the design forbids, and never "
-               "an FeCu-lead PR02. Spares cover parts whose lacquer cracks during lead forming.",
-         inspect="Five colour bands, the last one brown (1 %): brown-black-black-black-brown. Leads copper: a magnet must not "
-                 "attract them. Lead diameter 0.78 mm. Measure 99 to 101 ohm."),
+               "order code, so it is recorded here. Confirm on Mouser's page that ...FR500 is sold in pieces (cut tape), not only as "
+               "a full 5000-piece reel; if not, the path is the 1000-piece back-order of ...FA100 (about USD 104). Never the 5 % "
+               "part (...JA100, ...JR500), which the design forbids, and never an FeCu-lead PR02. Spares cover parts whose "
+               "lacquer cracks during lead forming.",
+         inspect="Label reads PR02000201000FR500 (reel code of the design's ...FA100): accept. Colour code ending in a BROWN "
+                 "(1 %) band: five bands brown-black-black-black-brown or four bands brown-black-brown-brown; a GOLD last band "
+                 "is the forbidden 5 % part. Leads copper: a magnet must not attract them. Lead diameter 0.78 mm. Measure 99 to "
+                 "101 ohm."),
     dict(key="SW1", refs="SW1", per_board=1, spares=2,
          desc="Tactile switch 6 x 6 mm, 4.3 mm high, through-hole (B3F-1000)", mfr="Omron (now sold as Aratas)",
          mpn="B3F-1000",
@@ -132,28 +152,28 @@ OFFERS = [
          pros_cons="+ the maker itself, status ACTIVE, single pieces, price read from the page. - needs a TI account; the "
                    "inventory figure is shown on the page only after log-in (the 4664 was read from TI's store inventory "
                    "service); a purchase limit applies.",
-         data_status="Verified: price table of the TI part page and TI's store inventory service, read by script",
+         data_status=SUPPLIER + ": the price table of TI's part page and TI's store inventory service", price_src="supplier",
          checked="2026-12-02 16:19"),
     dict(id="rochester-ina128p", item="INA128P", supplier="Rochester Electronics", role="Alternative (minimum order 25)",
-         mpn_listed="INA128P", authorized="Yes: flagged authorized by FindChips (Rochester is a manufacturer-authorized "
-                                          "continuing-supply distributor)",
+         mpn_listed="INA128P", authorized="Yes, with conditions: flagged authorized by FindChips; TI lists Rochester 'for obsolete or surplus TI "
+                    "semiconductor products' and says 'Different TI warranty terms may apply'",
          stock=58673, price_breaks=[(25, 13.58), (100, 12.90), (500, 12.22), (1000, 11.54)], moq=25, multiple=1,
-         pack="Tube; minimum order 25", shipping=US_OK,
+         pack="Tube; minimum order 25", shipping=US_OK + ". Rochester states a USD 250 minimum order value",
          url="https://www.rocelec.com/part/01t4w00000PPAbwAAH-INA128P",
          pros_cons="+ very large stock, lower unit price. - minimum order 25 pieces (USD 339.50; the site also states a USD 250 "
                    "minimum order value): cheaper than TI only above about 15 pieces. TI names Rochester for 'obsolete or surplus "
                    "TI semiconductor products' with possibly different warranty terms.",
-         data_status="Verified: " + T_FC + "; Rochester's own page read in a headless browser (58,659 in stock at 16:25)",
+         data_status=AGG + ". Rochester's own page was also read, in a headless browser: 58,659 in stock at 16:25",
          checked="2026-12-02 16:25"),
-    dict(id="digikey-ina128p", item="INA128P", supplier="DigiKey", role="Alternative (stock and price not verified)",
+    dict(id="digikey-ina128p", moq_verified=False, item="INA128P", supplier="DigiKey", role="Alternative (stock and price not verified)",
          mpn_listed="INA128P", authorized="Yes: named on TI's list of authorized distributors (ti.com/distributors)",
          stock=None, stock_text="NOT VERIFIED", price_breaks=[], price_text="NOT VERIFIED", moq=1, multiple=1,
          pack="Tube / single pieces", shipping=US_OK,
          url="https://www.digikey.com/en/products/detail/texas-instruments/INA128P/251085",
          pros_cons="+ authorized, single pieces, and could carry J1 and SW1 in the same cart. - nothing could be read by script; "
-                   "the link is the regional product path as returned by a web search.",
+                   "the .com link is assumed from the product path a web search returned for digikey.ca/.co.uk/.de; not opened.",
          data_status="NOT VERIFIED: digikey.com refuses automated reads", checked="2026-12-02 16:25"),
-    dict(id="mouser-ina128p", item="INA128P", supplier="Mouser Electronics", role="Alternative (stock and price not verified)",
+    dict(id="mouser-ina128p", moq_verified=False, item="INA128P", supplier="Mouser Electronics", role="Alternative (stock and price not verified)",
          mpn_listed="INA128P (Mouser no. 595-INA128P per a search snippet)",
          authorized="Yes: named on TI's list of authorized distributors (ti.com/distributors)",
          stock=None, stock_text="NOT VERIFIED", price_breaks=[], price_text="NOT VERIFIED", moq=1, multiple=1,
@@ -165,104 +185,111 @@ OFFERS = [
          authorized="Yes: flagged authorized by FindChips", stock=0,
          price_breaks=[(1, 21.78), (5, 19.31), (10, 17.89), (25, 16.25)], moq=1, multiple=1, pack="Single pieces",
          shipping="Ships from Poland", url="https://www.tme.eu/en/details/ina128p/tht-operational-amplifiers/texas-instruments/",
-         pros_cons="- zero stock.", data_status="Verified: " + T_FC, checked="2026-12-02 16:25"),
+         pros_cons="- zero stock.", data_status=AGG, checked="2026-12-02 16:25"),
     dict(id="lcsc-ina128p", item="INA128P", supplier="LCSC (C1348601) / JLCPCB parts library", role="Not usable (no stock)",
          mpn_listed="INA128P", authorized="LCSC is a stocking distributor; authorization for TI not established", stock=0,
          price_breaks=[], price_text="none shown at zero stock", moq=1, multiple=1, pack="",
          shipping="Ships from China", url="https://www.lcsc.com/product-detail/C1348601.html",
          pros_cons="- zero stock in the JLCPCB library (the reason JLCPCB does not fit U6 and U7).",
-         data_status="Verified: jlcpcb.com part page read by script", checked="2026-12-02 16:19"),
+         data_status=SUPPLIER + ": jlcpcb.com part page", checked="2026-12-02 16:19"),
     # ---- 0ZRM0010FF1E
     dict(id="mouser-ptc", item="PTC", supplier="Mouser Electronics", role="RECOMMENDED", mpn_listed="0ZRM0010FF1E",
          authorized="Yes: listed under Distributors in the Stock Check on Bel's own product page",
-         stock=3733, price_breaks=[], ref_price_breaks=[(1, 0.65)],
+         stock=3733, price_breaks=[], ref_price_breaks=[(1, 0.65)], moq_verified=False,
          price_text="NOT VERIFIED (Bel's stock-check price list starts at USD 0.65; the pairing with Mouser and the quantity "
                     "are not stated)",
          moq=1, multiple=1, pack="Loose (bulk); factory box is 3000",
          shipping=US_OK,
          url="https://www.mouser.com/en/ProductDetail/Bel-Fuse/0ZRM0010FF1E?qs=MvPYbBWWJytN2D0%252BVsJnFg%3D%3D",
          pros_cons="+ the only distributor with stock; same cart as R10 and R30. - price and minimum quantity not readable by "
-                   "script (3733 in stock is not a multiple of the 3000 box, so pieces are evidently sold; confirm).",
-         data_status="Stock verified, PRICE NOT VERIFIED. Stock from the Stock Check panel of Bel's product page "
-                     "(belfuse.com, OEM Secrets feed); mouser.com refuses automated reads. The USD 0.65 used for the estimate "
-                     "is the first figure of that panel's price list (pairing with Mouser inferred)",
+                   "script (3733 in stock is not a multiple of the 3000 box, so pieces are probably sold; confirm).",
+         data_status=FEED_BEL + ". PRICE AND MINIMUM ORDER NOT VERIFIED: the minimum of 1 is inferred; the USD 0.65 used for "
+                     "the estimate is the first figure of that panel's price list (pairing with Mouser inferred)",
          checked="2026-12-02 16:11"),
-    dict(id="digikey-ptc", item="PTC", supplier="DigiKey", role="Alternative (no stock when checked)", mpn_listed="0ZRM0010FF1E",
+    dict(id="digikey-ptc", moq_verified=False, item="PTC", supplier="DigiKey", role="Not usable (no stock when checked)", mpn_listed="0ZRM0010FF1E",
          authorized="Yes: listed in Bel's Stock Check", stock=0, price_breaks=[],
          price_text="NOT VERIFIED", moq=1, multiple=1, pack="Loose (bulk)", shipping=US_OK,
          url="https://www.digikey.com/en/products/detail/bel-fuse-inc/0ZRM0010FF1E/1965819",
          pros_cons="- 'No Stock' in Bel's Stock Check.",
-         data_status="Stock verified (none), PRICE NOT VERIFIED. Bel Stock Check; digikey.com refuses automated reads",
+         data_status=FEED_BEL + " ('No Stock'); price not read",
          checked="2026-12-02 16:11"),
     dict(id="sager-ptc", item="PTC", supplier="Sager Electronics (factory order)", role="Fallback (minimum order 3000)",
          mpn_listed="0ZRM0010FF1E", authorized="Yes: flagged authorized by FindChips; listed in Bel's Stock Check",
          stock=0, price_breaks=[(3000, 0.2223)], moq=3000, multiple=3000, pack="Box of 3000", shipping=US_OK,
          url="https://www.sager.com/product/0zrm0010ff1e-bel/3112534",
          pros_cons="- back-order of a full box (3000 pieces, about USD 667), lead time not shown. Only if Mouser's stock is gone.",
-         data_status="Verified: " + T_FC, checked="2026-12-02 16:06"),
+         data_status=AGG, checked="2026-12-02 16:06"),
+    dict(id="avnet-ptc-2c", item="PTC", supplier="Avnet Americas (factory order, taped code)",
+         role="Fallback (minimum order 2000)", mpn_listed="0ZRM0010FF2C (same device on tape, 2000 per reel)",
+         authorized="Yes: flagged authorized by FindChips", stock=0, price_breaks=[(2000, 0.238)], moq=2000, multiple=2000,
+         pack="Reel of 2000", shipping=US_OK, url="https://www.avnet.com/americas/product/bel/0zrm0010ff2c/evolve-49427638/",
+         pros_cons="- back-order of a full reel (about USD 476), lead time not shown. Bel's data sheet does not show the lead "
+                   "form of the taped version: check the leads against its Fig. 1 before fitting.",
+         data_status=AGG, checked="2026-12-02 16:06"),
     dict(id="lcsc-ptc", item="PTC", supplier="LCSC (C3762076) / JLCPCB parts library", role="Not usable (no stock)",
          mpn_listed="0ZRM0010FF1E", authorized="LCSC is a stocking distributor; authorization for Bel not established",
          stock=0, price_breaks=[], price_text="none shown at zero stock", moq=1, multiple=1, pack="",
          shipping="Ships from China (see the LCSC rows of J1 and SW1)",
          url="https://www.lcsc.com/product-detail/C3762076.html",
          pros_cons="- zero stock at LCSC and in the JLCPCB library (the reason JLCPCB does not fit F1 and F2).",
-         data_status="Verified: lcsc.com page and jlcpcb.com part page read by script", checked="2026-12-02 16:06"),
+         data_status=SUPPLIER + ": lcsc.com and jlcpcb.com part pages", checked="2026-12-02 16:06"),
     # ---- R10
     dict(id="mouser-r10", item="R10", supplier="Mouser Electronics", role="RECOMMENDED", mpn_listed="RS02B10R00BE12",
          authorized="Yes: returned by Vishay's own distributor inventory search",
-         stock=119, price_breaks=[], ref_price_breaks=[(1, 7.106)],
-         price_text="NOT VERIFIED (an Octopart search-result snippet shows USD 7.106 without naming the distributor or "
-                    "quantity)",
+         stock=119, price_breaks=[], moq_verified=False,
+         price_text="NO PRICE READ. For scale only: the factory-order prices are USD 4.04 each at 100 (RS) and USD 14.84 at "
+                    "100 (Avnet), FindChips 16:05",
          moq=1, multiple=1, pack="Loose (bulk), E12 packaging code", shipping=US_OK,
          url="https://www.mouser.com/en/ProductDetail/Vishay-Dale/RS02B10R00BE12?qs=SpUj42xpVX6K3DDlFIeufg%3D%3D",
          pros_cons="+ in stock; same cart as R30 and F1/F2. - price and minimum quantity not readable by script.",
-         data_status="Stock verified, PRICE NOT VERIFIED. " + T_VI + "; mouser.com refuses automated reads. The USD 7.106 used "
-                     "for the estimate is an Octopart search-result snippet (distributor and quantity not stated)",
+         data_status=FEED_VI + ". PRICE AND MINIMUM ORDER NOT VERIFIED (a minimum of 1 is inferred from the stock figure)",
          checked="2026-12-02 16:23"),
     dict(id="tti-r10", item="R10", supplier="TTI", role="Alternative", mpn_listed="RS02B10R00BE12",
          authorized="Yes: returned by Vishay's own distributor inventory search", stock=120, price_breaks=[],
          price_text="NOT VERIFIED", moq=1, multiple=1, pack="Loose (bulk)", shipping=US_OK,
          url="https://www.tti.com/content/ttiinc/en/apps/part-detail.html?partsNumber=RS02B10R00BE12&mfgShortname=DAL",
-         pros_cons="+ in stock. - price and minimum quantity not readable by script; TTI often sells in multiples.",
-         data_status="Stock verified, PRICE NOT VERIFIED. " + T_VI + "; tti.com refuses automated reads",
+         pros_cons="+ in stock. - price and minimum quantity not readable by script.",
+         data_status=FEED_VI + ". Price and minimum order not read (tti.com refuses automated reads)", moq_verified=False,
          checked="2026-12-02 16:23"),
     dict(id="digikey-r10", item="R10", supplier="DigiKey", role="Alternative", mpn_listed="RS02B10R00BE12",
          authorized="Yes: returned by Vishay's own distributor inventory search", stock=96, price_breaks=[],
          price_text="NOT VERIFIED", moq=1, multiple=1, pack="Loose (bulk)", shipping=US_OK,
          url="https://www.digikey.com/en/products/detail/vishay-dale/RS02B10R00BE12/25879655",
          pros_cons="+ in stock. - price not readable by script.",
-         data_status="Stock verified, PRICE NOT VERIFIED. " + T_VI + "; digikey.com refuses automated reads",
+         data_status=FEED_VI + ". Price and minimum order not read (digikey.com refuses automated reads)", moq_verified=False,
          checked="2026-12-02 16:23"),
     dict(id="rs-r10", item="R10", supplier="RS Americas (factory order)", role="Fallback (minimum order 100)",
          mpn_listed="RS02B10R00BE12", authorized="Not flagged by FindChips; not established", stock=0,
          price_breaks=[(100, 4.04), (500, 3.72)], moq=100, multiple=100, pack="Bulk", shipping=US_OK,
          url="https://us.rs-online.com/product/vishay-dale/rs02b10r00be12/71331454/",
          pros_cons="- back-order of 100 pieces (USD 404), lead time not shown.",
-         data_status="Verified: " + T_FC, checked="2026-12-02 16:05"),
+         data_status=AGG, checked="2026-12-02 16:05"),
     dict(id="avnet-r10", item="R10", supplier="Avnet Americas (factory order)", role="Fallback (minimum order 100)",
          mpn_listed="RS02B10R00BE12", authorized="Yes: flagged authorized by FindChips", stock=0,
          price_breaks=[(100, 14.8421), (300, 12.6364)], moq=100, multiple=100, pack="Bulk", shipping=US_OK,
          url="https://www.avnet.com/americas/product/vishay/rs02b10r00be12/evolve-2089321/",
          pros_cons="- back-order of 100 pieces (USD 1,484), lead time not shown.",
-         data_status="Verified: " + T_FC, checked="2026-12-02 16:05"),
+         data_status=AGG, checked="2026-12-02 16:05"),
     # ---- R30
     dict(id="mouser-r30", item="R30", supplier="Mouser Electronics", role="RECOMMENDED",
          mpn_listed="PR02000201000FR500 (same resistor as PR02000201000FA100; reel packaging code)",
          authorized="Yes: returned by Vishay's own distributor inventory search",
-         stock=2535, price_breaks=[], price_text="NOT VERIFIED (no price for this code could be read anywhere in pieces; the "
+         stock=2535, price_breaks=[], price_text="NO PRICE READ (no price for this code could be read anywhere in pieces; the "
                                                   "5000-reel factory price is USD 0.1176 each at Avnet)",
          moq=1, multiple=1, pack="Cut from a 5000 reel (inferred: 2535 in stock is not a whole reel; confirm)", shipping=US_OK,
          url="https://www.mouser.com/en/ProductDetail/Vishay-BC-Components/PR02000201000FR500?qs=TQ%252BPkV%2FoKM8pvwn7qyszKQ%3D%3D",
          pros_cons="+ the only stock of the 1 % copper-lead 100 ohm PR02 at any Vishay distributor; same cart as R10 and F1/F2. "
                    "- price and minimum quantity not readable by script; packaging code differs from the BOM's.",
-         data_status="Stock verified, PRICE NOT VERIFIED. " + T_VI + " (query PR02000201000F*); mouser.com refuses automated reads",
+         data_status=FEED_VI + " (query PR02000201000F*). PRICE AND MINIMUM ORDER NOT VERIFIED: the minimum of 1 is inferred "
+                     "from a stock figure that is not a whole reel; if Mouser sells only full 5000-piece reels, the path is "
+                     "the 1000-piece back-order (Avnet, about USD 104)", moq_verified=False,
          checked="2026-12-02 16:23"),
     dict(id="avnet-r30", item="R30", supplier="Avnet Americas (factory order)", role="Fallback (minimum order 1000)",
          mpn_listed="PR02000201000FA100", authorized="Yes: flagged authorized by FindChips", stock=0,
          price_breaks=[(1000, 0.104), (2000, 0.096)], moq=1000, multiple=1000, pack="Ammo pack of 1000", shipping=US_OK,
          url="https://www.avnet.com/americas/product/vishay/pr02000201000fa100/evolve-578938/",
          pros_cons="+ the exact order code of the BOM. - back-order of 1000 pieces (USD 104), lead time not shown.",
-         data_status="Verified: " + T_FC, checked="2026-12-02 16:05"),
+         data_status=AGG, checked="2026-12-02 16:05"),
     dict(id="newark-r30", item="R30", supplier="Newark (factory order)", role="Fallback (minimum order 1000)",
          mpn_listed="PR02000201000FA100", authorized="Yes: flagged authorized by FindChips", stock=0,
          price_breaks=[], price_text="CAD 0.114 at 1000 as listed by FindChips (US price not read)", moq=1000, multiple=1000,
@@ -275,28 +302,28 @@ OFFERS = [
          authorized="n/a", stock=0, price_breaks=[], price_text="n/a", moq=1000, multiple=1000, pack="Ammo pack of 1000",
          shipping="n/a", url="https://www.vishay.com/search?query=PR02000201000FA100&type=inv",
          pros_cons="Vishay's inventory search: 'none of our distributors has this part in stock'.",
-         data_status="Verified: " + T_VI, checked="2026-12-02 16:23"),
+         data_status=FEED_VI, checked="2026-12-02 16:23"),
     # ---- J1
     dict(id="sager-j1", item="J1", supplier="Sager Electronics", role="RECOMMENDED", mpn_listed="1715747",
          authorized="Yes: flagged authorized by FindChips", stock=3257,
          price_breaks=[(1, 2.00), (100, 1.95), (250, 1.80), (500, 1.70)], moq=1, multiple=1, pack="Single pieces",
          shipping=US_OK, url="https://www.sager.com/product/1715747-phoenix-contact/50942",
          pros_cons="+ US stock, USD price read, single pieces; same cart as SW1.",
-         data_status="Verified: " + T_FC + " (the distributor's own page was not read)", checked="2026-12-02 16:25"),
+         data_status=AGG, checked="2026-12-02 16:25"),
     dict(id="newark-j1", item="J1", supplier="Newark", role="Alternative", mpn_listed="1715747",
          authorized="Yes: flagged authorized by FindChips", stock=1421, price_breaks=[],
          price_text="CAD 3.98 each as listed by FindChips (US price not read)", moq=1, multiple=1, pack="Single pieces",
          shipping=US_OK, url="https://www.newark.com/phoenix-contact/1715747/terminal-block-wire-to-brd-4pos/dp/71C4097",
          pros_cons="+ also stocks SW1 and the jacks (one cart for three items). - FindChips shows its prices in CAD; read the "
                    "US price on the page.",
-         data_status="Stock verified, price in CAD only: " + T_FC, checked="2026-12-02 16:25"),
+         data_status=AGG + "; price shown in CAD only", checked="2026-12-02 16:25"),
     dict(id="tme-j1", item="J1", supplier="TME", role="Alternative", mpn_listed="1715747",
          authorized="Yes: flagged authorized by FindChips", stock=307,
          price_breaks=[(1, 2.07), (10, 1.92), (200, 1.64)], moq=1, multiple=1, pack="Single pieces",
          shipping="Ships from Poland by courier; import formalities and duty apply in the USA",
          url="https://www.tme.eu/en/details/mkds1.5_4-5.08/pcb-terminal-blocks/phoenix-contact/1715747/",
          pros_cons="+ price read. - overseas shipment for a 2-dollar part.",
-         data_status="Verified: " + T_FC, checked="2026-12-02 16:25"),
+         data_status=AGG, checked="2026-12-02 16:25"),
     dict(id="lcsc-j1", item="J1", supplier="LCSC (C5443561)", role="Alternative (overseas parcel)", mpn_listed="1715747",
          authorized="Stocking distributor; authorization for Phoenix Contact not established", stock=1430,
          price_breaks=[(1, 0.8401), (10, 0.6866), (30, 0.6107), (250, 0.5348)], moq=1, multiple=1, pack="Single pieces",
@@ -305,55 +332,63 @@ OFFERS = [
          url="https://www.lcsc.com/product-detail/C5443561.html",
          pros_cons="+ cheapest piece price. - a parcel from China with duty for two cheap lines; authorization not established. "
                    "JLCPCB itself does not ship loose parts ('the parts won't be shipped separately to you').",
-         data_status="Verified: lcsc.com product page read by script", checked="2026-12-02 16:20"),
+         data_status=SUPPLIER + ": lcsc.com product page", price_src="supplier", checked="2026-12-02 16:20"),
     # ---- SW1
     dict(id="sager-sw1", item="SW1", supplier="Sager Electronics", role="RECOMMENDED", mpn_listed="B3F-1000 (maker shown as Aratas)",
          authorized="Yes: flagged authorized by FindChips", stock=18369,
          price_breaks=[(1, 0.2005), (831, 0.194)], moq=1, multiple=1, pack="Single pieces", shipping=US_OK,
          url="https://www.sager.com/product/b3f-1000-aratas/44360",
          pros_cons="+ US stock, USD price read, single pieces; same cart as J1.",
-         data_status="Verified: " + T_FC + " (the distributor's own page was not read)", checked="2026-12-02 16:25"),
+         data_status=AGG, checked="2026-12-02 16:25"),
     dict(id="newark-sw1", item="SW1", supplier="Newark", role="Alternative", mpn_listed="B3F-1000 (maker shown as Aratas)",
          authorized="Yes: flagged authorized by FindChips", stock=38970, price_breaks=[],
          price_text="CAD 0.351 each as listed by FindChips (US price not read)", moq=1, multiple=1, pack="Single pieces",
          shipping=US_OK,
          url="https://www.newark.com/omron-electronic-components/b3f-1000/tactile-switch-round-button-top/dp/36K7138",
          pros_cons="+ largest stock; also stocks J1 and the jacks. - price shown in CAD.",
-         data_status="Stock verified, price in CAD only: " + T_FC, checked="2026-12-02 16:25"),
+         data_status=AGG + "; price shown in CAD only", checked="2026-12-02 16:25"),
+    dict(id="avnet-sw1", item="SW1", supplier="Avnet Americas", role="Alternative", mpn_listed="B3F-1000 (Aratas, formerly Omron)",
+         authorized="Yes: flagged authorized by FindChips", stock=2499, price_breaks=[(1, 0.1578)], moq=1, multiple=1,
+         pack="Single pieces", shipping=US_OK,
+         url="https://www.avnet.com/americas/product/aratas-%28formerly-omron-components%29/b3f-1000/evolve-3635900/",
+         pros_cons="+ lowest US price read. - avnet.com refuses automated reads; check shipping and order minimum at checkout.",
+         data_status=AGG, checked="2026-12-02 16:25"),
     dict(id="heilind-sw1", item="SW1", supplier="Heilind Americas", role="Alternative", mpn_listed="B3F-1000 (Aratas America)",
          authorized="Yes: flagged authorized by FindChips", stock=2213, price_breaks=[(1, 0.2104), (900, 0.1832)], moq=1,
          multiple=1, pack="Single pieces", shipping=US_OK, url="https://www.heilind.com/arab3f-1000.html",
-         pros_cons="+ US stock, price read.", data_status="Verified: " + T_FC, checked="2026-12-02 16:25"),
+         pros_cons="+ US stock, price read.", data_status=AGG, checked="2026-12-02 16:25"),
     dict(id="tme-sw1", item="SW1", supplier="TME", role="Alternative", mpn_listed="B3F-1000 (Aratas)",
          authorized="Yes: flagged authorized by FindChips", stock=8974,
          price_breaks=[(1, 0.20), (5, 0.188), (10, 0.176), (25, 0.167), (50, 0.159)], moq=1, multiple=1, pack="Single pieces",
          shipping="Ships from Poland by courier; import formalities and duty apply in the USA",
          url="https://www.tme.eu/en/details/b3f-1000/microswitches-tact/aratas/",
-         pros_cons="- overseas shipment for a 20-cent part.", data_status="Verified: " + T_FC, checked="2026-12-02 16:25"),
+         pros_cons="- overseas shipment for a 20-cent part.", data_status=AGG, checked="2026-12-02 16:25"),
     dict(id="lcsc-sw1", item="SW1", supplier="LCSC (C93157)", role="Alternative (overseas parcel)", mpn_listed="B3F-1000",
          authorized="Stocking distributor; authorization not established", stock=8650,
          price_breaks=[(5, 0.1004), (50, 0.0784), (200, 0.0673)], moq=5, multiple=5, pack="Multiples of 5",
          shipping="Ships from China; the buyer pays US duty and courier fees; cost shown only at checkout (not verified)",
          url="https://www.lcsc.com/product-detail/C93157.html",
          pros_cons="+ cheapest. - overseas parcel. Do not confuse with C2733592, which is B3F-1100 (five terminals; does not fit).",
-         data_status="Verified: lcsc.com product page read by script", checked="2026-12-02 16:20"),
+         data_status=SUPPLIER + ": lcsc.com product page", price_src="supplier", checked="2026-12-02 16:20"),
     # ---- jacks
     dict(id="rs-jack", item="JACK", supplier="RS Americas (us.rs-online.com)", role="RECOMMENDED",
          mpn_listed="930147000 (listed under Altech Corp)",
-         authorized="Not flagged by FindChips; Altech is the US brand under which Hirschmann T&M sockets are sold. Confirm on "
-                    "the page",
+         authorized="NOT ESTABLISHED: not flagged by FindChips, and RS's page could not be read. RS is on your list of "
+                    "reputable distributors; the listing names Altech Corp as maker, which FindChips also shows on other "
+                    "listings of this article number (inference: a US brand label). Confirm on the page",
          stock=100, price_breaks=[(1, 1.09)], moq=1, multiple=1, pack="Single pieces", shipping=US_OK,
          url="https://us.rs-online.com/product/altech-corp/930147000/70975267/",
-         pros_cons="+ US stock, single pieces, lowest price read. - only 100 in stock; authorization not flagged by the "
-                   "aggregator. Check that the listing says BU 10 / M6 thread and that nuts are included.",
-         data_status="Verified: " + T_FC + " (the distributor's own page was not read)", checked="2026-12-02 16:17"),
+         pros_cons="+ US stock, single pieces, lowest price read. - only 100 in stock; authorization not established. Check that "
+                   "the listing says BU 10 / M6 thread and that nuts are included. If not, or if you want a flagged-authorized "
+                   "source: Newark (US stock; read its selling unit) or TME (ships from Poland).",
+         data_status=AGG, checked="2026-12-02 16:17"),
     dict(id="tme-jack", item="JACK", supplier="TME", role="Alternative", mpn_listed="930147000 (Hirschmann T&M BU 10)",
          authorized="Yes: flagged authorized by FindChips", stock=1895,
          price_breaks=[(1, 1.17), (25, 1.08), (100, 0.99)], moq=1, multiple=1, pack="Single pieces",
          shipping="Ships from Poland by courier; import formalities and duty apply in the USA",
          url="https://www.tme.eu/en/details/bu10/4mm-banana-sockets/hirschmann-t-and-m/930147000/",
          pros_cons="+ flagged authorized, large stock, price read. - overseas shipment.",
-         data_status="Verified: " + T_FC, checked="2026-12-02 16:17"),
+         data_status=AGG, checked="2026-12-02 16:17"),
     dict(id="newark-jack", item="JACK", supplier="Newark", role="Alternative",
          mpn_listed="930147000 (Hirschmann Test and Measurement; described 'Socket, 4mm, Metal, Pk5')",
          authorized="Yes: flagged authorized by FindChips", stock=5107, price_breaks=[],
@@ -362,7 +397,7 @@ OFFERS = [
          url="https://www.newark.com/hirschmann-testmeasurement/930147000/socket-4mm-metal-pk5-bo/dp/24M0854",
          pros_cons="+ largest stock; one cart with J1 and SW1. - the selling unit (single or pack of five) and the US price must "
                    "be read on the page.",
-         data_status="Stock verified, price basis NOT RESOLVED: " + T_FC, checked="2026-12-02 16:17"),
+         data_status=AGG + "; selling unit ('Pk5') and US price NOT RESOLVED", checked="2026-12-02 16:17"),
     dict(id="tme-jack-schuetzinger", item="JACK", supplier="TME (other maker: Schuetzinger BU 404 NI)",
          role="Not recommended (second source of the same geometry)", mpn_listed="BU 404 NI",
          authorized="Yes: flagged authorized by FindChips", stock=132, price_breaks=[(1, 1.34), (20, 1.24)], moq=1, multiple=1,
@@ -371,7 +406,7 @@ OFFERS = [
          pros_cons="Collar 8 mm, nuts 8 mm across flats, maker's hole 6.1 mm: fits, but the maker's minimum panel is 1.5 mm, "
                    "only 0.1 mm under the nominal board. A different part: use only if BU 10 cannot be had, and measure the "
                    "boards first.",
-         data_status="Verified: " + T_FC, checked="2026-12-02 16:13"),
+         data_status=AGG, checked="2026-12-02 16:13"),
 ]
 
 PLANNER_NOTES = [
@@ -399,16 +434,41 @@ NOTES = [
                       "Planner, price breaks and minimum orders on the Supplier Comparison (type the price you see on the "
                       "supplier's page into 'Break 1 qty' / 'Break 1 price' and the totals follow), and the Yes/No cells of "
                       "the Ordering Checklist. Everything else is a formula or reference text."),
-    ("Data status: Verified", "Stock and price were read by a script from the page named, at the time in 'Checked (UTC)'."),
-    ("Data status: Stock verified, PRICE NOT VERIFIED", "The stock figure was read from the component maker's own stock-check "
-                                                         "page. The distributor's site refuses automated reads, so no price "
-                                                         "is entered and the row is left out of the cost totals."),
-    ("Data status: NOT VERIFIED", "Neither stock nor price could be read. The link is the product page; check it by hand."),
-    ("Recommendation column", "RECOMMENDED = the row used on the Shopping List. Alternative = equally acceptable source. "
-                              "Fallback = authorized, but only as a factory order with a large minimum. Not usable = no stock."),
+    ("Data status: SUPPLIER PAGE", "Stock and price were read by a script from the supplier's own page (ti.com, lcsc.com, "
+                                   "jlcpcb.com), at the time in 'Checked (UTC)'."),
+    ("Data status: AGGREGATOR SNAPSHOT", "Stock and price were read by a script from the FindChips aggregator, which lists "
+                                          "the distributor's own figures. The distributor's page itself was not read (the "
+                                          "sites refuse automated reads). Treat it as a strong indication, not a confirmed "
+                                          "offer: check the page when you order."),
+    ("Data status: MAKER STOCK-CHECK FEED", "The stock figure comes from the component maker's own stock-check page (Vishay's "
+                                             "inventory search, Bel Fuse's Stock Check panel), which names the distributor. "
+                                             "The distributor's page could not be read, so its price and minimum order were "
+                                             "not read. Where a labelled reference figure is given (Price basis = REFERENCE, "
+                                             "NOT VERIFIED: F1/F2 at Mouser) it IS used in the estimate and shown separately "
+                                             "as 'of which reference'. A row with no figure at all (Price basis = NO PRICE "
+                                             "READ: R10 and R30 at Mouser) is left out of the total and counted under "
+                                             "'Unpriced rows'."),
+    ("Data status: NOT VERIFIED", "Neither stock nor price could be read. The link is the product or search page named; "
+                                  "check it by hand."),
+    ("Minimum order status", "'NOT VERIFIED (inferred)' means the minimum order of 1 is assumed from a stock figure that is "
+                             "not a multiple of the factory pack. The Shopping List flags these rows. If the supplier's page "
+                             "shows a larger minimum, type it into the Supplier Comparison sheet (column 'Minimum order "
+                             "quantity') and the quantities follow."),
+    ("Price you type in", "If you type a price into 'Break 1 qty' / 'Break 1 price' on the Supplier Comparison sheet, its "
+                          "Price basis changes to ENTERED BY HAND, and the Shopping List totals show it on its own line."),
+    ("Recommendation column", "RECOMMENDED = the row used on the Shopping List. Alternative = an in-stock source of the exact "
+                              "part (a qualifier in brackets, e.g. overseas, says what to weigh). Fallback = a factory order "
+                              "with a large minimum. Not usable = no stock when checked. Not recommended = a different part, "
+                              "listed for the record only. The 'Authorized source?' column says separately whether the "
+                              "source's authorization was established."),
     ("Authorized source?", "'Flagged authorized by FindChips' is the aggregator's marking. 'Returned by the maker's inventory "
-                           "search' means the maker itself lists the distributor. Brokers and marketplace sellers that appear "
-                           "in the aggregator are deliberately not listed."),
+                           "search' means the maker itself lists the distributor. 'NOT ESTABLISHED' means neither. Brokers "
+                           "and marketplace sellers that appear in the aggregator are deliberately not listed."),
+    ("Order code", "The code to put in the cart. It equals the exact MPN except for R30, which is in stock only under the "
+                   "reel code PR02000201000FR500 of the design's PR02000201000FA100 (same resistor; see the sourcing report)."),
+    ("Not in this workbook", "Hardware for mounting the jacks in a front panel (a third M6 x 0.75 nut or a spacer per jack). "
+                             "The enclosure is not defined in the design; the board-face fit needs only the two nuts "
+                             "supplied with each socket."),
     ("Prices", "US dollars, each, before shipping, sales tax and duty. A price break applies from its quantity upward."),
     ("Check time", META["checked_utc"] + ". Re-run procurement/scripts/findchips.py <part number> and "
                    "procurement/scripts/vishay_stock.py on the day you order."),
@@ -425,15 +485,15 @@ BC = "docs/bringup_checklist.md"
 INSTALL = [
     dict(ref="U6", component="TI INA128P, PDIP-8 (current-sense amplifier)", side="Top", x=97.945, y=43.44,
          footprint="Package_DIP:DIP-8_W7.62mm (2.54 mm pin pitch, rows 7.62 mm apart, 0.8 mm holes)",
-         orientation="Notch (pin-1 end) toward the TOP board edge, the edge with R10. Pin 1 is the SQUARE pad, the one nearest "
-                     "R10 pad 1 and F2. Pins 1-4 are the row on the jack side, pins 5-8 the row on the J1 side.",
+         orientation="Notch (pin-1 end) toward the TOP board edge, the edge with R10. Pin 1 is the SQUARE pad, at the top-left "
+                     "corner of the footprint, the one nearest R10 pad 1. Pins 1-4 are the row on the jack side, pins 5-8 the row on the J1 side.",
          height="Fully seated: the shoulders of all eight leads on the board. No socket.",
          forming="Leads come splayed: press each row gently against a flat ESD-safe surface until the rows are parallel and "
                  "7.62 mm apart. No other forming.",
          instructions="Step 1. ESD-safe bench. Check the notch against the silkscreen notch before soldering. Tack pins 4 and 8, "
                       "check seating, then solder the rest from the bottom side. Pin 2 (AGND) is in the solid ground pour: larger "
                       "tip, longer dwell. Maker's limit: lead temperature 300 C for 10 s. R11 lies on the bottom between the two "
-                      "gain pins (1 and 8): do not bridge it.",
+                      "gain pins (1 and 8): do not bridge it. Before inserting U6: holes 1 to 8 read 35.7 kOhm (R11).",
          checklist=BC + " section 1 'Ground pins in the pours' (U6 pin 2) and 'Flux removal' (RG pins); section 3 first power",
          pads="1 U6_RG1 | 2 AGND (pour) | 3 ISENSE_HI | 4 -15VA | 5 VREF_2V5 | 6 I_SENSE_OUT | 7 +15VA | 8 U6_RG2",
          nets={"1": "/current_sense/U6_RG1", "2": "AGND", "3": "/ISENSE_HI", "4": "-15VA", "5": "VREF_2V5",
@@ -445,8 +505,11 @@ INSTALL = [
                      "are the row on the jack side.",
          height="Fully seated on the lead shoulders. No socket.",
          forming="As U6: rows parallel, 7.62 mm apart.",
-         instructions="Step 2. As U6. The two EMPTY pads of R14 are on the bottom, 3 mm from pins 1 and 8: keep solder and flux "
-                      "off them, they stay unpopulated (gain 1). R32, R33, D1 and D3 are 2 to 3 mm from the pins on the bottom.",
+         instructions="Step 2. As U6. Before inserting it: U7 holes 1 to 8 must read over-range (empty R14 pads). On the bottom "
+                      "(solder) side: R13 (40.2 kOhm 0.1 %, fitted) lies between the two pin rows about 3.2 mm from pin 3, and "
+                      "the two EMPTY pads of R14 are 3 mm from pins 1 and 8; do not bridge to R13 and keep solder and flux off "
+                      "both. The R14 pads stay unpopulated (gain 1). On the top side, R32, R33, D1 and D3 are 2 to 3 mm from "
+                      "the pins.",
          checklist=BC + " section 1 'Fit / DNP' (R14 unfitted) and 'Flux removal' (U7 inputs, RG pins, empty R14 pads)",
          pads="1 U7_RG1 | 2 SENSE_M_AMP | 3 SENSE_P_AMP | 4 -15VA | 5 VREF_2V5 | 6 V_SENSE_OUT | 7 +15VA | 8 U7_RG2",
          nets={"1": "/voltage_sense/U7_RG1", "2": "/voltage_sense/SENSE_M_AMP", "3": "/voltage_sense/SENSE_P_AMP", "4": "-15VA",
@@ -490,8 +553,8 @@ INSTALL = [
          forming="None beyond a slight dress of the leads: the part's own leads are offset 2.2 mm front to back, the holes "
                  "1.2 mm. Do not bend sharply at the body.",
          instructions="Step 5, AFTER the board wash. The maker: 'Avoid contact of PTC device with chemical solvent'. Solder "
-                      "with little flux; clean the two joints from the bottom with a damp swab only. Leave the body free: no "
-                      "glue, no heat-shrink.",
+                      "with little flux; clean the two joints from the bottom with a damp swab only. Leave the body free "
+                      "(practice; Bel's own note asks only to avoid rigid potting).",
          checklist=BC + " section 2 'VO_SENSE (TP2) to R30 pad 1 = F1: 3.0 to 7.5 ohm'",
          pads="1 VO_SENSE | 2 F1_MID", nets={"1": "/VO_SENSE", "2": "/protection/F1_MID"},
          step=5, figure="images/u7_f1_j5.png"),
@@ -511,7 +574,8 @@ INSTALL = [
          height="Body flat on the board, all four pins snapped in.",
          forming="None. Do not straighten the pin kinks: they hold the switch for soldering.",
          instructions="Step 7, AFTER the board wash: the switch is not sealed (maker: 'Washing: Not possible'). Maker's hand "
-                      "soldering limit: tip 350 C max, 3 s max per pin, at most two solderings with 5 minutes between. Little "
+                      "soldering limit: tip 350 C max, 3 s max per pin (for a 1.6 mm single-sided board), at most two solderings "
+                      "with 5 minutes between; this applies to the two DGND pins in the pour as well. Little "
                       "flux, applied from the bottom only, so that none creeps into the switch. The two DGND pins are in the "
                       "ground pour.",
          checklist=BC + " section 1 'Before the wash' and 'Ground pins in the pours'; Preparation (clip lead across SW1)",
@@ -561,7 +625,7 @@ JACK_DRAWING = dict(
     name="Hirschmann T&M BU 10, article 930147000",
     thread="M6 x 0.75",
     thread_major=6.0,          # nominal major diameter, mm (drawing: "M 6x0,75")
-    thread_major_min=5.84,     # lower limit of the major diameter of an M6 x 0.75 6g thread (ISO 965; used for play only)
+    thread_major_min=5.84,     # lower limit of the major diameter, M6 x 0.75 class 6g: standard value, not read from ISO 965 in this work; used for play only
     maker_hole=6.0,            # BA403: drill 6.0 mm for BU 10
     collar=7.5,                # drawing: "o 7,5"
     collar_height=2.5,

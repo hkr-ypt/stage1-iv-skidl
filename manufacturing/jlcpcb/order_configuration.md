@@ -76,7 +76,7 @@ fit it and how to clean the board is in [`procurement/`](procurement/README.md):
 |---|---|---|
 | 1 | Decide **C1**, Board Cleaning. Default: "No". "Caution for Special Parts" only after JLCPCB has answered the pre-order message | section 8, `procurement/cleaning_method_assessment.md` |
 | 2 | Click Gold Thickness 2 U" and see that PCB Assembly stays available | section 3 |
-| 3 | Check on the distributors' pages that the hand-fitted parts can be bought (all seven were in stock at an authorized distributor on 2026-12-02; Mouser's prices could not be read) | `procurement/parts_to_order.xlsx` |
+| 3 | Check on the distributors' pages that the hand-fitted parts can be bought: all seven were in stock at a listed distributor on 2026-12-02, but Mouser's prices **and minimum quantities** for R10, R30 and F1/F2 could not be read. Above all: is R30's order code PR02000201000FR500 sold in pieces, or only as a 5000 reel? | `procurement/parts_to_order.xlsx`, `procurement/component_sourcing_report.md` |
 | 4 | Re-check JLCPCB's stock: `python3 scripts/validate.py --live` | `component_sourcing/component_availability.md` |
 | 5 | Choose payment **Review Before Payment**, so that the fees JLCPCB adds at review (flying probe) are shown before you pay | section 10 |
 
@@ -86,12 +86,14 @@ fit it and how to clean the board is in [`procurement/`](procurement/README.md):
 |---|---|---|
 | **Q1** | PCBA Qty: 2, 3, 4 or 5 of the 5 boards | 5 if the parts cost is acceptable (the checklist has tests "only if a board can be spared"); otherwise 3. The procurement workbook follows this number |
 | **Q2** | PCB build time and shipping method | No engineering preference. Do not pick a 24 h build: the confirmations need your replies |
-| **C1** | Board Cleaning: "No", or "Caution for Special Parts" | "No" unless JLCPCB confirms four points in writing (section 8). Never "Solvent-based cleaning"; never "Dry-ice cleaning" on its own |
+| **C1** | Board Cleaning: "No", or "Caution for Special Parts" | "No" unless JLCPCB confirms five points in writing (section 8). Never "Solvent-based cleaning"; never "Dry-ice cleaning" on its own |
 | **F1** | Accept the fee JLCPCB quotes for the Flying Probe Test at review | The test is selected by default in this guide. The fee is not published; if it is out of proportion, ask support to remove the option |
 
 Settled since the first issue of this guide: the three substitutions
 (approved); who fits the out-of-stock parts (you); the jack (chosen from its
-drawing; fits the board unchanged).
+drawing; fits the board unchanged). Not settled, and not part of this
+order: how the jacks also hold a front panel (no enclosure is defined in
+the design; `reports/unresolved_issues.md` 1.9).
 
 ---
 
@@ -120,7 +122,7 @@ drawing; fits the board unchanged).
 | Different Design | 1, 2, 3, 4, free field | **1** | One design in the files | Required |
 | Delivery Format | Single PCB, Panel by Customer, Panel by JLCPCB (row hidden behind the page header in the capture) | **Single PCB** | One board per unit; JLCPCB adds the assembly rails itself | Required |
 | PCB Thickness | 0.4 ... 2.0 mm | **1.6mm** | Design value; connector and jack hardware assume it | Required |
-| PCB Color | Green, Purple, Red, Yellow, Blue, White, Black | **Green** | Finest solder-mask bridge JLCPCB offers (0.10 mm between pads; black and white need 0.13 mm) [JLC]: the 0.15 mm gaps of U2, U4 and J3 can keep their mask dams. Another JLCPCB page says bridges on 2-layer boards must be asked for, so the PCB remark asks; check them in the production file | Recommended |
+| PCB Color | Green, Purple, Red, Yellow, Blue, White, Black | **Green** | Finest solder-mask bridge JLCPCB offers (0.10 mm between pads; black and white need 0.13 mm) [JLC]: the 0.15 mm gaps of U2, U4 and J3 and the 0.20 mm gaps of U9 can keep their mask dams. Another JLCPCB page says bridges on 2-layer boards must be asked for, so the PCB remark asks; check them in the production file | Recommended |
 | Silkscreen | White | **White** | Only choice | Default |
 | Material Type | FR4 TG135, KB6164 - TG135, KB6165F - TG155, Nan Ya NP-140F | **KB6165F - TG155** | Two reflow passes, hand soldering by JLCPCB and by you, a wash and bake, and rework during bring-up: the higher-Tg laminate is the more forgiving [ENG]. JLCPCB's tooltip calls Tg 155 "appropriate for lead-free assembly", but its own list of cases for choosing it does not include a board like this one [JLC]; price and lead-time effect were not established. **FR4 TG135** (as captured) is acceptable | Optional |
 | Surface Finish | OSP (New), HASL(with lead), LeadFree HASL, ENIG | **ENIG** | See "Why ENIG" | Required |
@@ -147,12 +149,12 @@ keep the nickel free of oxide until then.
 
 | | 1 U" (page default) | 2 U" |
 |---|---|---|
-| Against IPC-4552 (immersion gold: at least 0.05 µm in the 2002 edition, 0.04 µm from Amendment 1 on, at most 0.10 µm since Rev A) | 0.0254 µm: **below the minimum of every edition** | 0.0508 µm: inside the window |
+| Against IPC-4552 (immersion gold: at least 0.05 µm at −4 sigma in the 2002 edition; 0.04 µm only by documented exception under Amendments 1 and 2; 0.04-0.10 µm from Rev A) | 0.0254 µm: **below the minimum of every edition** | 0.0508 µm: at the 2002 minimum and inside the Rev A/B window, if JLCPCB's figure is nominal (JLCPCB states no tolerance) |
 | Corrosion protection of the nickel | "a low gold thickness bears a high risk for porous layer formation" (plating supplier's study; its thinnest sample, 40 nm, is already thicker than 1 U") | the same study: from about 0.05 µm "the gold layer appears to be dense enough" |
 | Oxidation in storage and through heat | nickel oxide reaches the surface through the pores and grows with thermal exposure. IPC allowed gold as thin as 0.04 µm only with "limited time from manufacturing to assembly" | the bare pads tolerate months rather than weeks [ENG; JLCPCB states no shelf life for either] |
 | Solderability of pads soldered at JLCPCB | no practical difference: they are soldered within hours | the same |
 | Hand soldering and rework by you, after two reflow passes and storage | **the weak case.** The holes of the 12 hand-fitted positions, the 8 test pads and the R14 pads go through both reflow passes bare. A tarnished nickel pad wants an active flux, the opposite of what the high-impedance nodes want | wets more readily with the mild rosin flux this board calls for |
-| Contact at the test pads and the jack pads | neither thickness is a wear surface (JLCPCB: thin ENIG gold wears away "in only a couple of dozen insertion cycles"). What counts is clean nickel under the gold when the jack is clamped | better, for the porosity reason. A few dozen probe touches during bring-up are within what JLCPCB's own text allows for ENIG |
+| Contact at the test pads and the jack pads | neither thickness is a wear surface (JLCPCB: thin ENIG gold wears away "in only a couple of dozen insertion cycles"). What counts is clean nickel under the gold when the jack is clamped | better, for the porosity reason. JLCPCB's own text treats ENIG as adequate for fewer than about 20 insertion cycles; probe touches are gentler than insertions, but solder the wire stubs early and probe the stubs rather than the pads |
 | Downside: nickel corrosion ("black pad") | least gold-bath exposure | slightly more, at half the 0.10 µm ceiling that IPC set against it |
 | Downside: gold embrittlement of solder joints (threshold about 3 % gold by weight) | 0.1-0.3 % | 0.2-0.7 % on this board's pads (0603: 0.22-0.26 %; LQFP-64 lead: 0.4-0.7 %): 4 to 15 times under the threshold [ENG, calculated] |
 | Cost | none extra | a price-list line "2 U" Gold Thickness" appears on the page; the amount is not published [?]. JLCPCB's surcharge by exposed-copper area applies only above 30 % coverage, which this board does not reach |
@@ -214,7 +216,7 @@ Limit: 200 characters (`maxlength:"200"` in the page code [JLC]). Paste
 exactly (194 characters):
 
 ```
-J3 USB-C: keep the 0.40 mm plated pin holes and four 0.6 mm plated slots exactly as drawn (GCT USB4085), do not reduce. The three 3.2 mm holes are NPTH. Keep solder mask bridges between IC pads.
+J3 USB-C: keep the 0.40 mm plated pin holes and four 0.6 mm plated slots as drawn (GCT USB4085), do not reduce. The three 3.2 mm holes are NPTH. Keep solder mask bridges between IC and J3 pads.
 ```
 
 Why: J3's pin pads have a 0.15 mm annular ring, under the 0.18 mm JLCPCB
@@ -222,8 +224,8 @@ states as its minimum for 2-layer boards [JLC]. JLCPCB's own library
 footprint for this connector uses an even smaller ring, so it is built
 routinely, but a CAM engineer who "repairs" the ring by shrinking the drill
 would make the connector impossible to fit. The last sentence asks for the
-solder-mask webs between the 0.15-0.20 mm pad gaps of U2, U4 and U9, which
-JLCPCB may otherwise open up on a 2-layer board. Nothing about gold
+solder-mask webs between the pads of U2, U4 and J3 (0.15 mm gaps) and U9
+(0.20 mm), which JLCPCB may otherwise open up on a 2-layer board. Nothing about gold
 thickness, cleaning or assembly belongs here: the page keeps PCB and
 assembly remarks apart ("Other remarks about the PCBA or stencil, please
 fill in the corresponding areas" [JLC]). Status: Recommended.
@@ -252,7 +254,7 @@ process compatibility") and may add fees at that stage [JLC].
 
 | Setting | Capture shows | Select | Why | Status |
 |---|---|---|---|---|
-| Bake Components | No | **No** | The moisture-sensitive parts here are MSL 3 at most and come from JLCPCB's stock; JLCPCB's tooltip says parts normally need baking only at MSL 5 or higher [JLC]. Its baking service is a hot pre-bake of loose components, which the maker of C17/C18 excludes before soldering (dry at 40 °C only). This is about pre-baking parts, not about drying a finished board | Recommended |
+| Bake Components | No | **No** | The moisture-sensitive parts here are MSL 3 at most and come from JLCPCB's stock; JLCPCB's tooltip says parts normally need baking only at MSL 5 or higher [JLC]. Its baking service is a hot pre-bake of loose components; Kyocera AVX gives 40 °C for 168 h as the drying condition for C17/C18 (MSL 3), and the design's checklist asks for that instead of a hot bake. This is about pre-baking parts, not about drying a finished board | Recommended |
 | **Board Cleaning** | No | Decision **C1**: **No** (default), or **Caution for Special Parts** | See "Board Cleaning" below | **YOUR DECISION** |
 | Packaging | Antistatic bubble film | **Antistatic bubble film** | Adequate for five boards. U5 stands upright about 19 mm above the board: check on arrival that its leads are not bent | Default |
 | Depanel boards & edge rail before delivery | No | **Yes** | Otherwise boards arrive with the rails attached [JLC] and you break them off next to F1, R10 and the jack pads | Recommended |
@@ -291,17 +293,18 @@ The full assessment is `procurement/cleaning_method_assessment.md`. In short:
 | What you find or decide | Select | Paste |
 |---|---|---|
 | You order today, or JLCPCB's answer is missing or incomplete | Board Cleaning: **No** | nothing here; item 5 of the Assembly remark tells JLCPCB not to clean |
-| JLCPCB has confirmed in writing: (1) with "Caution for Special Parts" the board is still cleaned and your remark reaches the operator, (2) dry ice only is possible, (3) ESD protection is used, (4) the boards are dry afterwards | Board Cleaning: **Caution for Special Parts** | the special-parts remark below, in the remark box of that option |
-| "Caution for Special Parts" turns out to be a separate control, not an entry of the Board Cleaning list | Board Cleaning as above, **and** select "Caution for Special Parts" | the same remark |
-| Never | "Solvent-based cleaning"; "Dry-ice cleaning" without the special-parts declaration | |
+| JLCPCB has confirmed in writing (questions 1-5 of the pre-order message): with "Caution for Special Parts" the board is still cleaned; your remark reaches the operator; dry ice only, with the jet kept off Y1 and Y2; an ESD control is used and named; the boards are completely dry when packed | Board Cleaning: **Caution for Special Parts** | the special-parts remark below, in the remark box of that option |
+| "Caution for Special Parts" is a separate control, and you do **not** have the five confirmations | Board Cleaning **No**; leave "Caution for Special Parts" **unselected** | nothing (the remark asks for cleaning; item 5 of the Assembly remark already rules out ultrasonic and solvent) |
+| "Caution for Special Parts" is a separate control, and you **do** have the five confirmations | Board Cleaning **Dry-ice cleaning** **and** "Caution for Special Parts". If the page will not combine them, Board Cleaning **No** | the special-parts remark below |
+| Never | "Solvent-based cleaning"; "Dry-ice cleaning" without the special-parts declaration; "Caution for Special Parts" together with "Solvent-based cleaning" | |
 
 Special-parts remark. Limit 500 characters (every advanced-option remark
 dialog has `maxlength:"500"` in the page code [JLC]; that this option uses
 that dialog is by construction, the label itself is not in the static code
-[?]). Paste exactly (429 characters):
+[?]). Paste exactly (455 characters):
 
 ```
-Y1 (Huiyuan HY7680M49SSMDOB2R20) and Y2 (Abracon ABLS-8.000MHZ-B2-T) are HC-49S quartz crystals (crystal oscillator parts): no ultrasonic cleaning, and do not aim the dry-ice jet at them. Please clean with dry ice only, with ESD protection (grounded fixture, ionizer). No solvent or liquid cleaning: aluminium electrolytics C5-C8, LED1 and the open USB connector J3. If this cannot be done, do not clean the boards and e-mail me.
+Y1 (Huiyuan HY7680M49SSMDOB2R20) and Y2 (Abracon ABLS-8.000MHZ-B2-T) are HC-49S quartz crystals (crystal oscillator parts): no ultrasonic cleaning, and do not aim the dry-ice jet at them. Please clean with dry ice only, with ESD protection if you have it. No solvent or liquid cleaning: the makers of the electrolytics C5-C8 and of LED1 restrict cleaning agents, and USB connector J3 is open. If this cannot be done, do not clean the boards and e-mail me.
 ```
 
 It names Y1 and Y2 by designator and part number and as what they are,
@@ -346,14 +349,15 @@ code [JLC]). The browser cuts a longer paste off silently, so read the
 counter after pasting. The same dialog has an **Attach** button: up to 3
 files of 10 MB each (jpg, png, pdf, zip, rar) [JLC].
 
-Paste exactly (495 characters):
+Paste exactly (492 characters):
 
 ```
-1) No paste/solder on R14 or any pad/hole not in the BOM; keep holes open. 2) C6, C18: + on GND is correct. D7, D9 (bottom): cathode on the pad nearer the edge with the four 6 mm holes. 3) C17, C18: reflow only, no iron, no pre-bake above 40 C. 4) U5: do not disturb C19, R8, R9, C16 at its pins. R18 (bottom): no bridge to the track between its pads. 5) Clean only if Board Cleaning is ordered, dry ice only; never ultrasonic or solvent (crystals Y1, Y2). 6) No substitutions. See attached PDF.
+1) No paste/solder on R14 or any pad/hole not in BOM; keep holes open. 2) C6, C18: + on GND is correct. D7, D9 (bottom): cathode on the pad nearer the edge with four 6 mm holes. 3) C17, C18: reflow only, no iron, no pre-bake above 40 C. 4) U5: do not disturb C19, R8 (between its pins), R9, C16 (under it). R18 (bottom): no bridge to its inner track. 5) Clean only if Board Cleaning is ordered, dry ice only; no ultrasonic, no solvent (crystals Y1, Y2). 6) No substitutions. See attached PDF.
 ```
 
-Then **Attach** `upload/stage1_iv_assembly_notes.pdf` (one page: the same six
-points in full, the ground-joint note, and the flying-probe note). If the
+Then **Attach** `upload/stage1_iv_assembly_notes.pdf` (one page: points 1 to
+6 of the box in full, with the same numbers, then A, the ground-joint note,
+and B, the flying-probe note). If the
 dialog has no Attach button, delete the last three words ("See attached
 PDF.") and send the PDF with message 2a or 2b after ordering.
 
@@ -362,13 +366,13 @@ PDF.") and send the PDF with message 2a or 2b after ordering.
 | 1 Unpopulated pads | JLCPCB's own hint for this box lists "unpopulated pads". Paste on the empty R14 pads would leave solder and flux across U7's gain pins; solder in the open holes would have to be removed before you fit your parts | Yes |
 | 2 Polarity | C6 and C18 are the two capacitors whose + is on ground; an inspector could "correct" them. D7 and D9 are the only polarised parts on the bottom, their designators are not printed, and JLCPCB documents no rule for bottom-side angles: the sentence gives a criterion a person can check on the board | Yes; JLCPCB places by silkscreen when it disagrees with the CPL |
 | 3 C17, C18 | Maker: reflow, no hand soldering; unsoldered parts are dried at 40 °C only. This is about the loose parts before reflow, not about the finished board | Yes |
-| 4 U5, R18 | Four bottom-side chips sit inside U5's hole pattern; a +15 V track runs between R18's pads | As far as care goes: inspect on arrival |
+| 4 U5, R18 | On the bottom side C19 and R8 sit between U5's pin rows and R9 and C16 under its body; a +15 V track runs between R18's pads | As far as care goes: inspect on arrival |
 | 5 Cleaning | One sentence that is right for both outcomes of C1: no cleaning unless ordered, and then dry ice only; never ultrasonic or solvent | A request; see C1 |
 | 6 No substitutions | JLCPCB sometimes offers alternatives for shortages | Yes |
 
 Left out for lack of room, and carried by the attached PDF: the ground-joint
-note for J2 pin 3 and J3's shell, the part numbers of C17/C18, the list of
-the positions that stay empty.
+note for J2 pin 3 and J3's shell (A), the flying-probe note (B), the part
+numbers of C17/C18, the list of the positions that stay empty.
 
 ## 10. Stencil, build time, shipping, payment
 
@@ -454,14 +458,14 @@ Everything this revision added, in one table.
 |---|---|---|---|---|---|
 | Surface Finish | ENIG | Required | | | section 3 |
 | Gold Thickness | 2 U" | Recommended; 1 U" is the fallback | | | IPC-4552 window, plating-supplier study, JLCPCB help centre (section 3) |
-| PCB Remark | fill in | Recommended | section 6 | 194 / 200 | page code |
+| PCB Remark | fill in | Recommended | section 6 | 193 / 200 | page code |
 | Confirm Production file | Yes + "Do not confirm automatically" | Recommended | | | page texts |
 | PCBA Type, Assembly Side | Standard, Both Sides | Required | | | 23 parts on the bottom |
 | BOM, CPL | the `_with_substitutions` pair | Required | | | substitutions approved 2026-12-02 |
 | Confirm Parts Placement | Yes + "Do not confirm automatically" | Recommended | | | page texts |
 | Board Cleaning | No (default) or Caution for Special Parts (C1) | Your decision | | | `procurement/cleaning_method_assessment.md` |
-| Board Cleaning remark, only with "Caution for Special Parts" | paste | Required with that choice | section 8 | 429 / 500 | page code (limit); makers' data (content) |
+| Board Cleaning remark, only with "Caution for Special Parts" | paste | Required with that choice | section 8 | 455 / 500 | page code (limit); makers' data (content) |
 | Flying Probe Test | Yes (Other Design) | Recommended; fee is your decision F1 | section 8, if a remark box opens | 384 / 500 | JLCPCB help article, item 14 |
 | File for the Flying Probe Test | `stage1_iv_odb.zip`, in the option's upload control | Required with that choice | | zip, under 50 MB | page code; `scripts/check_odb.py` |
-| Assembly remark | Yes, paste, attach the PDF | Required | section 9 | 495 / 500 | page code |
+| Assembly remark | Yes, paste, attach the PDF | Required | section 9 | 492 / 500 | page code |
 | Payment | Review Before Payment | Recommended | | | JLCPCB help article |

@@ -171,7 +171,7 @@ def write(res, summary, live, stamp, sim, qty, board):
           "  JLCPCB's library footprint carries its own mark on the anode pad (X = 161.5, +3V3D), so a dot at the anode",
           "  end in JLCPCB's drawing is correct.",
           "- Select **Confirm Parts Placement: Yes** and check the placement drawing JLCPCB sends, in particular C1, C2,",
-          "  C5-C8, C17, C18, C29, D1-D9, LED1, U1-U12 (pass criteria: `order_configuration.md` section 11).", ""]
+          "  C5-C8, C17, C18, C29, D1-D9, LED1, U1-U12 (pass criteria: `order_configuration.md` section 12).", ""]
     open(os.path.join(ROOT, "cpl", "cpl_validation.md"), "w", encoding="utf-8").write("\n".join(c))
 
     # ---------------- component availability ----------------
@@ -187,7 +187,7 @@ def write(res, summary, live, stamp, sim, qty, board):
     def row(l, code):
         d = live.get(code, {})
         n = len(l["refs"]) * qty
-        return (refs(l), f'{l["mpn"]}', l["mfr"], code, d.get("library_class", "?"), d.get("assembly_mode", "?"),
+        return (refs(l), f'{l["mpn"]}', l["mfr"], code, d.get("library_class") or "not shown", d.get("assembly_mode", "?"),
                 d.get("stock", "?"), n, d.get("msl") or "", l["why"])
 
     hdr = ["Designators", "Part", "Maker", "JLCPCB #", "Class", "Assembly mode", "Stock", f"Needed ({qty} boards)", "MSL", "Basis"]
@@ -214,7 +214,7 @@ def write(res, summary, live, stamp, sim, qty, board):
     cls = {}
     for l in sourcing.LINES:
         if l["mode"] != "customer":
-            cls.setdefault(live.get(l["lcsc"], {}).get("library_class", "?"), set()).add(l["lcsc"])
+            cls.setdefault(live.get(l["lcsc"], {}).get("library_class") or "not shown by JLCPCB", set()).add(l["lcsc"])
     low = sorted(((live.get(l["lcsc"], {}).get("stock") or 0, refs(l), l["mpn"], l["lcsc"], l["mode"])
                   for l in sourcing.LINES if l["mode"] != "customer"))[:8]
     a += ["## Lowest stock among the placed parts", "",

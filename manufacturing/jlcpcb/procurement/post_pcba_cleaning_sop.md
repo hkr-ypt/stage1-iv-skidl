@@ -35,11 +35,16 @@ Parts that must **not** be on the board during the wash of step 3:
 | J4-J7 | the same; and their pads must be clean and dry when clamped | `bringup_checklist.md` §1 |
 | **F1, F2** (added here) | "Avoid contact of PTC device with chemical solvent. Prolonged contact may adversely impact the PTC performance." | Bel 0ZRM data sheet, note 3 |
 
-No other hand-fitted part has to wait. U6 and U7 are moulded DIP parts (TI
-expects boards with its precision parts to be cleaned and then baked). R30's
-maker tests it against "Isopropyl alcohol ... +23 °C; toothbrush method"
-(Vishay doc. 28729), which is this wash. R10's data sheet says nothing about
-cleaning (silicone-coated body; treated like R30: alcohol, briefly). Of the
+No other hand-fitted part has to wait. U6 and U7 are moulded DIP parts
+(the INA128 data sheet says nothing on cleaning; TI's OPA2277 data sheet
+recommends cleaning precision boards after assembly and baking after any
+aqueous clean). R30's maker warns that its red lacquer "is not resistant to
+aggressive fluxes and cleaning solvents", but states that the encapsulant
+"is resistant to cleaning solvent specified in IEC 60068-2-45" and tests it
+with "Isopropyl alcohol ... +23 °C; toothbrush method" (Vishay doc. 28729):
+room-temperature isopropyl alcohol, and nothing else, on R30. R10's data
+sheet says nothing about cleaning (silicone-coated body; treated like R30:
+alcohol, briefly). Of the
 parts JLCPCB fits, **J3 must be kept dry** (open shell, no sealing stated by
 GCT) and the wash must respect the makers' rules for C5-C8 and LED1 (step 3).
 
@@ -105,15 +110,27 @@ high-impedance nodes, **completely**. A partial clean is worse than none:
 "With a no-clean residue, it is best to either leave the residue uncleaned
 or insure that the residue is removed completely"; loaded alcohol that dries
 on the board leaves a white film of flux and absorbed moisture
-(process-expert panel, see sources). The method below is built around that:
-flood, scrub, and flush with fresh alcohol before anything dries.
+(process-expert panel, see sources). The same panel doubts that alcohol
+alone can do it: "IPA is not capable of removing 'no-clean' flux residues
+properly. Using IPA will result in leaving either partially cleaned (white
+powder) or untouched flux residues"; "A simple wipe or 'squirt' of IPA is
+unlikely to remove no-clean residues". It is used anyway because it is the
+only cleaner that every relevant maker allows (Nichicon for C7, Lite-On for
+LED1, Vishay's test for R30); dedicated no-clean flux removers of unstated
+composition are excluded by those same makers' rules. The panel's own
+mitigations are built into the method below: high-purity alcohol, flood,
+scrub, and flush with fresh alcohol before anything dries, never re-using
+the run-off, two passes. **Residual risk:** some no-clean residue may stay,
+especially under IC bodies; the electrical checks of step 7 and the
+measurement checks of the bring-up checklist are what reveal whether it
+matters. No ionic-contamination test is available here.
 
 ### Materials
 
 | Item | Requirement | Why |
 |---|---|---|
-| Isopropyl alcohol | **99 % or better, fresh, from a clean wash bottle** (laboratory or electronics grade). Not 70 % rubbing alcohol | 70 % is about 30 % water. Alcohol is the one cleaner that the makers of the electrolytics (Nichicon: "Isopropyl Alcohol"), of LED1 (Lite-On: "isopropyl alcohol") and of R30 (Vishay's test) all allow |
-| Not to be used | Aerosol flux removers with chlorinated or brominated solvents; water; water-based cleaners; ultrasonic baths; compressed air from an oiled compressor | Halogens corrode aluminium electrolytics from inside (Nichicon); "Ultrasonic cleaning should be avoided due to the risk of damage to the crystal blank" (Jauch, general rule for quartz crystals); water has to be baked out of every package |
+| Isopropyl alcohol | **99 % or better, fresh, from a clean wash bottle** (laboratory or electronics grade). Not 70 % rubbing alcohol | 70 % is about 30 % water. Isopropyl alcohol is the one cleaner that Nichicon (C7: isopropyl alcohol or a few named water-based cleaners; its rule is applied to C5, C6 and C8, whose makers' texts could not be obtained), Lite-On (LED1: ethyl or isopropyl alcohol) and Vishay (R30: the solvent it tests) all accept |
+| Not to be used | Any solvent other than isopropyl alcohol (acetone, flux removers of unstated composition, chlorinated or brominated solvents); water; water-based cleaners; ultrasonic baths; compressed air from an oiled compressor | Halogens corrode aluminium electrolytics from inside (Nichicon); "Ultrasonic cleaning should be avoided due to the risk of damage to the crystal blank" (Jauch, general rule for quartz crystals); water has to be baked out of every package |
 | Brush | Soft, short-bristled, natural hair or ESD-dissipative | Ordinary nylon charges up |
 | Wipes, swabs | Lint-free | |
 | Tray, gloves, ventilation | Alcohol is flammable: no ignition source, no hot iron on the bench | |
@@ -204,7 +221,7 @@ temperature for them and they must not be mixed up:
 
 | Situation | Rule | Applies to |
 |---|---|---|
-| Unsoldered parts, before reflow | MSL 3: "processed within 168 hours after opening, or dried at 40 °C for 168 hours prior to use" (Kyocera AVX polymer guidelines). No hot pre-bake of the loose parts | **JLCPCB**, at placement. This is the "no pre-bake above 40 C" of the Assembly remark, together with JLCPCB's option "Bake Components: No" |
+| Unsoldered parts, before reflow | MSL 3: "processed within 168 hours after opening, or dried at 40 °C for 168 hours prior to use" (Kyocera AVX polymer guidelines). The design's checklist asks for that instead of a hot bake ("not a hot bake"); Kyocera AVX itself gives the 40 °C condition and refers to the bag label, without forbidding other bakes | **JLCPCB**, at placement. This is the "no pre-bake above 40 C" of the Assembly remark, together with JLCPCB's option "Bake Components: No" |
 | Soldering | Reflow, peak 260 °C or less; "hand soldering is not recommended" | JLCPCB; and you, if you ever rework them (hot air, not an iron) |
 | Soldered part on the finished board | Operating temperature 125 °C; storage-life test at 125 °C for 2000 h | **This bake**: 65 °C is far inside it |
 
@@ -213,10 +230,10 @@ taken up some moisture again. Do not hot-air rework anything next to C17 or
 C18 on a board that has been washed and not yet baked.
 
 After step 6 (the finished board) no bake is needed, because nothing was
-made wet. If you want to warm the board all the same, **60 °C at most**: J1
-is specified for storage only up to 70 °C (Phoenix Contact) and SW1 for
-operation up to 70 °C (Omron gives no storage figure); F1 and F2 are
-specified to 85 °C.
+made wet: air-drying for 30 minutes is the whole of it. If you want to warm
+the board all the same, **60 °C at most, for 30 minutes**: J1 is specified
+for storage only up to 70 °C (Phoenix Contact) and SW1 for operation up to
+70 °C (Omron gives no storage figure); F1 and F2 are specified to 85 °C.
 
 ## Step B. Solder the parts that cannot be washed
 
@@ -236,8 +253,12 @@ and they are all on the bottom face while the part bodies are on the top.
 | SW1 (4) | x 160-166.5, y 69-73.5 | none (digital) |
 | J1 (4) | x 153.6-168.9, y 43.3 | none (supply input) |
 
-Method, per joint, with the board lying **top face down** on a clean wipe so
-that nothing can run toward the part bodies:
+Method, per joint, with the board **held on edge** (the joint being cleaned
+lowest) or **bottom face down with the part bodies uppermost**, swabbing the
+joints from below, so that any excess runs off the bottom face, away from
+the holes and the part bodies. Never lay the board on its top face: it would
+rest on U5 (the tallest part), J1, F1, F2, C5 and C6, and swab pressure
+would load their leads.
 
 1. Moisten a lint-free swab with alcohol and press it almost dry on a wipe.
 2. Wipe the joint and the land around it; turn the swab; wipe again.

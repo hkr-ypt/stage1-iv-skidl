@@ -194,4 +194,4 @@ The remaining rows are two-terminal non-polar chips (resistors, ceramic capacito
   JLCPCB's library footprint carries its own mark on the anode pad (X = 161.5, +3V3D), so a dot at the anode
   end in JLCPCB's drawing is correct.
 - Select **Confirm Parts Placement: Yes** and check the placement drawing JLCPCB sends, in particular C1, C2,
-  C5-C8, C17, C18, C29, D1-D9, LED1, U1-U12 (pass criteria: `order_configuration.md` section 11).
+  C5-C8, C17, C18, C29, D1-D9, LED1, U1-U12 (pass criteria: `order_configuration.md` section 12).

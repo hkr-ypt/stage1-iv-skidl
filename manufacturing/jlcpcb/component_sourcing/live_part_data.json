@@ -242,7 +242,7 @@
    "package": "0603",
    "preferred_flag": null,
    "special_component_fee": 0,
-   "stock": 34586839,
+   "stock": 34599826,
    "url": "https://jlcpcb.com/partdetail/C14663",
    "xray_flag": false
   },
@@ -272,7 +272,7 @@
    "package": "0603",
    "preferred_flag": null,
    "special_component_fee": 0,
-   "stock": 4794026,
+   "stock": 4793965,
    "url": "https://jlcpcb.com/partdetail/C14858",
    "xray_flag": false
   },
@@ -302,7 +302,7 @@
    "package": "0603",
    "preferred_flag": null,
    "special_component_fee": 0,
-   "stock": 15218153,
+   "stock": 15216543,
    "url": "https://jlcpcb.com/partdetail/C15849",
    "xray_flag": false
   },
@@ -332,7 +332,7 @@
    "package": "0603",
    "preferred_flag": null,
    "special_component_fee": 0,
-   "stock": 1561338,
+   "stock": 1560883,
    "url": "https://jlcpcb.com/partdetail/C1623",
    "xray_flag": false
   },
@@ -422,7 +422,7 @@
    "package": "0603",
    "preferred_flag": null,
    "special_component_fee": 0,
-   "stock": 2618568,
+   "stock": 2618548,
    "url": "https://jlcpcb.com/partdetail/C1648",
    "xray_flag": false
   },
@@ -452,7 +452,7 @@
    "package": "0805",
    "preferred_flag": null,
    "special_component_fee": 0,
-   "stock": 2989399,
+   "stock": 2989449,
    "url": "https://jlcpcb.com/partdetail/C1710",
    "xray_flag": false
   },
@@ -485,7 +485,7 @@
    "package": "0805",
    "preferred_flag": null,
    "special_component_fee": 0,
-   "stock": 4397094,
+   "stock": 4396959,
    "url": "https://jlcpcb.com/partdetail/C17477",
    "xray_flag": false
   },
@@ -515,7 +515,7 @@
    "package": "0805",
    "preferred_flag": null,
    "special_component_fee": 0,
-   "stock": 2382453,
+   "stock": 1661815,
    "url": "https://jlcpcb.com/partdetail/C1779",
    "xray_flag": false
   },
@@ -613,8 +613,8 @@
    "fixture_flag": false,
    "found": true,
    "lcsc": "C1852057",
-   "library_class": "Extended",
-   "library_type_raw": "expand",
+   "library_class": null,
+   "library_type_raw": null,
    "manufacturer": "Texas Instruments",
    "min_placement_qty": 0,
    "mpn": "TMUX1101DBVR",
@@ -654,7 +654,7 @@
    "package": "0603",
    "preferred_flag": null,
    "special_component_fee": 0,
-   "stock": 2786183,
+   "stock": 2786013,
    "url": "https://jlcpcb.com/partdetail/C19666",
    "xray_flag": false
   },
@@ -719,7 +719,7 @@
    "package": "0603",
    "preferred_flag": null,
    "special_component_fee": 0,
-   "stock": 33204296,
+   "stock": 33205142,
    "url": "https://jlcpcb.com/partdetail/C21190",
    "xray_flag": false
   },
@@ -822,7 +822,7 @@
    "package": "0603",
    "preferred_flag": null,
    "special_component_fee": 0,
-   "stock": 12889225,
+   "stock": 12891207,
    "url": "https://jlcpcb.com/partdetail/C22775",
    "xray_flag": false
   },
@@ -855,7 +855,7 @@
    "package": "0603",
    "preferred_flag": null,
    "special_component_fee": 0,
-   "stock": 4772463,
+   "stock": 4772322,
    "url": "https://jlcpcb.com/partdetail/C22935",
    "xray_flag": false
   },
@@ -888,7 +888,7 @@
    "package": "0603",
    "preferred_flag": null,
    "special_component_fee": 0,
-   "stock": 15835907,
+   "stock": 15838321,
    "url": "https://jlcpcb.com/partdetail/C23186",
    "xray_flag": false
   },
@@ -921,7 +921,7 @@
    "package": "0603",
    "preferred_flag": null,
    "special_component_fee": 0,
-   "stock": 6123483,
+   "stock": 6123443,
    "url": "https://jlcpcb.com/partdetail/C23345",
    "xray_flag": false
   },
@@ -1067,7 +1067,7 @@
    "package": "0603",
    "preferred_flag": null,
    "special_component_fee": 0,
-   "stock": 15981711,
+   "stock": 15984645,
    "url": "https://jlcpcb.com/partdetail/C25803",
    "xray_flag": false
   },
@@ -1100,7 +1100,7 @@
    "package": "0603",
    "preferred_flag": null,
    "special_component_fee": 0,
-   "stock": 37619967,
+   "stock": 37617852,
    "url": "https://jlcpcb.com/partdetail/C25804",
    "xray_flag": false
   },
@@ -1356,7 +1356,7 @@
    "package": "0603",
    "preferred_flag": null,
    "special_component_fee": 0,
-   "stock": 62997,
+   "stock": 63011,
    "url": "https://jlcpcb.com/partdetail/C389010",
    "xray_flag": false
   },
@@ -1428,7 +1428,7 @@
    "package": "SOT-23",
    "preferred_flag": null,
    "special_component_fee": 0,
-   "stock": 591106,
+   "stock": 591175,
    "url": "https://jlcpcb.com/partdetail/C47546",
    "xray_flag": false
   },
@@ -1496,7 +1496,7 @@
    "package": "0805",
    "preferred_flag": null,
    "special_component_fee": 0,
-   "stock": 17994631,
+   "stock": 17993458,
    "url": "https://jlcpcb.com/partdetail/C49678",
    "xray_flag": false
   },
@@ -2027,7 +2027,7 @@
    "package": "0603",
    "preferred_flag": null,
    "special_component_fee": 0,
-   "stock": 263622,
+   "stock": 263602,
    "url": "https://jlcpcb.com/partdetail/C723637",
    "xray_flag": false
   },
@@ -2064,7 +2064,7 @@
    "package": "SOT-23-6L",
    "preferred_flag": null,
    "special_component_fee": 0,
-   "stock": 19388,
+   "stock": 19337,
    "url": "https://jlcpcb.com/partdetail/C7519",
    "xray_flag": false
   },
@@ -2172,7 +2172,7 @@
    "package": "SOD-123",
    "preferred_flag": null,
    "special_component_fee": 0,
-   "stock": 3837439,
+   "stock": 3836446,
    "url": "https://jlcpcb.com/partdetail/C81598",
    "xray_flag": false
   },
@@ -2448,7 +2448,7 @@
    "package": "0603",
    "preferred_flag": null,
    "special_component_fee": 0,
-   "stock": 2020718,
+   "stock": 2020608,
    "url": "https://jlcpcb.com/partdetail/C95204",
    "xray_flag": false
   },
@@ -2563,5 +2563,5 @@
   }
  },
  "qty": 5,
- "read_at": "2026-12-02 21:59 UTC"
+ "read_at": "2026-12-02 23:11 UTC"
 }

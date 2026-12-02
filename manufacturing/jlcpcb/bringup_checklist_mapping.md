@@ -36,19 +36,19 @@ the expected readings.
 | Parts by exact code: D7 BZT52B24 ±2 % | JLC PCBA | MCC BZT52B24-TP (C507293), the ±2 % grade from another maker | Substitution approved by the owner on 2026-12-02 |
 | Parts by exact code: C17/C18 TCJB106M035R0200E | JLC PCBA | C6880185 (maker: the part number without the E is the identical product) | |
 | Y1, Y2 fundamental, ESR ≤ 80 Ω, 12-18 pF | JLC PCBA | Y2 = Abracon ABLS-8.000MHZ-B2-T (18 pF, 80 Ω). Y1 = Huiyuan HY7680M49SSMDOB2R20 (C5265772): 20 pF load, 60 Ω | Y1 substitution approved by the owner on 2026-12-02; see the §3 ADC clock row |
-| C0G for C19, C24-C27, C32, C33, C49 | JLC PCBA | All six part numbers are C0G | `component_availability.md` |
+| C0G for C19, C24-C27, C32, C33, C49 | JLC PCBA | All five part numbers are C0G | `component_availability.md` |
 | ±10 % X7R for C47, C48 | JLC PCBA | C14663 (100 nF 50 V X7R 10 %), C1623 (470 nF 25 V X7R 10 %) | |
 | ≤ 25 ppm/°C for the 0.1 % resistors | JLC PCBA | One thin-film series for all five values (Yageo RT0603BRD07) | Ratio pairs "from one reel" cannot be specified; one part number per value is the most JLCPCB offers |
 | LED1 yellow-green, V_F ≈ 2 V | JLC PCBA | Lite-On LTST-C170KGKT, 571 nm, 2.0 V, AlInGaP | |
 | R8 a 0.1 W 0603 | JLC PCBA | ROHM ESR03EZPF1002, 0.25 W 0603 (more margin than asked) | Bring-up still measures the voltage across R8 |
 | R9 a 0.5 W 1206 | JLC PCBA | Vishay CRCW120610R0FKEAHP, 0.75 W | |
 | Unmarked ceramics X7R ≥ 16 V (C42 25 V) | JLC PCBA | 50 V X7R for every 100 nF; X5R only on logic rails (C39, C40, C43) as the audit allows | |
-| Jacks with an M6 thread, chosen from a drawing **before the board is ordered** | Done | none: the 6.1 mm plated hole and 10.16 mm pad are unchanged | **Closed.** Hirschmann T&M BU 10 (930147000), from the maker's drawing and instruction BA403: M6 x 0.75, collar 7.5 mm on the top pad, nut 8 mm across flats on the bottom pad, no washers. The mounting stack the checklist asks to be written down is `procurement/manual_installation_guide.md` §5 |
+| Jacks with an M6 thread, chosen from a drawing **before the board is ordered** | Done for the board | none: the 6.1 mm plated hole and 10.16 mm pad are unchanged | **Board-face stack verified from the drawing** (the pre-order condition): Hirschmann T&M BU 10 (930147000), from the maker's drawing and instruction BA403: M6 x 0.75, collar 7.5 mm on the top pad, nut 8 mm across flats on the bottom pad, no washers. The stack the checklist asks to be written down is `procurement/manual_installation_guide.md` §5. **Open:** the front-panel arrangement (`reports/unresolved_issues.md` 1.9) |
 | Jack hardware J4-J7 (≤ 10 mm bearing metal, insulating washers) | You | ENIG (2 U" gold) on the 10.16 mm pads is the contact surface | Collar 7.5 mm and nut 9.24 mm across corners: both inside 10 mm, so no insulating washer is needed and no M6 washer may be added; 0.6 N·m maximum |
-| Order of assembly: bottom SMD first, then top, then through-hole; trim U5 leads with care | JLC PCBA + JLC (requested) | Reflow of both sides precedes hand soldering by process; remark item 5 names C19, R8, R9, C16 | Inspect on arrival |
-| C17/C18: no iron, reflow ≤ 260 °C, MSL 3, no hot bake | JLC PCBA + JLC (requested) | Reflowed by machine with standard lead-free paste; "Bake Components: No"; remark item 4 | |
+| Order of assembly: bottom SMD first, then top, then through-hole; trim U5 leads with care | JLC PCBA + JLC (requested) | Reflow of both sides precedes hand soldering by process; remark item 4 names C19, R8, R9, C16 (point 4 of the attached PDF also says to trim U5's leads with care) | Inspect on arrival |
+| C17/C18: no iron, reflow ≤ 260 °C, MSL 3, no hot bake | JLC PCBA + JLC (requested) | Reflowed by machine with standard lead-free paste; "Bake Components: No"; remark item 3 | |
 | C17/C18 fallback if only an iron is available (4.7 µF / 35 V MnO2) | not needed | JLCPCB reflows the specified part | |
-| C17 + on +15VA, C18 + on AGND | JLC PCBA | CPL rotation verified against JLCPCB's library footprint; remark item 3; Confirm Parts Placement | Check on the placement drawing |
+| C17 + on +15VA, C18 + on AGND | JLC PCBA | CPL rotation verified against JLCPCB's library footprint; remark item 2 (C18: "+ on GND is correct"; C17 is not in the remark); Confirm Parts Placement | Check on the placement drawing |
 | R30 body 3 mm above the board, leaning away from U12, 1 % copper-lead part | You | none | JLCPCB offers standoff mounting as a paid extra, but does not stock the part |
 | R10 flat, 1 mm up, both leads formed identically | You | none | Not in JLCPCB's library |
 | F2 0ZRM0010FF1E next to J7 (and F1) | You | none | Zero JLCPCB stock; lead dress into 1.0 mm holes |
@@ -61,12 +61,15 @@ the expected readings.
 | Flux removal (required), then bake 1 h at 60-70 °C | You. JLCPCB only if decision C1 is "Caution for Special Parts" (dry ice) | Your wash: isopropyl alcohol on the analog section after U6, U7, R10, R30 are soldered, then 65 °C for 60 min; local cleaning after F1, F2, SW1, J1 | `procurement/post_pcba_cleaning_sop.md` steps 3, 4, 6. JLCPCB publishes no process data for its cleaning (`procurement/cleaning_method_assessment.md`) |
 | High-impedance nodes: U7 inputs and divider; U6/U7 RG pins and empty R14 pads; U5 ILIM; DAC_VREF, DAC_ARM; VREF_2V5, U3 summing nodes | You | The priority areas of the wash and the checks of SOP step 7; no paste on R14 (remark item 1) | The U6/U7 pins are soldered by you, so the last clean there is yours in any case |
 | Mechanical: three isolated M3 holes, no fourth | JLC fab | Drilled non-plated (separate NPTH file, stated in the PCB remark) | |
+| Mechanical: carry the front edge on the panel-mounted jacks J4-J7; support the J1 corner with a card guide or bumper | You, **open**: no enclosure is defined in the design | none | `reports/unresolved_issues.md` 1.9 |
 
 ## 2. Unpowered checks
 
 All of these are measurements with a meter on the finished board: **You**.
-JLCPCB's bare-board flying-probe test (included) and, if ordered, its
-assembled-board flying-probe test cover opens and shorts only.
+JLCPCB's bare-board flying-probe test (included) covers opens and shorts in
+the copper only; its assembled-board flying-probe test (recommended,
+decision F1) adds component values and diode polarity, but powers nothing,
+so none of the checks below can be delegated.
 
 | Checklist item | Who | Manufacturing action | Notes |
 |---|---|---|---|
@@ -81,7 +84,7 @@ assembled-board flying-probe test cover opens and shorts only.
 | Jacks to AGND after the hardware is tightened | You | none | |
 | Sense clamps D1-D4, four readings | You | none | |
 | D7 diode test | You | none | Catches a reversed D7 |
-| R18: inspect, +15VA to each pad | JLC (requested) + You | Remark item 7 | |
+| R18: inspect, +15VA to each pad | JLC (requested) + You | Remark item 4 (point 4 of the attached PDF) | |
 | DAC_ARM to DGND ≈ 100 kΩ; DAC_VREF to AGND 0.3-1 MΩ | You | none | Also the check that the wash worked |
 | U5 tab to −15VA ≈ 0 Ω | You | none | |
 
@@ -93,7 +96,7 @@ firmware or an expected reading. Listed so that nothing is missed.
 | Checklist item | Who | Notes |
 |---|---|---|
 | §3 Supply currents at power-up | You | |
-| §3 U12 LED string: voltage across R39 | You | Also the check on D7 (matters if the MCC part is used) |
+| §3 U12 LED string: voltage across R39 | You | Also the check on D7 (the MCC part that is fitted; see `reports/unresolved_issues.md` §4) |
 | §3 R8 voltage | You | R8 is a 0.25 W part as supplied |
 | §3 U12 closed: J4 follows R30 pad 2 | You | |
 | §3 ADC clock: DRDY 30.000 kHz | You | Expect it high by an estimated 70-300 ppm with the 20 pF Y1 that is fitted (60-265 ppm with an 18 pF part): up to about +0.03 %, at the edge of "a few hundred ppm" |

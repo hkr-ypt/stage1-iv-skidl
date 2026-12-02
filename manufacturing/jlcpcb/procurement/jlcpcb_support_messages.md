@@ -6,7 +6,7 @@ JLCPCB publishes no process details for its board cleaning, no price for the ass
 
 | # | When | Purpose | Needed? |
 |---|---|---|---|
-| 1 | Before paying | Board cleaning: what the options are and do | Only if you want JLCPCB to clean (decision C1). Without it, order with Board Cleaning "No" |
+| 1 | Before paying | Board cleaning options; the flying-probe file route for a KiCad design; 2 U" gold with assembly | Recommended. Required before choosing "Caution for Special Parts" (decision C1); without an answer, order with Board Cleaning "No" |
 | 2a | Right after ordering, C1 = No | Confirm that the boards are not cleaned | Recommended |
 | 2b | Right after ordering, C1 = Caution for Special Parts | Confirm the special-parts handling | Required in that case |
 | 3 | Right after ordering, if Flying Probe Test is ordered | ODB++ file, scope and fee | Required if the page gave no upload control; otherwise recommended |
@@ -15,24 +15,34 @@ JLCPCB publishes no process details for its board cleaning, no price for the ass
 
 Where to send: the chat on jlcpcb.com ("Support"), or the e-mail thread JLCPCB opens for the order. Keep the answers; the decision rule for cleaning needs them in writing.
 
-## 1. Before paying: board cleaning
+## 1. Before paying: cleaning, flying probe, gold thickness
 
 ```
 Hello,
 
-I am preparing a PCB + Standard PCBA order: 2-layer board, 107 x 62 mm, 5 pieces, assembly on both sides, three hand-soldered through-hole parts. It is a precision analog measurement board. It carries two HC-49S quartz crystals (Y1, Y2), four aluminium electrolytic capacitors (C5-C8), an LED and an open USB-C connector (J3). Before I choose the Board Cleaning option, could you please answer these questions:
+I am preparing a PCB + Standard PCBA order: 2-layer board, 107 x 62 mm, 5 pieces, assembly on both sides, three hand-soldered through-hole parts. It is a precision analog measurement board. It carries two HC-49S quartz crystals (Y1 Huiyuan HY7680M49SSMDOB2R20, Y2 Abracon ABLS-8.000MHZ-B2-T), four aluminium electrolytic capacitors (C5-C8), an LED and an open USB-C connector (J3). Before I choose the options, could you please answer these questions:
 
-1. Is "Caution for Special Parts" one of the choices of Board Cleaning, next to "Dry-ice cleaning" and "Solvent-based cleaning"? If I choose it, are the boards still cleaned, by which method, and at what price? Does the person who does the cleaning see my remark?
-2. Can the cleaning for this order be done by dry ice only (no solvent, no ultrasonic bath), keeping the dry-ice jet away from Y1 and Y2?
-3. Which ESD protection do you use during dry-ice cleaning (ionized air, grounded fixture)?
-4. Are both sides cleaned, and are the boards completely dry afterwards (no condensation)?
-5. For my records: which solvent does "Solvent-based cleaning" use, how is it applied (brush, spray, immersion, ultrasonic), and is there a rinse and a drying step?
-6. If I choose Board Cleaning "No", are the boards left uncleaned after the hand soldering (no dry-ice or solvent step at all)?
+Board Cleaning
+1. Is "Caution for Special Parts" one of the choices of Board Cleaning, next to "Dry-ice cleaning" and "Solvent-based cleaning", or a separate option? If I choose it, are the boards still cleaned, by which method, and at what price?
+2. Does the person who does the cleaning see the remark I write for "Caution for Special Parts"?
+3. Can the cleaning for this order be done by dry ice only (no solvent, no ultrasonic bath), keeping the dry-ice jet away from Y1 and Y2? Do you consider your dry-ice process safe for HC-49S quartz crystals?
+4. Do you use ESD protection during dry-ice cleaning (ionized air, grounded fixture)? Which?
+5. How are the boards dried after dry-ice cleaning (condensation), and are they completely dry when packed?
+6. Do you apply any component-specific precautions during cleaning that I should know about?
+7. For my records: are both sides cleaned? Which solvent does "Solvent-based cleaning" use, how is it applied (brush, spray, immersion, ultrasonic), and is there a rinse and a drying step?
+8. If I choose Board Cleaning "No", are the boards left uncleaned after the hand soldering (no dry-ice or solvent step at all)?
+
+Flying Probe Test
+9. The design is made in KiCad, not EasyEDA. I plan to choose "Yes (Other Design)" and provide an ODB++ file (zip). Do I upload it on the quote page under that option, or send it to you after ordering? Do you need anything else?
+10. What does the test cover on the assembled board (opens, shorts, component values, diode polarity), and are all pins of the 0.5 mm-pitch LQFP-64 (U9) probed?
+
+Gold thickness
+11. Can I order ENIG with 2 U" gold together with Standard PCB Assembly?
 
 Thank you.
 ```
 
-How to read the answer (`cleaning_method_assessment.md` §7): choose "Caution for Special Parts" only if questions 1 to 4 each get a clear yes: the board is still cleaned and your remark reaches the operator; dry ice only is possible; ESD protection is used; the boards are dry afterwards. Otherwise choose "No". The answers to 5 and 6 are for your records.
+How to read the answer (`cleaning_method_assessment.md` §7). Choose "Caution for Special Parts" (with "Dry-ice cleaning" if they are separate options) only if all five of these are a clear yes, in writing: question 1, the boards are still cleaned with it; question 2, the remark reaches the operator; question 3, dry ice only is possible and the jet can be kept off Y1 and Y2; question 4, an ESD control is used and named; question 5, the boards are completely dry when packed. Otherwise choose Board Cleaning "No". Questions 6 to 8 are for information. Questions 9 to 11 confirm the flying-probe file route and the gold thickness before you pay.
 
 ## 2a. After ordering, Board Cleaning = No
 
@@ -41,7 +51,7 @@ Order <order number>.
 
 Board Cleaning is not ordered for this order. Please confirm that the boards will not be cleaned by any method after soldering (no dry-ice blasting, no solvent wash, no ultrasonic cleaning). Flux residue is accepted; I clean the boards myself. Y1 and Y2 are quartz crystals.
 
-My assembly notes are attached to the Assembly remark as a PDF (stage1_iv_assembly_notes.pdf); I attach them here again.
+<My assembly notes are attached to the Assembly remark as a PDF (stage1_iv_assembly_notes.pdf); I attach them here again. / The Assembly remark box had no attachment option: my assembly notes are attached here (stage1_iv_assembly_notes.pdf); please pass them to assembly.>
 ```
 
 ## 2b. After ordering, Board Cleaning = Caution for Special Parts
@@ -49,20 +59,22 @@ My assembly notes are attached to the Assembly remark as a PDF (stage1_iv_assemb
 ```
 Order <order number>.
 
-Board Cleaning: Caution for Special Parts. As agreed in your message of <date>, please confirm for this order:
+Board Cleaning: <Dry-ice cleaning with> Caution for Special Parts. As agreed in your message of <date>, please confirm for this order:
 
 1. My special-parts remark has been passed to the person who does the cleaning.
 2. Y1 (Huiyuan HY7680M49SSMDOB2R20) and Y2 (Abracon ABLS-8.000MHZ-B2-T), HC-49S quartz crystals, are not cleaned ultrasonically and the dry-ice jet is kept off them.
-3. Cleaning is by dry ice only, with ESD protection; no solvent or liquid cleaning (aluminium electrolytics C5-C8, LED1, open USB connector J3).
+3. Cleaning is by dry ice only; no solvent or liquid cleaning (aluminium electrolytics C5-C8, LED1, open USB connector J3).
 4. The boards are dry when packed.
 
 If any of this cannot be done, please do not clean the boards and tell me.
+
+<My assembly notes are attached to the Assembly remark as a PDF (stage1_iv_assembly_notes.pdf); I attach them here again. / The Assembly remark box had no attachment option: my assembly notes are attached here (stage1_iv_assembly_notes.pdf); please pass them to assembly.>
 ```
 
-The remark you pasted into the Board Cleaning remark box, for reference (429 characters; the box takes 500):
+The remark you pasted into the Board Cleaning remark box, for reference (455 characters; the box takes 500):
 
 ```
-Y1 (Huiyuan HY7680M49SSMDOB2R20) and Y2 (Abracon ABLS-8.000MHZ-B2-T) are HC-49S quartz crystals (crystal oscillator parts): no ultrasonic cleaning, and do not aim the dry-ice jet at them. Please clean with dry ice only, with ESD protection (grounded fixture, ionizer). No solvent or liquid cleaning: aluminium electrolytics C5-C8, LED1 and the open USB connector J3. If this cannot be done, do not clean the boards and e-mail me.
+Y1 (Huiyuan HY7680M49SSMDOB2R20) and Y2 (Abracon ABLS-8.000MHZ-B2-T) are HC-49S quartz crystals (crystal oscillator parts): no ultrasonic cleaning, and do not aim the dry-ice jet at them. Please clean with dry ice only, with ESD protection if you have it. No solvent or liquid cleaning: the makers of the electrolytics C5-C8 and of LED1 restrict cleaning agents, and USB connector J3 is open. If this cannot be done, do not clean the boards and e-mail me.
 ```
 
 ## 3. Flying probe test and ODB++
@@ -108,7 +120,7 @@ Order <order number>, production file.
 <Approved. / Please correct the following before production:>
 - J3 (USB-C, GCT USB4085): the pin holes must be 0.40 mm plated and the four slots 0.6 mm plated, as in my drill file.
 - The three 3.2 mm holes are non-plated.
-- Solder mask bridges between the pads of U2, U4 and U9 must be kept.
+- Solder mask bridges between the pads of U2, U4, U9 and J3 must be kept.
 - Both copper layers must show the ground pours.
 ```
 

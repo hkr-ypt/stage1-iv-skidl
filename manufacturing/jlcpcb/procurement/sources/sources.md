@@ -2,7 +2,7 @@
 
 Every external source used for the procurement, installation and cleaning
 documents and for the new sections of the ordering guide. All were read on
-**2026-12-02**; times are UTC. "Script" names the tool that read the page;
+**2026-12-02**; times are UTC (the IC data sheets of the cleaning assessment were read in a second pass, 22:54-22:55). "Script" names the tool that read the page;
 "browser" means a headless browser rendered it; "search summary" means the
 page itself could not be opened and only a search engine's summary was seen,
 which is said wherever such a source is used.
@@ -25,7 +25,7 @@ date and the access time identify what was read.
 | LCSC help centre | <https://www.lcsc.com/help-center/shipping-delivering/shipping-methods>, `.../shipping-cost-calculation`, `.../customs-duties-taxes` | 16:21-16:25 | Couriers; FCA / EXW terms; the buyer pays duties |
 | JLCPCB part pages, `../scripts/jlc_part.py` | `https://jlcpcb.com/partdetail/<code>` | 16:06-16:32, again 21:59 | Assembly stock of every BOM part; zero stock of C1348601 and C3762076 |
 | JLCPCB help: global sourcing parts, parts pre-order | <https://jlcpcb.com/help/article/how-to-use-jlcpcb-global-sourcing-parts-service>, <https://jlcpcb.com/help/article/what-is-jlcpcb-parts-pre-order-service> | page copies of 2026-12-02 | "the parts won't be shipped separately to you" |
-| Web search results | DigiKey and Mouser product paths for INA128P; an Octopart snippet (USD 7.106 for RS02B10R00BE12); Aratas / Omron | 16:21-16:25 | Links and one reference price, each labelled NOT VERIFIED where used |
+| Web search results | DigiKey and Mouser product paths for INA128P (the DigiKey .com path is assumed from the .ca/.co.uk/.de results); Aratas / Omron | 16:21-16:25 | Links only, labelled NOT VERIFIED where used. (An Octopart snippet with a price for RS02B10R00BE12 was seen but is not used: it could not be traced to a distributor or quantity) |
 
 Sites that refused automated reads (HTTP 403 or a bot wall), so that
 nothing on them could be verified: digikey.com, mouser.com, tti.com,
@@ -37,7 +37,7 @@ littelfuse.com.
 
 | Part | Document | URL | Read | Used for |
 |---|---|---|---|---|
-| U6, U7 | TI INA128/INA129 data sheet SBOS051G (rev. January 2026); package drawing 4040082/E | <https://www.ti.com/lit/ds/symlink/ina128.pdf>, <https://www.ti.com/lit/ml/mpdi001a/mpdi001a.pdf> | 16:19; 16:36 | Grades P and PA; pinout; PDIP dimensions; lead temperature 300 °C / 10 s; storage 125 °C; ESD ratings; the remark on sockets |
+| U6, U7 | TI INA128/INA129 data sheet SBOS051G (rev. January 2026), including package drawing 4040082/E on its page 41; the same drawing as a separate TI document (linked from the workbook) | <https://www.ti.com/lit/ds/symlink/ina128.pdf>, <https://www.ti.com/lit/ml/mpdi001a/mpdi001a.pdf> | 16:19; 22:07 (the separate drawing was opened and compared) | Grades P and PA; pinout; PDIP dimensions; lead temperature 300 °C / 10 s; storage 125 °C; ESD ratings; the remark on sockets |
 | R10 | Vishay Dale RS/NS data sheet, doc. 30204 (27-Apr-2026) | <https://www.vishay.com/docs/30204/rsns.pdf> | 16:04 | Part-number decode; dimensions; clean-lead length; ratings |
 | R30 | Vishay PR01/PR02/PR03 data sheet, doc. 28729 (08-Jul-2025) | <https://www.vishay.com/docs/28729/pr010203.pdf> | 16:04, 16:21 | Part-number and packaging tables (A1 / R5); wire types; dimensions; 1 mm minimum height; lacquer and solvent statements; IPA test |
 | F1, F2 | Bel Fuse 0ZRM series data sheet (Apr 2023); PCN F250032 | <https://www.belfuse.com/resources/datasheets/circuitprotection/ds-cp-0zrm-series.pdf> | 16:04 | Dimensions; Rmin 3.00 Ω, R1max 7.50 Ω; solvent caution; temperature range; wave profile; ordering codes |
@@ -55,6 +55,12 @@ littelfuse.com.
 | U12 | Toshiba TLP176AM data sheet (2021-05-27; LCSC C5370540) | <https://www.lcsc.com/product-detail/C5370540.html> | 16:25-16:32 | Storage 125 °C; no cleaning section |
 | J3 | GCT USB4085 drawing (LCSC C7095263) | <https://www.lcsc.com/product-detail/C7095263.html> | 16:25-16:32 | Operating 85 °C; no sealing or storage figure |
 | U3 | TI OPA2277 data sheet SBOS079C | <https://www.ti.com/lit/ds/symlink/opa2277.pdf> | 16:29 | "Cleaning the PCB following board assembly is recommended"; post-cleaning bake |
+| U2 | TI REF50 data sheet SBOS410O (Oct 2025) | <https://www.ti.com/lit/ds/sbos410/sbos410.pdf> | 22:55 | MSL 2; ESD ratings; "Solder Heat Shift"; storage 150 °C |
+| U4 | TI DAC8552 data sheet (rev. Oct 2006) | <https://www.ti.com/lit/ds/symlink/dac8552.pdf> | 22:54 | MSL 2; ESD warning; storage 150 °C |
+| U5 | TI OPA547 data sheet | <https://www.ti.com/lit/ds/symlink/opa547.pdf> | 22:54 | No MSL for the TO-220; storage 125 °C |
+| U8 | TI ADS1256 data sheet SBAS288K | <https://www.ti.com/lit/ds/symlink/ads1256.pdf> | 22:54 | MSL 2; ESD warning; storage 150 °C |
+| U9 | ST STM32F411xC/xE data sheet DS10314 Rev 8 | <https://www.st.com/resource/en/datasheet/stm32f411re.pdf> | 22:54 | ESD HBM 2000 V, CDM 250 V (LQFP64); storage 150 °C |
+| U11 | TI TMUX1101 data sheet SCDS410D | <https://www.ti.com/lit/ds/symlink/tmux1101.pdf> | 22:54 | MSL 1; ESD ±2000 V / ±750 V; storage 150 °C |
 | Quartz crystals in general | Jauch, "Quartz Crystal handling notes" | <https://www.jauch.com/downloadfile/68d3a0f469fc5f5c7897638142dae5efd/jauch_document-handlingnotesquartzcrystal.pdf> | 16:30 | "Ultrasonic cleaning should be avoided ..." |
 
 ## JLCPCB: ordering, cleaning, testing
@@ -66,6 +72,7 @@ littelfuse.com.
 | Help: surface finish | <https://jlcpcb.com/help/article/jlcpcb-surface-finish> ("Last updated on Nov 10, 2026") | page copy of 2026-12-02 | Nickel about 3-6 µm; gold 1 or 2 microinches |
 | Help: extra charges | <https://jlcpcb.com/help/article/in-what-cases-will-there-be-charged-extra> | page copy | Gold-area surcharge above 30 % |
 | News: OSP finish | <https://jlcpcb.com/news/jlcpcb-pcb-osp-finish> | 16:42 | ENIG premium |
+| Help: PCB surface finish (OSP) | <https://jlcpcb.com/help/article/pcb-surface-finish-why-osp> | page copy of 2026-12-02 (first pass) | OSP "requires prompt use"; second side "soldered immediately" |
 | Help: personalized services, item 14 | <https://jlcpcb.com/help/article/jlcpcb-supported-personalized-services> | page copy | PCBDOC for EasyEDA, ODB++ for other software |
 | Help: SMT inspection and testing capabilities | <https://jlcpcb.com/help/article/smt-inspection-and-testing-capabilities> | page copy | What the assembled-board flying probe tests; when |
 | Help: lead-time overview; review before payment; functional test | <https://jlcpcb.com/help/article/smt-service-lead-time-overview>, <https://jlcpcb.com/help/article/review-before-payment-service-for-pcba-orders>, <https://jlcpcb.com/help/article/functional-test-service> | page copies | Review of advanced options; fees shown before payment |
@@ -86,6 +93,8 @@ littelfuse.com.
 | US patent 5,651,834 | <https://patents.google.com/patent/US5651834/en> | 16:30 | "CO2 cleaning usually results in electrostatic discharge" |
 | Dry-ice cleaning, equipment and PCBA vendors | <https://www.kingshengpcba.com/contact/blog/dry-ice-cleaning.html>, <https://www.yjco2.com/info/can-dry-ice-blasting-remove-flux-from-pcb-102925914.html> | 16:30 | How the process works; vendors' claims, marked as such |
 | A customer's account of dry-ice damage at JLCPCB | a Reddit thread, seen only as a search summary | 16:29 | Mentioned once, as unverified |
+| Toshiba photocoupler handling guidance | search summary only (toshiba.com refused the read) | 16:29 | Not used as a fact |
+| Patents related to US 5,651,834 (ionisers alone insufficient) | search summary only | 16:30 | Mentioned once, as unverified |
 
 ## Repository sources
 
