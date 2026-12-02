@@ -21,8 +21,8 @@ upload and what to paste.
 | `reports/kicad_drc.json` | KiCad 10 DRC of the fabrication copy (zones refilled, schematic parity) |
 | `upload/` | **The files to upload**: `stage1_iv_gerbers.zip`, the BOM/CPL pairs, `stage1_iv_odb.zip`, and all of them in `stage1_iv_jlcpcb_upload.zip` |
 | `gerbers/` | The same Gerber and drill files, unzipped, for a viewer |
-| `bom/jlcpcb_bom.csv`, `cpl/jlcpcb_cpl.csv` | Strict pair: only exact or specification-meeting parts in JLCPCB stock (109 parts) |
-| `bom/jlcpcb_bom_with_substitutions.csv`, `cpl/jlcpcb_cpl_with_substitutions.csv` | The same plus three proposed substitutions (112 parts): use only after approving them |
+| `bom/jlcpcb_bom.csv`, `cpl/jlcpcb_cpl.csv` | Strict pair: only exact or specification-meeting parts in JLCPCB stock (108 parts) |
+| `bom/jlcpcb_bom_with_substitutions.csv`, `cpl/jlcpcb_cpl_with_substitutions.csv` | The same plus three proposed substitutions (111 parts): use only after approving them |
 | `bom/customer_install*.csv` | The parts JLCPCB does not fit, per variant |
 | `bom/bom_validation.md`, `cpl/cpl_validation.md` | Generated validation reports |
 | `cpl/overlay_top.png`, `cpl/overlay_bottom.png` | JLCPCB's library footprints placed per the CPL, drawn over the board's pads |
@@ -60,6 +60,12 @@ Separately:
 
 To change a part: edit `component_sourcing/sourcing.py`, run
 `derive_rotation_db.py`, then `build_all.sh --live`.
+
+**Do not regenerate the CPL with a name-based tool** (KiCad's position
+file, the Fabrication Toolkit, kicad-jlcpcb-tools). Their rotation tables
+go by KiCad footprint name; JLCPCB's library draws several of the part
+numbers used here the other way round, and eight polarised capacitors and
+U10 would come out turned (`cpl/cpl_validation.md`).
 
 ## Sources of the JLCPCB facts
 

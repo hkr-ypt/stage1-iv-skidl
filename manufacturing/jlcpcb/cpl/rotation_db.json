@@ -1024,23 +1024,6 @@
    "rot_offset": 0,
    "symmetric_two_terminal": true
   },
-  "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-4-5.08_1x04_P5.08mm_Horizontal|C5443561": {
-   "dx": 7.62,
-   "dy": -0.0,
-   "footprint": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-4-5.08_1x04_P5.08mm_Horizontal",
-   "jlc_package": "CONN-TH_4P-P5.08_1715747",
-   "jlc_pads": 4,
-   "kicad_pads": 4,
-   "lcsc": "C5443561",
-   "note": "",
-   "pads_matched": 4,
-   "refs": [
-    "J1"
-   ],
-   "rms": 0.0,
-   "rot_offset": 0,
-   "symmetric_two_terminal": false
-  },
   "stage1_iv:TO-220-7_P2.54x3.7mm_StaggerOdd_Lead3.8mm_Vertical_Drill1.2mm|C138711": {
    "dx": 3.81,
    "dy": -1.85,

@@ -1,6 +1,7 @@
 Ref,Value,MPN,KiCad footprint,Side,X (mm),Y (mm),LCSC code of exact part,Status,Why
 F1,0ZRM0010FF1E,0ZRM0010FF1E,Fuse_Bourns_MF-RG300,Top,90.6,92,C3762076,customer-installed,exact part has zero JLCPCB stock; other makers' 100 mA PTCs have a lower minimum resistance than the fault analysis assumes
 F2,0ZRM0010FF1E,0ZRM0010FF1E,Fuse_Bourns_MF-RG300,Top,85.5,44.85,C3762076,customer-installed,exact part has zero JLCPCB stock; other makers' 100 mA PTCs have a lower minimum resistance than the fault analysis assumes
+J1,BENCH SUPPLY 1:+15V 2:-15V 3:+5V 4:GND,1715747,"TerminalBlock_Phoenix_MKDS-1,5-4-5.08_1x04_P5.08mm_Horizontal",Top,168.87,43.328,C5443561,customer-installed,"in stock at JLCPCB, but the bring-up checklist fits J1 after the wash (the terminal block traps liquid); four joints"
 J4,DUT FORCE+,(not chosen),Banana_Jack_1Pin,Top,77.75,55.5,,customer-installed,panel-mount hardware with no part number in the design; mounting stack to be settled from the jack's drawing
 J5,DUT SENSE+,(not chosen),Banana_Jack_1Pin,Top,77.75,86.5,,customer-installed,panel-mount hardware with no part number in the design; mounting stack to be settled from the jack's drawing
 J6,DUT SENSE-,(not chosen),Banana_Jack_1Pin,Top,77.5,72.75,,customer-installed,panel-mount hardware with no part number in the design; mounting stack to be settled from the jack's drawing

@@ -7,11 +7,13 @@ jlcpcb.com/capabilities and the help centre on that date.
 ## Verdict
 
 **The design is ready to order** as a PCB plus partial assembly: JLCPCB
-fabricates the board and fits 109 of the 123 components (112 with the three
-proposed substitutions). It is **not** a board that arrives complete: 14
-parts (11 with substitutions) are fitted by the customer, because their
-exact parts are out of stock at JLCPCB, are not in its library, or must not
-be washed. No fabrication rule blocks the order. Two items are marginal
+fabricates the board and fits 108 of the 123 components (111 with the three
+proposed substitutions). It is **not** a board that arrives complete: 15
+parts (12 with substitutions) are fitted by the customer, because their
+exact parts are out of stock at JLCPCB, are not in its library, or are
+fitted after the wash. Before paying, the conditions the design documents
+attach to ordering must be met: the jack chosen from a drawing and the
+customer-fitted parts confirmed purchasable (`unresolved_issues.md` §1). No fabrication rule blocks the order. Two items are marginal
 against JLCPCB's stated limits and are accepted with a mitigation (A.2).
 The decisions left to the owner are in `order_configuration.md` §0.
 
@@ -114,9 +116,10 @@ checklist makes flux removal and a dry bake mandatory.
 
 | Part | Finding | Consequence |
 |---|---|---|
-| SW1 Omron B3F-1000 | Maker's data sheet: "Washing: Not possible" | Not fitted by JLCPCB; you fit it after cleaning. The sealed B3W-1000 has 1 piece in stock |
+| SW1 Omron B3F-1000 | Maker's data sheet: "Washing: Not possible" | Not fitted by JLCPCB; you fit it after cleaning. The sealed B3W-1000 (C469122) has 1 piece in stock |
 | Y1, Y2 HC-49S crystals | Quartz crystals are commonly excluded from ultrasonic cleaning by their makers (general practice; the two parts' data sheets were not checked for it) | The remark forbids ultrasonic cleaning |
-| J1 screw terminal, J3 USB-C | Open cavities hold liquid | Fitted by JLCPCB (soldering J3 by hand is the larger risk); the remark asks for full drying; flush and bake on arrival if residue is visible |
+| J1 screw terminal | Open cavities hold liquid; the checklist fits it after the wash | Not fitted by JLCPCB; you fit it after cleaning |
+| J3 USB-C | Open cavities hold liquid; the checklist fits it before the wash | Fitted by JLCPCB (its 20 fine-pitch joints are the hardest on the board); the remark asks for full drying; flush and bake on arrival if residue is visible |
 | C17/C18 polymer tantalum | Moisture-sensitive (MSL 3); maker allows only a 40 °C dry | A wash followed by a moderate bake is fine; no hot bake (remark item 4) |
 | U5, U6, U7, F1, F2, R10, R30 | Sealed or solid parts | No restriction; all but U5 are fitted after JLCPCB's wash anyway |
 | SMD electrolytics, ICs, passives | Ordinary washable SMD parts | Baking after the wash removes water from under the LQFP and SSOP bodies |
@@ -137,10 +140,11 @@ readings on DAC_ARM and DAC_VREF before power.
 | C5-C8 SMD electrolytics, C1, C2, C29 tantalum | polarity | Yes | JLCPCB; rotation per part from JLCPCB's library, polarity confirmed from the library's own polarity marks |
 | D1-D9, LED1 | polarity; D7 and D9 on the bottom | Yes | JLCPCB; pin names in JLCPCB's library identify the cathode; simulated |
 | U12 photorelay, 4-lead SO6 | pin 1 | Yes | JLCPCB |
-| Bottom side, 22-23 chips and two diodes | second reflow | Yes (Standard PCBA) | JLCPCB |
+| Bottom side: 21 chip passives and one or two diodes (22 parts strict, 23 with D7) | second reflow | Yes (Standard PCBA) | JLCPCB |
 | U5 OPA547T TO-220-7 | through-hole between bottom SMD parts; stock 30 | Yes, hand soldering ("manualWeld") | JLCPCB; remark item 5 |
-| J1, J2, J3 | through-hole; ground pins in solid copper; J3 0.85 mm pitch | Yes, hand soldering | JLCPCB; remark item 6 |
-| SW1 | not washable | Yes, but it would be washed | Customer, after cleaning |
+| J2, J3 | through-hole; ground pins in solid copper; J3 0.85 mm pitch | Yes, hand soldering | JLCPCB; remark item 6 |
+| SW1, J1 | SW1 not washable; J1 traps liquid | Yes, but they would be washed | Customer, after cleaning, as the checklist says |
+| Y1, Y2 crystals | the board's pads are about 1 mm shorter at each outer end than the land Abracon recommends for its HC-49S SMD part (toe about 0.15 mm) | Yes | JLCPCB; look at both joints on arrival. The footprint was never compared with a maker's drawing (`docs/final_audit.md` §6) |
 | U6, U7 INA128P | exact part out of stock | Only with pre-ordered parts | Customer (or D5) |
 | F1, F2 | exact part out of stock; substitutes have a lower minimum resistance than the fault analysis allows | Only with pre-ordered parts | Customer (or D5) |
 | R10, R30 | not in the library; flat mounting / 3 mm standoff, formed leads | JLCPCB lists standoff and bent-lead mounting as paid extras, but has no stock of either part | Customer |
@@ -157,9 +161,9 @@ paste. There are no BGA, QFN or other hidden-joint packages.
 | Bare-board flying-probe test | Included; keep |
 | SPI and AOI | Part of JLCPCB's process (solder paste inspection before placement, AOI after SMT and after through-hole) |
 | X-ray | JLCPCB applies it to BGA/QFN/leadless parts. This board has none: nothing to gain |
-| Confirm Production file | Recommended: see the CAM result for J3 and the pours |
-| Confirm Parts Placement | Recommended: the check on rotation and polarity before soldering |
-| Photo Confirmation | Recommended: a look at the built board before it ships |
+| Confirm Production file | Recommended: see the CAM result for J3, the mask bridges and the pours. Approves itself if not answered in time unless "Do not confirm automatically" is ticked |
+| Confirm Parts Placement | Recommended: the check on rotation and polarity before soldering, D7 and D9 above all. Same auto-approval rule |
+| Photo Confirmation | Optional: no official description of it was found |
 | PCBA flying-probe test | The one add-on with real coverage here (opens, shorts, values, diode polarity, before through-hole assembly). Needs the ODB++ file. Owner's decision on its fee (D4) |
 | Function test | Not feasible: needs supplies, firmware and judgement |
 | 4-wire Kelvin test, inspection report | Not justified |

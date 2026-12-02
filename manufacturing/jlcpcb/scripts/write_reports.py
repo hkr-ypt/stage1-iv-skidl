@@ -95,10 +95,14 @@ def write(res, summary, live, stamp, sim, qty, board):
          "- **Point reported**: the origin of JLCPCB's library footprint (the body centre). For surface-mount parts that",
          "  is the KiCad footprint origin; for through-hole parts KiCad's origin is pin 1, so the point is moved",
          "  (`origin dx/dy` below, KiCad footprint frame).",
-         "- **Rotation**: top = KiCad orientation + offset; bottom = 180 - KiCad orientation + offset. JLCPCB counts a",
-         "  bottom part's angle looking at the bottom side, which is what turns the KiCad angle round. The same rule is",
-         "  used by the Fabrication Toolkit plugin that JLCPCB's own KiCad 10 guide recommends, and by the",
-         "  kicad-jlcpcb-tools plugin.",
+         "- **Rotation**: top = KiCad orientation + offset; bottom = 180 - KiCad orientation + offset.",
+         "  **The bottom-side rule is not stated on any JLCPCB page.** It is the rule of the Fabrication Toolkit plugin",
+         "  (which JLCPCB's KiCad 10 guide recommends as giving a \"JLCPCB-ready\" CPL), of kicad-jlcpcb-tools and of",
+         "  JLCKicadTools: JLCPCB counts a bottom part's angle looking at the bottom side, with its library footprint",
+         "  mirrored. JLCPCB's guide also allows KiCad's raw position file, which would give the two bottom-side",
+         "  diodes D7 and D9 an angle of 0 instead of 180. If JLCPCB did not mirror, D7 and D9 would be reversed. They",
+         "  are the only polarised parts on the bottom; see \"What this does not prove\" for the check that does not",
+         "  depend on this rule.",
          "- **Offset per part**: JLCPCB's zero orientation is that of the footprint in its parts library, drawn as the",
          "  part sits in its tape (JLCPCB FAQ: \"Zero orientation for PCB library should match the component orientation in",
          "  the packaging\"). `scripts/derive_rotation_db.py` reads that footprint for each LCSC part and fits it, pad by",
@@ -154,8 +158,20 @@ def write(res, summary, live, stamp, sim, qty, board):
           "  engineers \"review and fix the rotation and polarity of the components based on the silkscreen markings before",
           "  assembly\", and that the silkscreen wins when it disagrees with the CPL. The board's silkscreen carries a",
           "  polarity or pin-1 mark for every polarised part (see reports/manufacturing_readiness.md).",
-          "- Select **Confirm Parts Placement: Yes** and check the placement drawing JLCPCB sends against",
-          "  `cpl/overlay_top.png` / `overlay_bottom.png`, in particular C1, C2, C5-C8, C17, C18, C29, D1-D9, LED1, U1-U12.", ""]
+          "- That JLCPCB reads bottom-side angles as the community tools assume (above). The check that does not",
+          "  depend on it: **D7 and D9 must have their cathode band on the pad nearer the board edge that carries the",
+          "  four jack holes** (board X = 91.35 mm; the other pad, X = 94.65 mm, is on -15 V). The bottom silkscreen has",
+          "  the cathode bracket on that side, and the Assembly remark says so in words.",
+          "- Nine rows are deliberately different from what the Fabrication Toolkit would write (C2, C29, C17, C18,",
+          "  C5-C8: 180 degrees; U10: 90 degrees), because JLCPCB's library draws these part numbers the other way round",
+          "  from the toolkit's generic table. Do not regenerate the CPL with a name-based tool.",
+          "- `overlay_bottom.png` is drawn as seen from the TOP, through the board. A drawing JLCPCB makes of the bottom",
+          "  side seen from below is its mirror image.",
+          "- LED1: the magenta dot in the overlay is the cathode pad (library pin K, at the R23 side, board X = 159.6).",
+          "  JLCPCB's library footprint carries its own mark on the anode pad (X = 161.5, +3V3D), so a dot at the anode",
+          "  end in JLCPCB's drawing is correct.",
+          "- Select **Confirm Parts Placement: Yes** and check the placement drawing JLCPCB sends, in particular C1, C2,",
+          "  C5-C8, C17, C18, C29, D1-D9, LED1, U1-U12 (pass criteria: `order_configuration.md` section 11).", ""]
     open(os.path.join(ROOT, "cpl", "cpl_validation.md"), "w", encoding="utf-8").write("\n".join(c))
 
     # ---------------- component availability ----------------
@@ -177,7 +193,9 @@ def write(res, summary, live, stamp, sim, qty, board):
     hdr = ["Designators", "Part", "Maker", "JLCPCB #", "Class", "Assembly mode", "Stock", f"Needed ({qty} boards)", "MSL", "Basis"]
     a += ["## Placed by JLCPCB: exact part, or meets the design's generic specification", "",
           md_table(hdr, [row(l, l["lcsc"]) for l in sourcing.LINES if l["mode"] == "jlcpcb"]), "",
-          "`smtWeld` = machine-placed and reflowed; `manualWeld` = through-hole, hand-soldered by JLCPCB.", "",
+          "`smtWeld` = machine-placed and reflowed; `manualWeld` = through-hole, hand-soldered by JLCPCB.",
+          "JLCPCB's page shows no maker for the three tantalum codes (C7194, C7193, C6880185); Kyocera AVX is from LCSC's",
+          "listing and the part-number series (TAJ, TCJ).", "",
           "## Proposed substitutions (NOT in `jlcpcb_bom.csv`; only in `jlcpcb_bom_with_substitutions.csv`)", "",
           "Each needs the owner's approval. Until approved, the part is on the customer-install list.", "",
           md_table(hdr, [row(l, l["lcsc"]) for l in sourcing.LINES if l["mode"] == "subst"]), "",
@@ -197,6 +215,15 @@ def write(res, summary, live, stamp, sim, qty, board):
     for l in sourcing.LINES:
         if l["mode"] == "jlcpcb":
             cls.setdefault(live.get(l["lcsc"], {}).get("library_class", "?"), set()).add(l["lcsc"])
+    low = sorted(((live.get(l["lcsc"], {}).get("stock") or 0, refs(l), l["mpn"], l["lcsc"], l["mode"])
+                  for l in sourcing.LINES if l["mode"] != "customer"))[:8]
+    a += ["## Lowest stock among the placed parts", "",
+          md_table(["Stock", "Designators", "Part", "JLCPCB #", "In"],
+                   [(s_, r_, m_, c_, "strict BOM" if mo == "jlcpcb" else "substitution") for s_, r_, m_, c_, mo in low]), "",
+          "## Other listings checked", "",
+          md_table(["JLCPCB #", "What", "Part number on the page", "Stock", "Class"],
+                   [(c_, w_, live.get(c_, {}).get("mpn", "not found"), live.get(c_, {}).get("stock", "-"),
+                     live.get(c_, {}).get("library_class", "-")) for c_, w_ in getattr(sourcing, "ALSO_CHECK", {}).items()]), ""]
     a += ["## Part types by class (strict BOM)", "",
           md_table(["Class", "Part types"], [(k, len(v)) for k, v in sorted(cls.items())]), ""]
     open(os.path.join(ROOT, "component_sourcing", "component_availability.md"), "w", encoding="utf-8").write("\n".join(a))

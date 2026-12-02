@@ -87,15 +87,16 @@ LINES = [
     L("R38", "100R", "0805", "C844813", "CRCW0805100RFKEAHP", "Vishay",
       why="0.5 W pulse-proof 0805: 0.14 W in a sustained oscillation exceeds a standard 0.125 W part"),
     L("R7", "348k 1%", "1206", "C247288", "1206W4F3483T5E", "UNI-ROYAL", why="sets the U5 current limit: 1 %"),
-    L("R9", "10R 1% 0.5W", "1206", "C511457", "CRCW120610R0FKEAHP", "Vishay", why="0.75 W pulse-proof 1206 (>= 0.5 W required)"),
+    L("R9", "10R 1% 0.5W", "1206", "C511457", "CRCW120610R0FKEAHP", "Vishay", why="pulse-proof 1206 rated 0.75 W with good heat sinking; meets the 0.5 W requirement"),
     L("R39", "620R 1% 0.25W", "1206", "C17973", "1206W4F6200T5E", "UNI-ROYAL", why="U12 LED string resistor"),
     # ---- diodes, LED, ferrites ------------------------------------------
-    L("D1,D2,D3,D4", "1N4148W", "SOD-123", "C81598", "1N4148W", "ST(Semtech)", why="sense clamps"),
+    L("D1,D2,D3,D4", "1N4148W", "SOD-123", "C81598", "1N4148W", "ST(Semtech)",
+      why="sense clamps; maker is Semtech Electronics (Hong Kong), listed by JLCPCB as ST(Semtech)"),
     L("D5", "SMBJ15CA", "SMB", "C78809", "SMBJ15CA", "Littelfuse", why="bidirectional 600 W TVS"),
     L("D6", "BAT54S", "SOT-23", "C47546", "BAT54S,215", "Nexperia", why="heartbeat charge-pump diode pair"),
     L("D8,D9", "MBR0540", "SOD-123", "C21353", "MBR0540T1G", "onsemi", why="dead-rail clamps"),
     L("LED1", "LED yellow-green 571nm", "LED_0805", "C98221", "LTST-C170KGKT", "Lite-On",
-      why="AlInGaP yellow-green, VF 2.0 V typ: lights from 3.3 V through 1 k (an InGaN green would not)"),
+      why="AlInGaP yellow-green, VF 1.9-2.4 V at 20 mA: lights from 3.3 V through 1 k (an InGaN green would not)"),
     L("FB1,FB2", "BLM21PG221SN1D", "0805", "C85840", "BLM21PG221SN1D", "Murata Electronics", why="exact part"),
     # ---- ICs ------------------------------------------------------------
     L("U1", "LD1117S33TR", "SOT-223", "C86781", "LD1117S33TR", "STMicroelectronics", why="exact part"),
@@ -108,11 +109,10 @@ LINES = [
     L("U11", "TMUX1101DBVR", "SOT-23-5", "C1852057", "TMUX1101DBVR", "Texas Instruments", why="exact part"),
     L("U12", "TLP176AM", "SO6-4", "C5370540", "TLP176AM(TPL,E", "TOSHIBA", why="exact part"),
     L("Y2", "8MHz 18pF HC-49S SMD", "HC-49S-SMD", "C596837", "ABLS-8.000MHZ-B2-T", "Abracon",
-      why="fundamental, CL 18 pF, ESR <= 80 ohm: inside the design's 12-18 pF / 80 ohm window"),
+      why="fundamental, CL 18 pF, ESR <= 80 ohm: inside the design's 12-18 pF / 80 ohm window; +/-20 ppm at 25 C, +/-50 ppm over -20..+70 C"),
     # ---- through-hole parts JLCPCB hand-solders ---------------------------
     L("U5", "OPA547T", "TO-220-7", "C138711", "OPA547T", "Texas Instruments",
       why="exact part (stagger-formed leads); hand-soldered by JLCPCB"),
-    L("J1", "MKDS 1,5/4-5,08", "TerminalBlock_4P_5.08", "C5443561", "1715747", "Phoenix Contact", why="exact part"),
     L("J2", "Header 1x5 2.54mm", "PinHeader_1x05_P2.54", "C2935911", "DZ254R-11-05-63", "DEALON", why="generic 1x5 straight header"),
     L("J3", "USB4085-GF-A", "USB-C_GCT_USB4085", "C7095263", "USB4085-GF-A", "Global Connector Technology", why="exact part"),
     # ---- proposed substitutions: exact part not in JLCPCB stock ---------
@@ -123,8 +123,8 @@ LINES = [
       mode="subst", exact="C3737372",
       why="Vishay BZT52B24-E3-08 (C3737372) has zero stock; MCC part is the same +/-2 % grade, 410 mW"),
     L("Y1", "7.68MHz 20pF HC-49S SMD", "HC-49S-SMD", "C5265772", "HY7680M49SSMDOB2R20", "Huiyuan",
-      mode="subst", exact=None,
-      why="no 7.68 MHz HC-49S SMD crystal with CL <= 18 pF is in stock; this one is CL 20 pF, ESR 60 ohm"),
+      mode="subst", exact="C518086",
+      why="every 7.68 MHz HC-49S SMD crystal with CL <= 18 pF that JLCPCB lists has zero stock; this one is CL 20 pF, ESR 60 ohm"),
     # ---- installed by the customer after delivery -----------------------
     L("U6,U7", "INA128P", "DIP-8", "", "INA128P", "Texas Instruments", mode="customer", exact="C1348601",
       why="exact part has zero JLCPCB stock (the lower-grade INA128PA is not an approved substitute)"),
@@ -133,6 +133,9 @@ LINES = [
     L("SW1", "Tact switch 6x6 mm (Omron B3F-1000 or sealed B3W-1000)", "SW_PUSH_6mm", "", "B3F-1000", "Omron Electronics",
       mode="customer", exact="C93157",
       why="not washable (Omron: 'Washing: Not possible'); fitted after the board has been cleaned, as the bring-up checklist requires; the sealed B3W-1000 has 1 in stock"),
+    L("J1", "MKDS 1,5/4-5,08 (Phoenix 1715747)", "TerminalBlock_4P_5.08", "", "1715747", "Phoenix Contact",
+      mode="customer", exact="C5443561",
+      why="in stock at JLCPCB, but the bring-up checklist fits J1 after the wash (the terminal block traps liquid); four joints"),
     L("R10", "10.0R 0.1% 3W RS02B10R00BE12", "Axial P20.32", "", "RS02B10R00BE12", "Vishay Dale", mode="customer",
       why="not in the JLCPCB library; needs symmetric lead forming and flat mounting 1 mm above the board"),
     L("R30", "100R 1% 2W PR02000201000FA100", "Axial P12.7", "", "PR02000201000FA100", "Vishay", mode="customer",
@@ -146,4 +149,18 @@ NOT_PARTS = {
     "R14": "DNP by design (U7 gain = 1); pads stay empty, solder paste removed from the stencil data",
     **{f"TP{i}": "bare test pad, no component" for i in range(1, 9)},
     **{f"H{i}": "mounting hole, no component" for i in range(1, 4)},
+}
+
+# Other JLCPCB listings the reports mention; re-read by `validate.py --live`.
+ALSO_CHECK = {
+    "C24460": "OPA2277UA/2K5 (exact U3 part, reel)",
+    "C179908": "OPA2277UA/2K5E4 (exact U3 part)",
+    "C24668": "OPA2277U (the proposed U3 substitute, tube)",
+    "C2156492": "REF5025AIDGKR (U2: same device as C75881 on another reel)",
+    "C1348460": "INA128PG4 (U6/U7 exact device, other ordering code)",
+    "C28937": "INA128PA (lower grade; NOT proposed)",
+    "C1986495": "ABLS-7.680MHZ-D-4-Y-T (Y1: 18 pF, 100 ohm)",
+    "C5729136": "HCM497680000BBET (Y1: 12 pF, 100 ohm)",
+    "C469122": "B3W-1000 (sealed, washable 6 x 6 mm tact switch for SW1)",
+    "C1365099": "PR02000201000JA100 (the 5 % PR02 the design forbids for R30)",
 }

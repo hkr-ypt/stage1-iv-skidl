@@ -1,7 +1,8 @@
 # Bring-up checklist mapped to manufacturing
 
-Every item of `docs/bringup_checklist.md`, in its order, with who does it
-once the board is ordered as `order_configuration.md` describes.
+Every checkbox item of `docs/bringup_checklist.md`, its four rules, its
+Preparation paragraph and §9, in order, with who does it once the board is
+ordered as `order_configuration.md` describes.
 
 **Who**: *JLC fab* = done by PCB fabrication; *JLC PCBA* = done by JLCPCB's
 assembly as ordered; *JLC (requested)* = asked for in the Assembly remark,
@@ -20,6 +21,10 @@ the expected readings.
 | Preparation: wire stubs on TP1-TP8, R38 pad 1, C48 pad 2 | You | ENIG finish keeps the bare test pads solderable after the wash | JLCPCB cannot fit loose wires |
 | Preparation: clip across SW1 to hold reset | You | SW1 is left for you to fit; clip its pads or J2 pins as the checklist says | |
 | Preparation: insulated thermocouples (U5 tab at −15 V) | You | none | |
+| Preparation: do not bridge J2 pins 5 and 3 with a shunt (pin 4 is the 3.3 V rail) | You | none | J2 is fitted by JLCPCB as a plain 1x5 header |
+| Preparation: easier probe points (CS_DAC on R34 pad 2, RESET_ADC on R20 pad 2, DRDY on R19 pad 2, PC5 on R36) | You | none | All four resistors are fitted by JLCPCB |
+| Test-point table; DAC_ARM and DAC_VREF probed with a 10 MΩ probe at C48 / R37 / R35 | You | Test pads are bare ENIG on the bottom | |
+| Test firmware needed from §6 on | You | none | JLCPCB is not asked to program the board |
 
 ## 1. Assembly
 
@@ -38,20 +43,21 @@ the expected readings.
 | R8 a 0.1 W 0603 | JLC PCBA | ROHM ESR03EZPF1002, 0.25 W 0603 (more margin than asked) | Bring-up still measures the voltage across R8 |
 | R9 a 0.5 W 1206 | JLC PCBA | Vishay CRCW120610R0FKEAHP, 0.75 W | |
 | Unmarked ceramics X7R ≥ 16 V (C42 25 V) | JLC PCBA | 50 V X7R for every 100 nF; X5R only on logic rails (C39, C40, C43) as the audit allows | |
-| Jacks with an M6 thread, chosen from a drawing | You | none | Open design item; nothing on the board depends on the choice |
+| Jacks with an M6 thread, chosen from a drawing **before the board is ordered** | You | none: the 6.1 mm plated hole and 10.16 mm pad are fixed by this order | **Still open.** Required by the checklist before ordering (`order_configuration.md` §0, open point 2) |
 | Jack hardware J4-J7 (≤ 10 mm bearing metal, insulating washers) | You | ENIG on the 10.16 mm pads gives a clean contact surface | |
 | Order of assembly: bottom SMD first, then top, then through-hole; trim U5 leads with care | JLC PCBA + JLC (requested) | Reflow of both sides precedes hand soldering by process; remark item 5 names C19, R8, R9, C16 | Inspect on arrival |
 | C17/C18: no iron, reflow ≤ 260 °C, MSL 3, no hot bake | JLC PCBA + JLC (requested) | Reflowed by machine with standard lead-free paste; "Bake Components: No"; remark item 4 | |
+| C17/C18 fallback if only an iron is available (4.7 µF / 35 V MnO2) | not needed | JLCPCB reflows the specified part | |
 | C17 + on +15VA, C18 + on AGND | JLC PCBA | CPL rotation verified against JLCPCB's library footprint; remark item 3; Confirm Parts Placement | Check on the placement drawing |
 | R30 body 3 mm above the board, leaning away from U12, 1 % copper-lead part | You | none | JLCPCB offers standoff mounting as a paid extra, but does not stock the part |
 | R10 flat, 1 mm up, both leads formed identically | You | none | Not in JLCPCB's library |
 | F2 0ZRM0010FF1E next to J7 (and F1) | You | none | Zero JLCPCB stock; lead dress into 1.0 mm holes |
 | U12 TLP176AM, pin 1 to the mark | JLC PCBA | C5370540; rotation verified pad by pad | Check on the placement drawing |
-| U5 OPA547T (KVT, stagger-formed), not OPA548T, not T-1, not F | JLC PCBA | C138711 is "OPA547T", TO-220-7; JLCPCB's footprint for it matches the staggered hole pattern (7 of 7 pads) | Look at the lead form on arrival |
+| U5 OPA547T (KVT, stagger-formed), not OPA548T, not T-1, not F | JLC PCBA | C138711 is "OPA547T", TO-220-7; JLCPCB's footprint for it is the staggered seven-pin pattern (its lead rows drawn 4.19 mm apart; the board's are 3.70 mm, TI's KVT pattern) | Look at the lead form on arrival |
 | U5 tab at −15 V, no heat sink | You | none | Enclosure rule |
-| Ground pins in the pours (J1.4, J2.3, SW1, R10.2, U6.2, J3 shell) need more heat | JLC (requested) for J1, J2, J3; You for SW1, R10, U6 | Remark item 6 | Inspect hole fill on arrival |
+| Ground pins in the pours (J1.4, J2.3, SW1, R10.2, U6.2, J3 shell) need more heat | JLC (requested) for J2, J3; You for J1, SW1, R10, U6 | Remark item 6 | Inspect hole fill on arrival |
 | Orientation: C5-C8, C1, C2, C17, C18, C29, D1-D4, D6, LED1, D8, D9, D7, U12 | JLC PCBA | Per-part rotation derived from JLCPCB's library and simulated (`cpl/cpl_validation.md`); silkscreen carries every mark; Confirm Parts Placement and Photo Confirmation | Then check each on the board before power, as §2 does electrically |
-| Before the wash: SW1 not sealed; J1, J3, jacks trap liquid | Split | SW1 and the jacks are fitted by you after the wash. J1 and J3 are soldered by JLCPCB before its wash (hand-soldering J3's 20 fine-pitch joints is the larger risk); remark asks for full drying | Flush J3 and J1 with IPA and bake if any residue is visible |
+| Before the wash: SW1 not sealed; J1, J3, jacks trap liquid; fit SW1, J1 and the jacks after the wash | As the checklist says | SW1, J1 and the jacks are left off the JLCPCB order and fitted by you after the wash. J3 is soldered by JLCPCB (the checklist also fits it before the wash; its 20 fine-pitch joints are the hardest on the board); the remark asks for full drying | Flush J3 with IPA and bake if any residue is visible |
 | Flux removal (required), then bake 1 h at 60-70 °C | JLC (requested) first, then You | "Board Cleaning: Yes" and remark item 1 (wash, rinse, dry, no ultrasonic). You repeat the clean and bake after fitting your parts | JLCPCB does not publish its method or a cleanliness level |
 | High-impedance nodes: U7 inputs and divider; U6/U7 RG pins and empty R14 pads; U5 ILIM; DAC_VREF, DAC_ARM; VREF_2V5, U3 summing nodes | JLC (requested), then You | Named in remark item 1; no paste on R14 | The U6/U7 pins are soldered by you, so the last clean there is yours |
 | Mechanical: three isolated M3 holes, no fourth | JLC fab | Drilled non-plated (separate NPTH file, stated in the PCB remark) | |
@@ -90,7 +96,7 @@ firmware or an expected reading. Listed so that nothing is missed.
 | §3 U12 LED string: voltage across R39 | You | Also the check on D7 (matters if the MCC part is used) |
 | §3 R8 voltage | You | R8 is a 0.25 W part as supplied |
 | §3 U12 closed: J4 follows R30 pad 2 | You | |
-| §3 ADC clock: DRDY 30.000 kHz | You | With the proposed 20 pF Y1, expect it some tens of ppm high: inside "a few hundred ppm" |
+| §3 ADC clock: DRDY 30.000 kHz | You | Expect it high by an estimated 70-300 ppm with the proposed 20 pF Y1 (60-265 ppm with an 18 pF part): up to about +0.03 %, at the edge of "a few hundred ppm" |
 | §3 Rails, VREF_2V5 | You | U2 is REF5025AIDGKT as specified |
 | §3 Safe state with MCU not running | You | |
 | §3 CS_DAC high in reset; RESET_ADC high | You | |

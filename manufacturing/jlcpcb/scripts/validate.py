@@ -145,7 +145,7 @@ def live_parts(res: Results, qty: int):
     for l in sourcing.LINES:
         if l["mode"] in ("jlcpcb", "subst"):
             need[l["lcsc"]] = need.get(l["lcsc"], 0) + len(l["refs"])
-    codes = sorted(set(need) | {l["exact"] for l in sourcing.LINES if l["exact"]})
+    codes = sorted(set(need) | {l["exact"] for l in sourcing.LINES if l["exact"]} | set(getattr(sourcing, "ALSO_CHECK", {})))
     for c in codes:
         data[c] = jlc_part.lookup(c)
     norm = lambda s: re.sub(r"[^A-Z0-9]", "", (s or "").upper())  # noqa: E731
