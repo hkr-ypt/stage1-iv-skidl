@@ -4,8 +4,8 @@
 Two steps, because KiCad's Python (pcbnew) and matplotlib usually live in
 different interpreters:
 
-    /usr/bin/python3 make_figures.py --dump board_geometry.json   # needs KiCad 10 (pcbnew)
-    python3 make_figures.py --plot board_geometry.json            # needs matplotlib
+    python3 make_figures.py --dump board_geometry.json   # the Python that has KiCad 10's pcbnew module
+    python3 make_figures.py --plot board_geometry.json   # a Python that has matplotlib
 
 Output: ../images/*.png. Every figure is the board seen from the TOP
 (component side), in KiCad millimetre coordinates, y increasing downward.

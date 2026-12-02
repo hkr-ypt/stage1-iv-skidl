@@ -64,8 +64,8 @@ python3 build_workbook.py            # workbook and CSVs (needs openpyxl)
 python3 write_sourcing_report.py
 python3 validate_procurement.py --live
 python3 make_diagrams.py             # needs matplotlib
-/usr/bin/python3 make_figures.py --dump /tmp/board_geometry.json    # needs KiCad 10 (pcbnew)
-python3 make_figures.py --plot /tmp/board_geometry.json             # needs matplotlib
+python3 make_figures.py --dump board_geometry.json   # with the Python that has KiCad 10's pcbnew module
+python3 make_figures.py --plot board_geometry.json   # with a Python that has matplotlib (may be another one)
 ./make_pdfs.sh                       # printable PDFs of the guide and the SOP (pandoc, Node Playwright)
 ```
 
