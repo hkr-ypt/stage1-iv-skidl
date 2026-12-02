@@ -1,0 +1,1062 @@
+{
+ "_convention": "CPL rotation, top = KiCad orientation + rot_offset; bottom = 180 - KiCad orientation + rot_offset. dx, dy: JLCPCB footprint origin in the KiCad footprint frame (mm, +y down).",
+ "_source": "Derived by scripts/derive_rotation_db.py from pad coordinates in the JLCEDA/EasyEDA Official Library (https://lceda.cn/ , https://easyeda.com) and the KiCad footprints on the board.",
+ "parts": {
+  "Capacitor_SMD:CP_Elec_6.3x5.4|C37308": {
+   "dx": 0.0,
+   "dy": -0.0,
+   "footprint": "Capacitor_SMD:CP_Elec_6.3x5.4",
+   "jlc_package": "CAP-SMD_BD6.3-L6.6-W6.6-LS7.2-FD",
+   "jlc_pads": 2,
+   "kicad_pads": 2,
+   "lcsc": "C37308",
+   "note": "POLARITY NOT PROVEN by pin names (EasyEDA pins: 1='1', 2='2'); matched by pad number",
+   "pads_matched": 2,
+   "refs": [
+    "C8"
+   ],
+   "rms": 0.13,
+   "rot_offset": 0,
+   "symmetric_two_terminal": false
+  },
+  "Capacitor_SMD:CP_Elec_6.3x7.7|C125975": {
+   "dx": -0.0,
+   "dy": 0.0,
+   "footprint": "Capacitor_SMD:CP_Elec_6.3x7.7",
+   "jlc_package": "CAP-SMD_BD6.3-L6.6-W6.6-LS7.6-FD",
+   "jlc_pads": 2,
+   "kicad_pads": 2,
+   "lcsc": "C125975",
+   "note": "POLARITY NOT PROVEN by pin names (EasyEDA pins: 1='1', 2='2'); matched by pad number",
+   "pads_matched": 2,
+   "refs": [
+    "C7"
+   ],
+   "rms": 0.03,
+   "rot_offset": 0,
+   "symmetric_two_terminal": false
+  },
+  "Capacitor_SMD:CP_Elec_8x10.5|C700843": {
+   "dx": -0.0,
+   "dy": 0.0,
+   "footprint": "Capacitor_SMD:CP_Elec_8x10.5",
+   "jlc_package": "CAP-SMD_BD8.0-L8.3-W8.3-FD",
+   "jlc_pads": 2,
+   "kicad_pads": 2,
+   "lcsc": "C700843",
+   "note": "POLARITY NOT PROVEN by pin names (EasyEDA pins: 1='1', 2='2'); matched by pad number",
+   "pads_matched": 2,
+   "refs": [
+    "C5",
+    "C6"
+   ],
+   "rms": 0.433,
+   "rot_offset": 0,
+   "symmetric_two_terminal": false
+  },
+  "Capacitor_SMD:C_0603_1608Metric|C14663": {
+   "dx": -0.0,
+   "dy": 0.0,
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "jlc_package": "C0603",
+   "jlc_pads": 2,
+   "kicad_pads": 2,
+   "lcsc": "C14663",
+   "note": "",
+   "pads_matched": 2,
+   "refs": [
+    "C11",
+    "C12",
+    "C20",
+    "C21",
+    "C22",
+    "C23",
+    "C10",
+    "C13",
+    "C28",
+    "C30",
+    "C31",
+    "C34",
+    "C35",
+    "C36",
+    "C37",
+    "C38",
+    "C41",
+    "C42",
+    "C44",
+    "C45",
+    "C46",
+    "C47"
+   ],
+   "rms": 0.075,
+   "rot_offset": 0,
+   "symmetric_two_terminal": true
+  },
+  "Capacitor_SMD:C_0603_1608Metric|C14858": {
+   "dx": -0.0,
+   "dy": 0.0,
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "jlc_package": "C0603",
+   "jlc_pads": 2,
+   "kicad_pads": 2,
+   "lcsc": "C14858",
+   "note": "",
+   "pads_matched": 2,
+   "refs": [
+    "C19"
+   ],
+   "rms": 0.075,
+   "rot_offset": 0,
+   "symmetric_two_terminal": true
+  },
+  "Capacitor_SMD:C_0603_1608Metric|C15849": {
+   "dx": -0.0,
+   "dy": 0.0,
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "jlc_package": "C0603",
+   "jlc_pads": 2,
+   "kicad_pads": 2,
+   "lcsc": "C15849",
+   "note": "",
+   "pads_matched": 2,
+   "refs": [
+    "C40"
+   ],
+   "rms": 0.075,
+   "rot_offset": 0,
+   "symmetric_two_terminal": true
+  },
+  "Capacitor_SMD:C_0603_1608Metric|C1623": {
+   "dx": -0.0,
+   "dy": 0.0,
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "jlc_package": "C0603",
+   "jlc_pads": 2,
+   "kicad_pads": 2,
+   "lcsc": "C1623",
+   "note": "",
+   "pads_matched": 2,
+   "refs": [
+    "C48"
+   ],
+   "rms": 0.075,
+   "rot_offset": 0,
+   "symmetric_two_terminal": true
+  },
+  "Capacitor_SMD:C_0603_1608Metric|C163508": {
+   "dx": -0.0,
+   "dy": 0.0,
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "jlc_package": "C0603",
+   "jlc_pads": 2,
+   "kicad_pads": 2,
+   "lcsc": "C163508",
+   "note": "",
+   "pads_matched": 2,
+   "refs": [
+    "C24",
+    "C25"
+   ],
+   "rms": 0.075,
+   "rot_offset": 0,
+   "symmetric_two_terminal": true
+  },
+  "Capacitor_SMD:C_0603_1608Metric|C1647": {
+   "dx": -0.0,
+   "dy": 0.0,
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "jlc_package": "C0603",
+   "jlc_pads": 2,
+   "kicad_pads": 2,
+   "lcsc": "C1647",
+   "note": "",
+   "pads_matched": 2,
+   "refs": [
+    "C26",
+    "C27"
+   ],
+   "rms": 0.075,
+   "rot_offset": 0,
+   "symmetric_two_terminal": true
+  },
+  "Capacitor_SMD:C_0603_1608Metric|C1648": {
+   "dx": -0.0,
+   "dy": 0.0,
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "jlc_package": "C0603",
+   "jlc_pads": 2,
+   "kicad_pads": 2,
+   "lcsc": "C1648",
+   "note": "",
+   "pads_matched": 2,
+   "refs": [
+    "C32",
+    "C33"
+   ],
+   "rms": 0.075,
+   "rot_offset": 0,
+   "symmetric_two_terminal": true
+  },
+  "Capacitor_SMD:C_0603_1608Metric|C19666": {
+   "dx": -0.0,
+   "dy": 0.0,
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "jlc_package": "C0603",
+   "jlc_pads": 2,
+   "kicad_pads": 2,
+   "lcsc": "C19666",
+   "note": "",
+   "pads_matched": 2,
+   "refs": [
+    "C43"
+   ],
+   "rms": 0.075,
+   "rot_offset": 0,
+   "symmetric_two_terminal": true
+  },
+  "Capacitor_SMD:C_0603_1608Metric|C389010": {
+   "dx": -0.0,
+   "dy": 0.0,
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "jlc_package": "C0603",
+   "jlc_pads": 2,
+   "kicad_pads": 2,
+   "lcsc": "C389010",
+   "note": "",
+   "pads_matched": 2,
+   "refs": [
+    "C9"
+   ],
+   "rms": 0.075,
+   "rot_offset": 0,
+   "symmetric_two_terminal": true
+  },
+  "Capacitor_SMD:C_0805_2012Metric|C1710": {
+   "dx": -0.0,
+   "dy": 0.0,
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "jlc_package": "C0805",
+   "jlc_pads": 2,
+   "kicad_pads": 2,
+   "lcsc": "C1710",
+   "note": "",
+   "pads_matched": 2,
+   "refs": [
+    "C14"
+   ],
+   "rms": 0.05,
+   "rot_offset": 0,
+   "symmetric_two_terminal": true
+  },
+  "Capacitor_SMD:C_0805_2012Metric|C1779": {
+   "dx": -0.0,
+   "dy": 0.0,
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "jlc_package": "C0805",
+   "jlc_pads": 2,
+   "kicad_pads": 2,
+   "lcsc": "C1779",
+   "note": "",
+   "pads_matched": 2,
+   "refs": [
+    "C39"
+   ],
+   "rms": 0.05,
+   "rot_offset": 0,
+   "symmetric_two_terminal": true
+  },
+  "Capacitor_SMD:C_0805_2012Metric|C49678": {
+   "dx": -0.0,
+   "dy": 0.0,
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "jlc_package": "C0805",
+   "jlc_pads": 2,
+   "kicad_pads": 2,
+   "lcsc": "C49678",
+   "note": "",
+   "pads_matched": 2,
+   "refs": [
+    "C3",
+    "C4",
+    "C15",
+    "C16"
+   ],
+   "rms": 0.05,
+   "rot_offset": 0,
+   "symmetric_two_terminal": true
+  },
+  "Capacitor_SMD:C_0805_2012Metric|C97905": {
+   "dx": -0.0,
+   "dy": 0.0,
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "jlc_package": "C0805",
+   "jlc_pads": 2,
+   "kicad_pads": 2,
+   "lcsc": "C97905",
+   "note": "",
+   "pads_matched": 2,
+   "refs": [
+    "C49"
+   ],
+   "rms": 0.05,
+   "rot_offset": 0,
+   "symmetric_two_terminal": true
+  },
+  "Capacitor_Tantalum_SMD:CP_EIA-3528-21_Kemet-B|C6880185": {
+   "dx": -0.0,
+   "dy": 0.0,
+   "footprint": "Capacitor_Tantalum_SMD:CP_EIA-3528-21_Kemet-B",
+   "jlc_package": "CAP-SMD_L3.5-W2.8-FD",
+   "jlc_pads": 2,
+   "kicad_pads": 2,
+   "lcsc": "C6880185",
+   "note": "POLARITY NOT PROVEN by pin names (EasyEDA pins: 1='1', 2='2'); matched by pad number",
+   "pads_matched": 2,
+   "refs": [
+    "C17",
+    "C18"
+   ],
+   "rms": 0.259,
+   "rot_offset": 0,
+   "symmetric_two_terminal": false
+  },
+  "Capacitor_Tantalum_SMD:CP_EIA-3528-21_Kemet-B|C7193": {
+   "dx": -0.0,
+   "dy": 0.0,
+   "footprint": "Capacitor_Tantalum_SMD:CP_EIA-3528-21_Kemet-B",
+   "jlc_package": "CASE-B_3528",
+   "jlc_pads": 2,
+   "kicad_pads": 2,
+   "lcsc": "C7193",
+   "note": "POLARITY NOT PROVEN by pin names (EasyEDA pins: 1='1', 2='2'); matched by pad number",
+   "pads_matched": 2,
+   "refs": [
+    "C2",
+    "C29"
+   ],
+   "rms": 0.321,
+   "rot_offset": 0,
+   "symmetric_two_terminal": false
+  },
+  "Capacitor_Tantalum_SMD:CP_EIA-3528-21_Kemet-B|C7194": {
+   "dx": 0.0,
+   "dy": 0.0,
+   "footprint": "Capacitor_Tantalum_SMD:CP_EIA-3528-21_Kemet-B",
+   "jlc_package": "CAP-SMD_L3.5-W2.8-R-RD",
+   "jlc_pads": 2,
+   "kicad_pads": 2,
+   "lcsc": "C7194",
+   "note": "POLARITY NOT PROVEN by pin names (EasyEDA pins: 1='1', 2='2'); matched by pad number",
+   "pads_matched": 2,
+   "refs": [
+    "C1"
+   ],
+   "rms": 0.359,
+   "rot_offset": 180,
+   "symmetric_two_terminal": false
+  },
+  "Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical|C2935911": {
+   "dx": 0.0,
+   "dy": 5.08,
+   "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical",
+   "jlc_package": "HDR-TH_5P-P2.54-V-M",
+   "jlc_pads": 5,
+   "kicad_pads": 5,
+   "lcsc": "C2935911",
+   "note": "",
+   "pads_matched": 5,
+   "refs": [
+    "J2"
+   ],
+   "rms": 0.0,
+   "rot_offset": 270,
+   "symmetric_two_terminal": false
+  },
+  "Connector_USB:USB_C_Receptacle_GCT_USB4085|C7095263": {
+   "dx": 2.975,
+   "dy": 2.18,
+   "footprint": "Connector_USB:USB_C_Receptacle_GCT_USB4085",
+   "jlc_package": "USC-C-SMD_USB4085-GF-A",
+   "jlc_pads": 17,
+   "kicad_pads": 17,
+   "lcsc": "C7095263",
+   "note": "",
+   "pads_matched": 16,
+   "refs": [
+    "J3"
+   ],
+   "rms": 0.002,
+   "rot_offset": 0,
+   "symmetric_two_terminal": false
+  },
+  "Crystal:Crystal_SMD_HC49-SD|C5265772": {
+   "dx": -0.0,
+   "dy": 0.0,
+   "footprint": "Crystal:Crystal_SMD_HC49-SD",
+   "jlc_package": "CRYSTAL-SMD_L11.4-W4.7-LS12.4",
+   "jlc_pads": 2,
+   "kicad_pads": 2,
+   "lcsc": "C5265772",
+   "note": "",
+   "pads_matched": 2,
+   "refs": [
+    "Y1"
+   ],
+   "rms": 0.25,
+   "rot_offset": 0,
+   "symmetric_two_terminal": true
+  },
+  "Crystal:Crystal_SMD_HC49-SD|C596837": {
+   "dx": -0.0,
+   "dy": 0.0,
+   "footprint": "Crystal:Crystal_SMD_HC49-SD",
+   "jlc_package": "CRYSTAL-SMD_L11.4-W4.7-LS12.7",
+   "jlc_pads": 2,
+   "kicad_pads": 2,
+   "lcsc": "C596837",
+   "note": "",
+   "pads_matched": 2,
+   "refs": [
+    "Y2"
+   ],
+   "rms": 0.25,
+   "rot_offset": 0,
+   "symmetric_two_terminal": true
+  },
+  "Diode_SMD:D_SMB|C78809": {
+   "dx": -0.0,
+   "dy": 0.0,
+   "footprint": "Diode_SMD:D_SMB",
+   "jlc_package": "SMB_L4.6-W3.6-LS5.3-BI",
+   "jlc_pads": 2,
+   "kicad_pads": 2,
+   "lcsc": "C78809",
+   "note": "",
+   "pads_matched": 2,
+   "refs": [
+    "D5"
+   ],
+   "rms": 0.241,
+   "rot_offset": 0,
+   "symmetric_two_terminal": true
+  },
+  "Diode_SMD:D_SOD-123|C21353": {
+   "dx": -0.0,
+   "dy": 0.0,
+   "footprint": "Diode_SMD:D_SOD-123",
+   "jlc_package": "SOD-123_L2.8-W1.8-LS3.7-RD",
+   "jlc_pads": 2,
+   "kicad_pads": 2,
+   "lcsc": "C21353",
+   "note": "polarity by pin names: EasyEDA pad 1 = 'K' = KiCad pad 1 (K)",
+   "pads_matched": 2,
+   "refs": [
+    "D8",
+    "D9"
+   ],
+   "rms": 0.042,
+   "rot_offset": 0,
+   "symmetric_two_terminal": false
+  },
+  "Diode_SMD:D_SOD-123|C507293": {
+   "dx": -0.0,
+   "dy": 0.0,
+   "footprint": "Diode_SMD:D_SOD-123",
+   "jlc_package": "SOD-123_L2.8-W1.8-LS3.7-RD",
+   "jlc_pads": 2,
+   "kicad_pads": 2,
+   "lcsc": "C507293",
+   "note": "polarity by pin names: EasyEDA pad 1 = 'C' = KiCad pad 1 (K)",
+   "pads_matched": 2,
+   "refs": [
+    "D7"
+   ],
+   "rms": 0.042,
+   "rot_offset": 0,
+   "symmetric_two_terminal": false
+  },
+  "Diode_SMD:D_SOD-123|C81598": {
+   "dx": -0.0,
+   "dy": 0.0,
+   "footprint": "Diode_SMD:D_SOD-123",
+   "jlc_package": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+   "jlc_pads": 2,
+   "kicad_pads": 2,
+   "lcsc": "C81598",
+   "note": "polarity by pin names: EasyEDA pad 1 = 'K' = KiCad pad 1 (K)",
+   "pads_matched": 2,
+   "refs": [
+    "D1",
+    "D2",
+    "D3",
+    "D4"
+   ],
+   "rms": 0.085,
+   "rot_offset": 0,
+   "symmetric_two_terminal": false
+  },
+  "Inductor_SMD:L_0805_2012Metric|C85840": {
+   "dx": -0.0,
+   "dy": 0.0,
+   "footprint": "Inductor_SMD:L_0805_2012Metric",
+   "jlc_package": "L0805",
+   "jlc_pads": 2,
+   "kicad_pads": 2,
+   "lcsc": "C85840",
+   "note": "",
+   "pads_matched": 2,
+   "refs": [
+    "FB1",
+    "FB2"
+   ],
+   "rms": 0.096,
+   "rot_offset": 0,
+   "symmetric_two_terminal": true
+  },
+  "LED_SMD:LED_0805_2012Metric|C98221": {
+   "dx": -0.0,
+   "dy": 0.0,
+   "footprint": "LED_SMD:LED_0805_2012Metric",
+   "jlc_package": "LED0805-R-RD",
+   "jlc_pads": 2,
+   "kicad_pads": 2,
+   "lcsc": "C98221",
+   "note": "polarity by pin names: EasyEDA pad 2 = 'K' plays KiCad pad 1 (K); numbers swapped",
+   "pads_matched": 2,
+   "refs": [
+    "LED1"
+   ],
+   "rms": 0.113,
+   "rot_offset": 0,
+   "symmetric_two_terminal": false
+  },
+  "Package_QFP:LQFP-64_10x10mm_P0.5mm|C94355": {
+   "dx": 0.0,
+   "dy": -0.0,
+   "footprint": "Package_QFP:LQFP-64_10x10mm_P0.5mm",
+   "jlc_package": "LQFP-64_L10.0-W10.0-P0.50-LS12.0-BL",
+   "jlc_pads": 64,
+   "kicad_pads": 64,
+   "lcsc": "C94355",
+   "note": "",
+   "pads_matched": 64,
+   "refs": [
+    "U9"
+   ],
+   "rms": 0.025,
+   "rot_offset": 270,
+   "symmetric_two_terminal": false
+  },
+  "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm|C485984": {
+   "dx": 0.0,
+   "dy": -0.0,
+   "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+   "jlc_package": "SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL",
+   "jlc_pads": 8,
+   "kicad_pads": 8,
+   "lcsc": "C485984",
+   "note": "",
+   "pads_matched": 8,
+   "refs": [
+    "U3"
+   ],
+   "rms": 0.125,
+   "rot_offset": 270,
+   "symmetric_two_terminal": false
+  },
+  "Package_SO:SSOP-28_5.3x10.2mm_P0.65mm|C28186": {
+   "dx": 0.0,
+   "dy": -0.0,
+   "footprint": "Package_SO:SSOP-28_5.3x10.2mm_P0.65mm",
+   "jlc_package": "SSOP-28_L10.2-W5.3-P0.65-LS7.8-BL",
+   "jlc_pads": 28,
+   "kicad_pads": 28,
+   "lcsc": "C28186",
+   "note": "",
+   "pads_matched": 28,
+   "refs": [
+    "U8"
+   ],
+   "rms": 0.045,
+   "rot_offset": 270,
+   "symmetric_two_terminal": false
+  },
+  "Package_SO:Toshiba_SOIC-4-6_4.4x3.6mm_P1.27mm|C5370540": {
+   "dx": -0.0,
+   "dy": 0.0,
+   "footprint": "Package_SO:Toshiba_SOIC-4-6_4.4x3.6mm_P1.27mm",
+   "jlc_package": "SMD-4_L4.6-W3.7-P2.54-LS7.0",
+   "jlc_pads": 4,
+   "kicad_pads": 4,
+   "lcsc": "C5370540",
+   "note": "",
+   "pads_matched": 4,
+   "refs": [
+    "U12"
+   ],
+   "rms": 0.35,
+   "rot_offset": 0,
+   "symmetric_two_terminal": false
+  },
+  "Package_SO:VSSOP-8_3x3mm_P0.65mm|C136020": {
+   "dx": 0.0,
+   "dy": -0.0,
+   "footprint": "Package_SO:VSSOP-8_3x3mm_P0.65mm",
+   "jlc_package": "VSSOP-8_L3.0-W3.0-P0.65-LS5.0-BL",
+   "jlc_pads": 8,
+   "kicad_pads": 8,
+   "lcsc": "C136020",
+   "note": "",
+   "pads_matched": 8,
+   "refs": [
+    "U4"
+   ],
+   "rms": 0.019,
+   "rot_offset": 270,
+   "symmetric_two_terminal": false
+  },
+  "Package_SO:VSSOP-8_3x3mm_P0.65mm|C75881": {
+   "dx": 0.0,
+   "dy": -0.0,
+   "footprint": "Package_SO:VSSOP-8_3x3mm_P0.65mm",
+   "jlc_package": "VSSOP-8_L3.0-W3.0-P0.65-LS5.0-BL",
+   "jlc_pads": 8,
+   "kicad_pads": 8,
+   "lcsc": "C75881",
+   "note": "",
+   "pads_matched": 8,
+   "refs": [
+    "U2"
+   ],
+   "rms": 0.019,
+   "rot_offset": 270,
+   "symmetric_two_terminal": false
+  },
+  "Package_TO_SOT_SMD:SOT-223-3_TabPin2|C86781": {
+   "dx": 0.0,
+   "dy": 0.0,
+   "footprint": "Package_TO_SOT_SMD:SOT-223-3_TabPin2",
+   "jlc_package": "SOT-223_L6.5-W3.5-P2.30-LS7.0-BR",
+   "jlc_pads": 4,
+   "kicad_pads": 3,
+   "lcsc": "C86781",
+   "note": "",
+   "pads_matched": 2,
+   "refs": [
+    "U1"
+   ],
+   "rms": 0.0,
+   "rot_offset": 180,
+   "symmetric_two_terminal": false
+  },
+  "Package_TO_SOT_SMD:SOT-23-5|C1852057": {
+   "dx": -0.0,
+   "dy": 0.0,
+   "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+   "jlc_package": "SOT-23-5_L2.9-W1.6-P0.95-LS2.8-BR",
+   "jlc_pads": 5,
+   "kicad_pads": 5,
+   "lcsc": "C1852057",
+   "note": "",
+   "pads_matched": 5,
+   "refs": [
+    "U11"
+   ],
+   "rms": 0.037,
+   "rot_offset": 180,
+   "symmetric_two_terminal": false
+  },
+  "Package_TO_SOT_SMD:SOT-23-6|C7519": {
+   "dx": 0.0,
+   "dy": -0.0,
+   "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+   "jlc_package": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL",
+   "jlc_pads": 6,
+   "kicad_pads": 6,
+   "lcsc": "C7519",
+   "note": "",
+   "pads_matched": 6,
+   "refs": [
+    "U10"
+   ],
+   "rms": 0.012,
+   "rot_offset": 270,
+   "symmetric_two_terminal": false
+  },
+  "Package_TO_SOT_SMD:SOT-23|C47546": {
+   "dx": 0.0,
+   "dy": 0.0,
+   "footprint": "Package_TO_SOT_SMD:SOT-23",
+   "jlc_package": "SOT-23-3_L3.0-W1.7-P0.95-LS2.9-BR",
+   "jlc_pads": 3,
+   "kicad_pads": 3,
+   "lcsc": "C47546",
+   "note": "",
+   "pads_matched": 3,
+   "refs": [
+    "D6"
+   ],
+   "rms": 0.154,
+   "rot_offset": 180,
+   "symmetric_two_terminal": false
+  },
+  "Resistor_SMD:R_0603_1608Metric|C21190": {
+   "dx": -0.0,
+   "dy": 0.0,
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "jlc_package": "R0603",
+   "jlc_pads": 2,
+   "kicad_pads": 2,
+   "lcsc": "C21190",
+   "note": "",
+   "pads_matched": 2,
+   "refs": [
+    "R23",
+    "R36"
+   ],
+   "rms": 0.072,
+   "rot_offset": 0,
+   "symmetric_two_terminal": true
+  },
+  "Resistor_SMD:R_0603_1608Metric|C22775": {
+   "dx": -0.0,
+   "dy": 0.0,
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "jlc_package": "R0603",
+   "jlc_pads": 2,
+   "kicad_pads": 2,
+   "lcsc": "C22775",
+   "note": "",
+   "pads_matched": 2,
+   "refs": [
+    "R15",
+    "R16",
+    "R17",
+    "R18"
+   ],
+   "rms": 0.072,
+   "rot_offset": 0,
+   "symmetric_two_terminal": true
+  },
+  "Resistor_SMD:R_0603_1608Metric|C22935": {
+   "dx": -0.0,
+   "dy": 0.0,
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "jlc_package": "R0603",
+   "jlc_pads": 2,
+   "kicad_pads": 2,
+   "lcsc": "C22935",
+   "note": "",
+   "pads_matched": 2,
+   "refs": [
+    "R35"
+   ],
+   "rms": 0.072,
+   "rot_offset": 0,
+   "symmetric_two_terminal": true
+  },
+  "Resistor_SMD:R_0603_1608Metric|C23186": {
+   "dx": -0.0,
+   "dy": 0.0,
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "jlc_package": "R0603",
+   "jlc_pads": 2,
+   "kicad_pads": 2,
+   "lcsc": "C23186",
+   "note": "",
+   "pads_matched": 2,
+   "refs": [
+    "R24",
+    "R25"
+   ],
+   "rms": 0.072,
+   "rot_offset": 0,
+   "symmetric_two_terminal": true
+  },
+  "Resistor_SMD:R_0603_1608Metric|C23345": {
+   "dx": -0.0,
+   "dy": 0.0,
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "jlc_package": "R0603",
+   "jlc_pads": 2,
+   "kicad_pads": 2,
+   "lcsc": "C23345",
+   "note": "",
+   "pads_matched": 2,
+   "refs": [
+    "R26",
+    "R27"
+   ],
+   "rms": 0.072,
+   "rot_offset": 0,
+   "symmetric_two_terminal": true
+  },
+  "Resistor_SMD:R_0603_1608Metric|C25803": {
+   "dx": -0.0,
+   "dy": 0.0,
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "jlc_package": "R0603",
+   "jlc_pads": 2,
+   "kicad_pads": 2,
+   "lcsc": "C25803",
+   "note": "",
+   "pads_matched": 2,
+   "refs": [
+    "R28",
+    "R29",
+    "R34",
+    "R37"
+   ],
+   "rms": 0.072,
+   "rot_offset": 0,
+   "symmetric_two_terminal": true
+  },
+  "Resistor_SMD:R_0603_1608Metric|C25804": {
+   "dx": -0.0,
+   "dy": 0.0,
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "jlc_package": "R0603",
+   "jlc_pads": 2,
+   "kicad_pads": 2,
+   "lcsc": "C25804",
+   "note": "",
+   "pads_matched": 2,
+   "refs": [
+    "R19",
+    "R20",
+    "R21",
+    "R22"
+   ],
+   "rms": 0.072,
+   "rot_offset": 0,
+   "symmetric_two_terminal": true
+  },
+  "Resistor_SMD:R_0603_1608Metric|C510087": {
+   "dx": -0.0,
+   "dy": 0.0,
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "jlc_package": "R0603",
+   "jlc_pads": 2,
+   "kicad_pads": 2,
+   "lcsc": "C510087",
+   "note": "",
+   "pads_matched": 2,
+   "refs": [
+    "R8"
+   ],
+   "rms": 0.072,
+   "rot_offset": 0,
+   "symmetric_two_terminal": true
+  },
+  "Resistor_SMD:R_0603_1608Metric|C723489": {
+   "dx": -0.0,
+   "dy": 0.0,
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "jlc_package": "R0603",
+   "jlc_pads": 2,
+   "kicad_pads": 2,
+   "lcsc": "C723489",
+   "note": "",
+   "pads_matched": 2,
+   "refs": [
+    "R12",
+    "R13"
+   ],
+   "rms": 0.072,
+   "rot_offset": 0,
+   "symmetric_two_terminal": true
+  },
+  "Resistor_SMD:R_0603_1608Metric|C723637": {
+   "dx": -0.0,
+   "dy": 0.0,
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "jlc_package": "R0603",
+   "jlc_pads": 2,
+   "kicad_pads": 2,
+   "lcsc": "C723637",
+   "note": "",
+   "pads_matched": 2,
+   "refs": [
+    "R4",
+    "R6"
+   ],
+   "rms": 0.072,
+   "rot_offset": 0,
+   "symmetric_two_terminal": true
+  },
+  "Resistor_SMD:R_0603_1608Metric|C861299": {
+   "dx": -0.0,
+   "dy": 0.0,
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "jlc_package": "R0603",
+   "jlc_pads": 2,
+   "kicad_pads": 2,
+   "lcsc": "C861299",
+   "note": "",
+   "pads_matched": 2,
+   "refs": [
+    "R3",
+    "R5"
+   ],
+   "rms": 0.072,
+   "rot_offset": 0,
+   "symmetric_two_terminal": true
+  },
+  "Resistor_SMD:R_0603_1608Metric|C861344": {
+   "dx": -0.0,
+   "dy": 0.0,
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "jlc_package": "R0603",
+   "jlc_pads": 2,
+   "kicad_pads": 2,
+   "lcsc": "C861344",
+   "note": "",
+   "pads_matched": 2,
+   "refs": [
+    "R11"
+   ],
+   "rms": 0.072,
+   "rot_offset": 0,
+   "symmetric_two_terminal": true
+  },
+  "Resistor_SMD:R_0603_1608Metric|C95204": {
+   "dx": -0.0,
+   "dy": 0.0,
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "jlc_package": "R0603",
+   "jlc_pads": 2,
+   "kicad_pads": 2,
+   "lcsc": "C95204",
+   "note": "",
+   "pads_matched": 2,
+   "refs": [
+    "R1",
+    "R2",
+    "R32",
+    "R33"
+   ],
+   "rms": 0.072,
+   "rot_offset": 0,
+   "symmetric_two_terminal": true
+  },
+  "Resistor_SMD:R_0805_2012Metric|C17477": {
+   "dx": -0.0,
+   "dy": 0.0,
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "jlc_package": "R0805",
+   "jlc_pads": 2,
+   "kicad_pads": 2,
+   "lcsc": "C17477",
+   "note": "",
+   "pads_matched": 2,
+   "refs": [
+    "R31"
+   ],
+   "rms": 0.087,
+   "rot_offset": 0,
+   "symmetric_two_terminal": true
+  },
+  "Resistor_SMD:R_0805_2012Metric|C844813": {
+   "dx": -0.0,
+   "dy": 0.0,
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "jlc_package": "R0805",
+   "jlc_pads": 2,
+   "kicad_pads": 2,
+   "lcsc": "C844813",
+   "note": "",
+   "pads_matched": 2,
+   "refs": [
+    "R38"
+   ],
+   "rms": 0.087,
+   "rot_offset": 0,
+   "symmetric_two_terminal": true
+  },
+  "Resistor_SMD:R_1206_3216Metric|C17973": {
+   "dx": -0.0,
+   "dy": 0.0,
+   "footprint": "Resistor_SMD:R_1206_3216Metric",
+   "jlc_package": "R1206",
+   "jlc_pads": 2,
+   "kicad_pads": 2,
+   "lcsc": "C17973",
+   "note": "",
+   "pads_matched": 2,
+   "refs": [
+    "R39"
+   ],
+   "rms": 0.016,
+   "rot_offset": 0,
+   "symmetric_two_terminal": true
+  },
+  "Resistor_SMD:R_1206_3216Metric|C247288": {
+   "dx": -0.0,
+   "dy": 0.0,
+   "footprint": "Resistor_SMD:R_1206_3216Metric",
+   "jlc_package": "R1206",
+   "jlc_pads": 2,
+   "kicad_pads": 2,
+   "lcsc": "C247288",
+   "note": "",
+   "pads_matched": 2,
+   "refs": [
+    "R7"
+   ],
+   "rms": 0.016,
+   "rot_offset": 0,
+   "symmetric_two_terminal": true
+  },
+  "Resistor_SMD:R_1206_3216Metric|C511457": {
+   "dx": -0.0,
+   "dy": 0.0,
+   "footprint": "Resistor_SMD:R_1206_3216Metric",
+   "jlc_package": "R1206",
+   "jlc_pads": 2,
+   "kicad_pads": 2,
+   "lcsc": "C511457",
+   "note": "",
+   "pads_matched": 2,
+   "refs": [
+    "R9"
+   ],
+   "rms": 0.016,
+   "rot_offset": 0,
+   "symmetric_two_terminal": true
+  },
+  "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-4-5.08_1x04_P5.08mm_Horizontal|C5443561": {
+   "dx": 7.62,
+   "dy": -0.0,
+   "footprint": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-4-5.08_1x04_P5.08mm_Horizontal",
+   "jlc_package": "CONN-TH_4P-P5.08_1715747",
+   "jlc_pads": 4,
+   "kicad_pads": 4,
+   "lcsc": "C5443561",
+   "note": "",
+   "pads_matched": 4,
+   "refs": [
+    "J1"
+   ],
+   "rms": 0.0,
+   "rot_offset": 0,
+   "symmetric_two_terminal": false
+  },
+  "stage1_iv:TO-220-7_P2.54x3.7mm_StaggerOdd_Lead3.8mm_Vertical_Drill1.2mm|C138711": {
+   "dx": 3.81,
+   "dy": -1.85,
+   "footprint": "stage1_iv:TO-220-7_P2.54x3.7mm_StaggerOdd_Lead3.8mm_Vertical_Drill1.2mm",
+   "jlc_package": "TO-220-7-L10.5-W4.5-P1.27-BL",
+   "jlc_pads": 7,
+   "kicad_pads": 7,
+   "lcsc": "C138711",
+   "note": "",
+   "pads_matched": 7,
+   "refs": [
+    "U5"
+   ],
+   "rms": 0.243,
+   "rot_offset": 0,
+   "symmetric_two_terminal": false
+  }
+ }
+}
