@@ -1,0 +1,40 @@
+{
+ "unique_parts": 65,
+ "smd_parts": 108,
+ "bga_qfp_parts": 2,
+ "bga_qfp_refs": [
+  "U8",
+  "U9"
+ ],
+ "through_hole_parts": 15,
+ "through_hole_refs": [
+  "F1",
+  "F2",
+  "J1",
+  "J2",
+  "J3",
+  "J4",
+  "J5",
+  "J6",
+  "J7",
+  "R10",
+  "R30",
+  "SW1",
+  "U5",
+  "U6",
+  "U7"
+ ],
+ "of_which_mechanical_no_solder": [
+  "J4",
+  "J5",
+  "J6",
+  "J7"
+ ],
+ "fitted_parts": 123,
+ "top": 100,
+ "bottom": 23,
+ "dns": [
+  "R14"
+ ],
+ "through_hole_solder_joints": 64
+}

@@ -1,0 +1,67 @@
+Designators,Type,Qty per board,Qty for 2 boards,Qty for 3,Qty for 4,Qty for 5,Manufacturer,Mfg Part #,Description,Package,Substitutes,Reference supplier,Link
+C1,SMD,1,2,3,4,5,Kyocera AVX,TAJB106K025RNJ,Tantalum capacitor (MnO2) 10 uF 25 V +/-10 %,EIA 3528-21 (case B),No,LCSC C7194,https://www.lcsc.com/product-detail/C7194.html
+"C2,C29",SMD,2,4,6,8,10,Kyocera AVX,TAJB106K016RNJ,Tantalum capacitor (MnO2) 10 uF 16 V +/-10 %,EIA 3528-21 (case B),No,LCSC C7193,https://www.lcsc.com/product-detail/C7193.html
+"C3,C4,C15,C16",SMD,4,8,12,16,20,YAGEO,CC0805KRX7R9BB104,Ceramic capacitor 100 nF 50 V X7R +/-10 %,0805 (2012 metric),No,LCSC C49678,https://www.lcsc.com/product-detail/C49678.html
+"C5,C6",SMD,2,4,6,8,10,Rubycon,50SGV100M8X10.5,"Aluminium electrolytic capacitor 100 uF 50 V +/-20 %, SMD",SMD can 8 x 10.5 mm,No,LCSC C700843,https://www.lcsc.com/product-detail/C700843.html
+C7,SMD,1,2,3,4,5,Nichicon,UWT1V101MCL1GS,"Aluminium electrolytic capacitor 100 uF 35 V +/-20 %, SMD",SMD can 6.3 x 7.7 mm,No,LCSC C125975,https://www.lcsc.com/product-detail/C125975.html
+C8,SMD,1,2,3,4,5,Honor Elec,RVT1C101M0605,"Aluminium electrolytic capacitor 100 uF 16 V +/-20 %, SMD",SMD can 6.3 x 5.4 mm,No,LCSC C37308,https://www.lcsc.com/product-detail/C37308.html
+C9,SMD,1,2,3,4,5,Murata Electronics,GRM188Z71C475KE21D,Ceramic capacitor 4.7 uF 16 V X7R +/-10 %,0603 (1608 metric),No,LCSC C389010,https://www.lcsc.com/product-detail/C389010.html
+"C10,C11,C12,C13,C20,C21,C22,C23,C28,C30,C31,C34,C35,C36,C37,C38,C41,C42,C44,C45,C46,C47",SMD,22,44,66,88,110,YAGEO,CC0603KRX7R9BB104,Ceramic capacitor 100 nF 50 V X7R +/-10 %,0603 (1608 metric),No,LCSC C14663,https://www.lcsc.com/product-detail/C14663.html
+C14,SMD,1,2,3,4,5,Samsung Electro-Mechanics,CL21B103KBANNNC,Ceramic capacitor 10 nF 50 V X7R +/-10 %,0805 (2012 metric),No,LCSC C1710,https://www.lcsc.com/product-detail/C1710.html
+"C17,C18",SMD,2,4,6,8,10,Kyocera AVX,TCJB106M035R0200,"Polymer tantalum capacitor 10 uF 35 V +/-20 %, ESR 200 mOhm",EIA 3528-21 (case B),No,LCSC C6880185,https://www.lcsc.com/product-detail/C6880185.html
+C19,SMD,1,2,3,4,5,Samsung Electro-Mechanics,CL10C101JB8NNNC,Ceramic capacitor 100 pF 50 V C0G +/-5 %,0603 (1608 metric),No,LCSC C14858,https://www.lcsc.com/product-detail/C14858.html
+"C24,C25",SMD,2,4,6,8,10,Samsung Electro-Mechanics,CL10C102JB8NNNC,Ceramic capacitor 1 nF 50 V C0G +/-5 %,0603 (1608 metric),No,LCSC C163508,https://www.lcsc.com/product-detail/C163508.html
+"C26,C27",SMD,2,4,6,8,10,Samsung Electro-Mechanics,CL10C180JB8NNNC,Ceramic capacitor 18 pF 50 V C0G +/-5 %,0603 (1608 metric),No,LCSC C1647,https://www.lcsc.com/product-detail/C1647.html
+"C32,C33",SMD,2,4,6,8,10,Samsung Electro-Mechanics,CL10C200JB8NNNC,Ceramic capacitor 20 pF 50 V C0G +/-5 %,0603 (1608 metric),No,LCSC C1648,https://www.lcsc.com/product-detail/C1648.html
+C39,SMD,1,2,3,4,5,Samsung Electro-Mechanics,CL21A475KAQNNNE,Ceramic capacitor 4.7 uF 25 V X5R +/-10 %,0805 (2012 metric),No,LCSC C1779,https://www.lcsc.com/product-detail/C1779.html
+C40,SMD,1,2,3,4,5,Samsung Electro-Mechanics,CL10A105KB8NNNC,Ceramic capacitor 1 uF 50 V X5R +/-10 %,0603 (1608 metric),No,LCSC C15849,https://www.lcsc.com/product-detail/C15849.html
+C43,SMD,1,2,3,4,5,Samsung Electro-Mechanics,CL10A475KO8NNNC,Ceramic capacitor 4.7 uF 16 V X5R +/-10 %,0603 (1608 metric),No,LCSC C19666,https://www.lcsc.com/product-detail/C19666.html
+C48,SMD,1,2,3,4,5,Samsung Electro-Mechanics,CL10B474KA8NNNC,Ceramic capacitor 470 nF 25 V X7R +/-10 %,0603 (1608 metric),No,LCSC C1623,https://www.lcsc.com/product-detail/C1623.html
+C49,SMD,1,2,3,4,5,Murata Electronics,GRM2195C1H103JA01D,Ceramic capacitor 10 nF 50 V C0G +/-5 %,0805 (2012 metric),No,LCSC C97905,https://www.lcsc.com/product-detail/C97905.html
+"D1,D2,D3,D4",SMD,4,8,12,16,20,Semtech Electronics (LCSC brand name: ST(Semtech)),1N4148W,Small-signal switching diode 75 V (VR) 150 mA,SOD-123,No,LCSC C81598,https://www.lcsc.com/product-detail/C81598.html
+D5,SMD,1,2,3,4,5,Littelfuse,SMBJ15CA,"TVS diode 600 W, 15 V stand-off, bidirectional",SMB (DO-214AA),No,LCSC C78809,https://www.lcsc.com/product-detail/C78809.html
+D6,SMD,1,2,3,4,5,Nexperia,"BAT54S,215","Dual Schottky diode, series pair, 30 V",SOT-23,No,LCSC C47546,https://www.lcsc.com/product-detail/C47546.html
+D7,SMD,1,2,3,4,5,MCC,BZT52B24-TP,Zener diode 24 V +/-2 % (B grade),SOD-123,No,LCSC C507293,https://www.lcsc.com/product-detail/C507293.html
+"D8,D9",SMD,2,4,6,8,10,onsemi,MBR0540T1G,Schottky diode 40 V 0.5 A,SOD-123,No,LCSC C21353,https://www.lcsc.com/product-detail/C21353.html
+"F1,F2",thru-hole,2,4,6,8,10,Bel Fuse,0ZRM0010FF1E,"PTC resettable fuse, 100 mA hold, radial","Radial, 5.1 mm lead spacing",No,Mouser,https://www.mouser.com/en/ProductDetail/Bel-Fuse/0ZRM0010FF1E?qs=MvPYbBWWJytN2D0%252BVsJnFg%3D%3D
+"FB1,FB2",SMD,2,4,6,8,10,Murata Electronics,BLM21PG221SN1D,Ferrite bead 220 Ohm at 100 MHz,0805 (2012 metric),No,LCSC C85840,https://www.lcsc.com/product-detail/C85840.html
+J1,thru-hole,1,2,3,4,5,Phoenix Contact,1715747,"PCB terminal block, 4-way, 5.08 mm, screw (MKDS 1,5/ 4-5,08)",THT 4 x 5.08 mm,No,Sager,https://www.sager.com/product/1715747-phoenix-contact/50942
+J2,thru-hole,1,2,3,4,5,DEALON,DZ254R-11-05-63,"Pin header 1 x 5, 2.54 mm, straight","THT 1 x 5, 2.54 mm",No,LCSC C2935911,https://www.lcsc.com/product-detail/C2935911.html
+J3,thru-hole,1,2,3,4,5,Global Connector Technology,USB4085-GF-A,"USB Type-C receptacle, through-hole",THT (GCT USB4085),No,LCSC C7095263,https://www.lcsc.com/product-detail/C7095263.html
+"J4,J5,J6,J7",thru-hole,4,8,12,16,20,Hirschmann Test & Measurement,930147000,"4 mm banana socket BU 10, M6 x 0.75 thread, with two nuts",Panel socket in 6.1 mm plated hole,No,RS Americas,https://us.rs-online.com/product/altech-corp/930147000/70975267/
+LED1,SMD,1,2,3,4,5,Lite-On,LTST-C170KGKT,"LED yellow-green 571 nm, AlInGaP",0805 (2012 metric),No,LCSC C98221,https://www.lcsc.com/product-detail/C98221.html
+"R1,R2,R32,R33",SMD,4,8,12,16,20,YAGEO,RT0603BRD0710KL,Thin-film resistor 10.0 kOhm +/-0.1 % 25 ppm/C,0603 (1608 metric),No,LCSC C95204,https://www.lcsc.com/product-detail/C95204.html
+"R3,R5",SMD,2,4,6,8,10,YAGEO,RT0603BRD072K49L,Thin-film resistor 2.49 kOhm +/-0.1 % 25 ppm/C,0603 (1608 metric),No,LCSC C861299,https://www.lcsc.com/product-detail/C861299.html
+"R4,R6",SMD,2,4,6,8,10,YAGEO,RT0603BRD0720KL,Thin-film resistor 20.0 kOhm +/-0.1 % 25 ppm/C,0603 (1608 metric),No,LCSC C723637,https://www.lcsc.com/product-detail/C723637.html
+R7,SMD,1,2,3,4,5,UNI-ROYAL,1206W4F3483T5E,Thick-film resistor 348 kOhm +/-1 % 0.25 W,1206 (3216 metric),No,LCSC C247288,https://www.lcsc.com/product-detail/C247288.html
+R8,SMD,1,2,3,4,5,ROHM Semiconductor,ESR03EZPF1002,Thick-film anti-surge resistor 10 kOhm +/-1 % 0.25 W,0603 (1608 metric),No,LCSC C510087,https://www.lcsc.com/product-detail/C510087.html
+R9,SMD,1,2,3,4,5,Vishay,CRCW120610R0FKEAHP,Thick-film pulse-proof resistor 10 Ohm +/-1 % 0.75 W,1206 (3216 metric),No,LCSC C511457,https://www.lcsc.com/product-detail/C511457.html
+R10,thru-hole,1,2,3,4,5,Vishay Dale,RS02B10R00BE12,"Wirewound resistor 10.00 Ohm +/-0.1 % 3 W, axial","Axial, 20.32 mm lead pitch",No,Mouser,https://www.mouser.com/en/ProductDetail/Vishay-Dale/RS02B10R00BE12?qs=SpUj42xpVX6K3DDlFIeufg%3D%3D
+R11,SMD,1,2,3,4,5,YAGEO,RT0603BRD0735K7L,Thin-film resistor 35.7 kOhm +/-0.1 % 25 ppm/C,0603 (1608 metric),No,LCSC C861344,https://www.lcsc.com/product-detail/C861344.html
+"R12,R13",SMD,2,4,6,8,10,YAGEO,RT0603BRD0740K2L,Thin-film resistor 40.2 kOhm +/-0.1 % 25 ppm/C,0603 (1608 metric),No,LCSC C723489,https://www.lcsc.com/product-detail/C723489.html
+"R15,R16,R17,R18",SMD,4,8,12,16,20,UNI-ROYAL,0603WAF1000T5E,Thick-film resistor 100 Ohm +/-1 % 0.1 W,0603 (1608 metric),No,LCSC C22775,https://www.lcsc.com/product-detail/C22775.html
+"R19,R20,R21,R22",SMD,4,8,12,16,20,UNI-ROYAL,0603WAF1002T5E,Thick-film resistor 10 kOhm +/-1 % 0.1 W,0603 (1608 metric),No,LCSC C25804,https://www.lcsc.com/product-detail/C25804.html
+"R23,R36",SMD,2,4,6,8,10,UNI-ROYAL,0603WAF1001T5E,Thick-film resistor 1 kOhm +/-1 % 0.1 W,0603 (1608 metric),No,LCSC C21190,https://www.lcsc.com/product-detail/C21190.html
+"R24,R25",SMD,2,4,6,8,10,UNI-ROYAL,0603WAF5101T5E,Thick-film resistor 5.1 kOhm +/-1 % 0.1 W,0603 (1608 metric),No,LCSC C23186,https://www.lcsc.com/product-detail/C23186.html
+"R26,R27",SMD,2,4,6,8,10,UNI-ROYAL,0603WAF220JT5E,Thick-film resistor 22 Ohm +/-1 % 0.1 W,0603 (1608 metric),No,LCSC C23345,https://www.lcsc.com/product-detail/C23345.html
+"R28,R29,R34,R37",SMD,4,8,12,16,20,UNI-ROYAL,0603WAF1003T5E,Thick-film resistor 100 kOhm +/-1 % 0.1 W,0603 (1608 metric),No,LCSC C25803,https://www.lcsc.com/product-detail/C25803.html
+R30,thru-hole,1,2,3,4,5,Vishay BCcomponents,PR02000201000FA100,"Power metal-film resistor 100 Ohm +/-1 % 2 W, copper leads","Axial, 12.70 mm lead pitch",No,Mouser (reel code PR02000201000FR500),https://www.mouser.com/en/ProductDetail/Vishay-BC-Components/PR02000201000FR500?qs=TQ%252BPkV%2FoKM8pvwn7qyszKQ%3D%3D
+R31,SMD,1,2,3,4,5,UNI-ROYAL,0805W8F0000T5E,Thick-film jumper 0 Ohm,0805 (2012 metric),No,LCSC C17477,https://www.lcsc.com/product-detail/C17477.html
+R35,SMD,1,2,3,4,5,UNI-ROYAL,0603WAF1004T5E,Thick-film resistor 1 MOhm +/-1 % 0.1 W,0603 (1608 metric),No,LCSC C22935,https://www.lcsc.com/product-detail/C22935.html
+R38,SMD,1,2,3,4,5,Vishay,CRCW0805100RFKEAHP,Thick-film pulse-proof resistor 100 Ohm +/-1 % 0.5 W,0805 (2012 metric),No,LCSC C844813,https://www.lcsc.com/product-detail/C844813.html
+R39,SMD,1,2,3,4,5,UNI-ROYAL,1206W4F6200T5E,Thick-film resistor 620 Ohm +/-1 % 0.25 W,1206 (3216 metric),No,LCSC C17973,https://www.lcsc.com/product-detail/C17973.html
+SW1,thru-hole,1,2,3,4,5,Omron / Aratas (formerly Omron Components),B3F-1000,"Tactile switch 6 x 6 mm, through-hole","THT 6 x 6 mm, 4 pins (6.5 x 4.5 mm)",No,Sager,https://www.sager.com/product/b3f-1000-aratas/44360
+U1,SMD,1,2,3,4,5,STMicroelectronics,LD1117S33TR,LDO regulator 3.3 V 800 mA,SOT-223,No,LCSC C86781,https://www.lcsc.com/product-detail/C86781.html
+U2,SMD,1,2,3,4,5,Texas Instruments,REF5025AIDGKT,"Voltage reference 2.5 V, A grade (0.1 %, 8 ppm/C max)",VSSOP-8 (TI DGK),No,LCSC C75881,https://www.lcsc.com/product-detail/C75881.html
+U3,SMD,1,2,3,4,5,Texas Instruments,OPA2277U/2K5,"Dual precision operational amplifier (OPA2277, high grade)",SOIC-8,No,LCSC C485984,https://www.lcsc.com/product-detail/C485984.html
+U4,SMD,1,2,3,4,5,Texas Instruments,DAC8552IDGKR,"Dual 16-bit DAC, SPI",VSSOP-8 (TI DGK),No,LCSC C136020,https://www.lcsc.com/product-detail/C136020.html
+U5,thru-hole,1,2,3,4,5,Texas Instruments,OPA547T,"High-voltage, high-current operational amplifier","TO-220-7, staggered leads (TI KVT)",No,LCSC C138711,https://www.lcsc.com/product-detail/C138711.html
+"U6,U7",thru-hole,2,4,6,8,10,Texas Instruments,INA128P,"Instrumentation amplifier, PDIP-8 (INA128P, the P grade)","PDIP-8 (DIP-8, 7.62 mm)",No,Texas Instruments (ti.com),https://www.ti.com/product/INA128/part-details/INA128P
+U8,SMD,1,2,3,4,5,Texas Instruments,ADS1256IDBR,24-bit delta-sigma ADC,SSOP-28 (TI DB),No,LCSC C28186,https://www.lcsc.com/product-detail/C28186.html
+U9,SMD,1,2,3,4,5,STMicroelectronics,STM32F411RET6,"Microcontroller ARM Cortex-M4, 512 KB flash","LQFP-64 10 x 10 mm, 0.5 mm pitch",No,LCSC C94355,https://www.lcsc.com/product-detail/C94355.html
+U10,SMD,1,2,3,4,5,STMicroelectronics,USBLC6-2SC6,USB ESD protection array,SOT-23-6,No,LCSC C7519,https://www.lcsc.com/product-detail/C7519.html
+U11,SMD,1,2,3,4,5,Texas Instruments,TMUX1101DBVR,"SPST analog switch, low leakage",SOT-23-5 (TI DBV),No,LCSC C1852057,https://www.lcsc.com/product-detail/C1852057.html
+U12,SMD,1,2,3,4,5,TOSHIBA,"TLP176AM(TPL,E","Photorelay (MOSFET output), 4-pin","SO6 (4 leads, pins 1-3-4-6)",No,LCSC C5370540,https://www.lcsc.com/product-detail/C5370540.html
+Y1,SMD,1,2,3,4,5,"Huiyuan (Zhongshan Huiyuan Crystal Electronic Technology Co., Ltd)",HY7680M49SSMDOB2R20,"Quartz crystal 7.68 MHz, CL 20 pF, ESR 60 Ohm",HC-49S SMD,No,LCSC C5265772,https://www.lcsc.com/product-detail/C5265772.html
+Y2,SMD,1,2,3,4,5,Abracon,ABLS-8.000MHZ-B2-T,"Quartz crystal 8.000 MHz, CL 18 pF, fundamental",HC-49S SMD (HC-49/US SMD),No,LCSC C596837,https://www.lcsc.com/product-detail/C596837.html
+R14,DNS,0,0,0,0,0,-,DNS,"Not fitted (U7 gain resistor position, gain = 1)",0603 (1608 metric),-,,
