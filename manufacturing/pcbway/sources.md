@@ -23,6 +23,7 @@ the Gerber archive already uploaded and Assembly Service ticked.
 | URL | Used for |
 |---|---|
 | https://www.pcbway.com/capabilities.html | Trace/space, drill range (to 6.0 mm, larger milled), via ring 0.15 mm, component-hole ring classes, PTH ±0.08 mm, silkscreen 0.15 mm / 0.8 mm, free flying-probe test of bare boards, HASL limits |
+| https://www.pcbway.com/pcb_prototype/PCB_Manufacturing_Tolerances.html | Older tolerance table: extra charge for holes under 0.3 mm or over 6.3 mm (conflicts with capabilities.html, which says under 0.2 mm or over 6 mm); cited only to explain the hole-surcharge wording |
 | https://www.pcbway.com/helpcenter/ordering_parameter_instruction/What_is_the_Min_Track_Spacing_for_1oz__2oz__3oz__Copper_weight_.html | Track/space process classes |
 | https://www.pcbway.com/helpcenter/Engineering_Questions/Why_is_production_PCB_compensation_necessary.html | IC pad spacing "should not be less than 0.15mm" |
 | https://www.pcbway.com/pcb_prototype/PCB_Design_Rule_Check.html | PCBWay's KiCad DRC rules file; "6 mil or above to save costs" |

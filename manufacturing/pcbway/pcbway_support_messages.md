@@ -6,8 +6,8 @@ Where to send: PCBWay's online chat or **service@pcbway.com**, or the message th
 
 | # | When | Purpose | Needed? |
 |---|---|---|---|
-| 1 | Before ordering (before paying) | Cleaning method and sequence, R10/R30 heights, jacks, rails, flying-probe test, 2U" gold, approvals, C17/C18 | Recommended. Decision C1 of the ordering guide depends on questions 1-3 |
-| 2 | Right after ordering | Gives PCBWay the files by e-mail if the order page did not take them, and repeats the four instructions that matter most | Recommended |
+| 1 | Before ordering (before paying) | Cleaning method and sequence, R10/R30 heights, jacks, rails, flying-probe test, 2U" gold, approvals, minimum-buy lots, C17/C18, sample photos, packing | Recommended. Decision C1 of the ordering guide depends on questions 1-3 |
+| 2 | Right after ordering | Gives PCBWay the files by e-mail if the order page did not take them, repeats the instructions that matter most and asks for sample photos of both sides | Recommended |
 | 3 | When PCBWay sends an engineering question (EQ) | Answer, and keep everything else unchanged | As needed |
 | 4 | If PCBWay reports a part it cannot buy | No substitution without approval | As needed |
 | 5 | Optional, before shipping | Check the four things most likely to go wrong | Optional |
@@ -22,22 +22,25 @@ Hello,
 before I order PCB + Turnkey assembly (5 PCBs, 2-5 assembled), I would like to confirm a few points. The board is a precision analog instrument (2 layers, 107.25 x 62.25 mm, parts on both sides, 123 parts, 15 of them through-hole). Gerbers, BOM (your template), centroid and an assembly-notes PDF are attached.
 
 1. Cleaning: your website names ultrasonic cleaning and alcohol brushing as your main cleaning methods. Which would you use on this order, with what agent, and how are the boards dried (temperature)?
-2. Can you clean this board by alcohol brushing with isopropyl alcohol only (no ultrasonic, no water wash), remove all flux around U6, U7, U5 and the empty R14 pads, and dry it at 80 C or less?
-3. Can you do this sequence: SMT (bottom side first, top side last); through-hole U5, J2, J3, U6, U7, R10, R30 by hand; clean as in 2; then hand-solder F1, F2, SW1 and J1 with no washing afterwards; then fit J4-J7 mechanically? If not, please fit everything except F1, F2, SW1, J1, J4-J7 and pack those parts loose with the boards.
+2. Can you clean this board by alcohol brushing with isopropyl alcohol only (no ultrasonic, no water wash, 5 minutes in total at room temperature), remove all flux around U6, U7, U5 and the empty R14 pads, and dry it at 60-70 C (never above 80 C)?
+3. Can you do this sequence: SMT (bottom side first, top side last); through-hole U5, J2, J3, U6, U7, R10, R30 by hand; clean as in 2; then hand-solder F1, F2, SW1 and J1 with no washing afterwards; then fit J4-J7 mechanically? If not, please do not clean the board, fit everything except F1, F2, SW1, J1, J4-J7, and pack those parts loose with the boards.
 4. R10 must be mounted flat 1 mm above the board and R30 3 mm above the board with formed leads (drawings in the PDF). How will you hold the heights, and will the sample photos show them?
-5. J4-J7 (Hirschmann BU 10, 930147000) are panel sockets clamped to the board with their two M6 x 0.75 nuts, no washers, 0.6 Nm maximum, no solder. Can you fit them with a torque tool set to 0.6 Nm or less? Do the sockets you buy come with the nuts? If not, please ship them loose.
-6. The board has no fiducials and no break-away rails. All SMD pads are at least 5.8 mm from the two long edges and 4.3 mm from the short edges; copper comes to 0.5 mm from the edge. Can you assemble it as single pieces, or do you need rails (at what cost)? If you add rails, please remove them before delivery.
+5. J4-J7 (Hirschmann BU 10, 930147000) are panel sockets clamped to the board with their two M6 x 0.75 nuts (collar on the top ring, nut and lock nut below), no washers, 0.6 Nm maximum, no solder. Can you fit them with a torque tool set to 0.6 Nm or less? Do the sockets you buy come with the nuts? If they do not, please ask me before fitting (never M6 x 1.0 nuts).
+6. The board has no fiducials and no break-away rails. All SMD pads are at least 5.8 mm from the two long edges and 4.3 mm from the short edges (the body of C5 comes to about 2.3 mm from the right edge); copper comes to 0.5 mm from the edge. Can you assemble it as single pieces, or do you need rails (at what cost)? If you add rails, please remove them before delivery.
 7. Flying Probe Testing of the assembled boards: at which stage is it done (before or after through-hole soldering), what does it check, and what would it cost for this board? I can supply ODB++ (.tgz) and the BOM.
 8. ENIG: what is the extra cost of 2U" gold instead of 1U" for 5 boards?
-9. Will you send me the component quotation and any engineering questions for approval before buying parts and before production? Please do not substitute any part; the BOM notes list the only acceptable alternatives.
-10. C17 and C18 (Kyocera AVX TCJB106M035R0200) are MSL 3 polymer tantalum capacitors: reflow only, no soldering iron, and if they need drying before placement only at 40 C. Is that possible?
-11. Packing: can each assembled board go in an ESD bag, vacuum-sealed with desiccant and a humidity indicator card, and can the unused purchased parts be shipped back with the boards?
+9. Will you send me the component quotation and any engineering questions for approval before buying parts and before production? Please do not substitute any part; the only alternatives in the BOM notes are the same device in other packaging.
+10. In the quotation, please show the quantity you will buy for each line. Where a part is sold in small quantities (cut tape, single pieces), please do not buy full reels or minimum-buy lots; if a line is only available as a large lot (possibly R30, R10, F1/F2, J4-J7), please tell me before buying.
+11. C17 and C18 (Kyocera AVX TCJB106M035R0200) are MSL 3 polymer tantalum capacitors: reflow only, no soldering iron, and if they need drying before placement only at 40 C. Is that possible?
+12. Sample photos: will they show both sides of the board? Please include D7/D9 on the bottom side, R10/R30 heights and the empty R14 pads.
+13. Packing: each assembled board in its own ESD bag, not vacuum-sealed or airtight after cleaning; and can the unused purchased parts be shipped back with the boards?
+14. Centroid: I send one file for both sides, pcbway_centroid.csv (Layer column Top/Bottom, top rows first; mm; origin at the board's lower-left corner, Y up; rotation as KiCad writes it, bottom side seen from the top with X not mirrored; Pad X/Y = pin 1). Is one file fine, and will you read the bottom side this way?
 
 Thank you,
 <name>
 ```
 
-Reading the answer: if PCBWay confirms questions 2 and 3 as written, keep the "Detailed information of assembly" text as it is (it already says the same). If it cannot, the same text already tells it what to do instead (ship F1, F2, SW1, J1, J4-J7 loose); you then fit those eight positions yourself (`cleaning_and_setup/receipt_cleaning_and_setup.md`, variant L).
+Reading the answer: if PCBWay confirms questions 2 and 3 as written, keep the "Detailed information of assembly" text as it is (it already says the same). If it cannot, the same text already tells it what to do instead (no cleaning; ship F1, F2, SW1, J1, J4-J7 loose); you then fit those eight positions yourself (`cleaning_and_setup/receipt_cleaning_and_setup.md`, variant L).
 
 ## 2. After ordering: files and the key instructions
 
@@ -46,14 +49,15 @@ PCBWay asks for the order number in the subject: "Files for order number <number
 ```
 Hello,
 
-order number <number>, stage1-iv, PCB + Turnkey assembly. Attached: pcbway_bom.xlsx, pcbway_centroid.csv, stage1_iv_pcbway_assembly_notes.pdf<, stage1_iv_odb.tgz>.
+order number <number>, stage1-iv, PCB + Turnkey assembly. Attached: pcbway_bom.xlsx, pcbway_centroid.csv (both sides in one file; origin at the board's lower-left corner), stage1_iv_pcbway_assembly_notes.pdf<, stage1_iv_odb.tgz>.
 
 Please follow the assembly notes, in particular:
 - R14 is DNS: no paste, no solder, no flux on its pads.
-- Clean with isopropyl alcohol only, no ultrasonic, dry at 80 C max; then hand-solder F1, F2, SW1, J1 without washing; J4-J7 last, mechanical only (no solder, no washers, 0.6 Nm max). If this sequence is not possible, do not fit F1, F2, SW1, J1, J4-J7 and pack them loose with the boards.
+- Clean by alcohol brushing with isopropyl alcohol only, no ultrasonic, dry at 60-70 C (never above 80 C); then hand-solder F1, F2, SW1, J1 without washing; J4-J7 last, mechanical only (no solder, no washers, both nuts below, 0.6 Nm max). If this sequence is not possible, do not clean the board, do not fit F1, F2, SW1, J1, J4-J7, and pack them loose with the boards.
 - C6 and C18 have their + terminal on the GND pad: this is correct.
 - D7 and D9 on the bottom side: cathode on the pad nearer the board edge with the four 6 mm jack holes.
-- No substitutions other than those written in the BOM notes. Please ask me first.
+- No substitutions. The only alternatives in the BOM notes are the same device in other packaging. Please ask me first.
+- Sample photos: please photograph both sides, including D7/D9 on the bottom, R10/R30 heights, U5/U6/U7/J3 orientation and the empty R14 pads.
 
 Please send the component quotation and any engineering question by e-mail before production. Thank you,
 <name>
@@ -61,7 +65,7 @@ Please send the component quotation and any engineering question by e-mail befor
 
 ## 3. Reply to an engineering question
 
-Typical questions and the right answers are in `order_configuration.md` §12.
+Typical questions and the right answers are in `order_configuration.md` §13.
 
 ```
 Hello,
@@ -79,7 +83,7 @@ The design files are correct as sent unless I say otherwise above; please do not
 ```
 Hello,
 
-about the part <MPN> for <designators> in order <number>: please do not substitute it. The only acceptable alternatives are those written in the BOM notes. If none of them can be bought, please tell me the lead time, or leave the position(s) unfitted and pack the part(s) separately if they arrive later; I will decide after your reply.
+about the part <MPN> for <designators> in order <number>: please do not substitute it. The only acceptable alternatives are the same-device packaging variants written in the BOM notes. If none of them can be bought, please tell me the lead time, or leave the position(s) unfitted and pack the part(s) separately if they arrive later; I will decide after your reply.
 
 Thank you,
 <name>

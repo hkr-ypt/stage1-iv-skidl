@@ -45,6 +45,7 @@ def part(mpn, desc, package, typ="SMD", notes="", ref_supplier="", ref_url="", m
 
 
 NO_SUB = "No substitute."
+BRAND = " Maker as stated only: parts sold under the same number by other makers are not acceptable."
 POL = "Polarised: + terminal to the + mark on the silkscreen."
 
 # ---- polarised capacitors --------------------------------------------------
@@ -57,12 +58,13 @@ part("TCJB106M035R0200", "Polymer tantalum capacitor 10 uF 35 V +/-20 %, ESR 200
            "soldering iron (Kyocera AVX). If the parts need drying before placement: 40 C max. Same product as "
            "TCJB106M035R0200E (maker). " + NO_SUB)
 part("50SGV100M8X10.5", "Aluminium electrolytic capacitor 100 uF 50 V +/-20 %, SMD", "SMD can 8 x 10.5 mm",
-     notes="Polarised. C6: + terminal is on the GND pad - correct as drawn, do not turn. Cleaning: water or "
-           "isopropyl alcohol only, no halogenated or unknown solvents.")
+     notes="Polarised. C6: + terminal is on the GND pad - correct as drawn, do not turn. Cleaning: isopropyl "
+           "alcohol only, no water wash, no ultrasonic, no other solvent (see assembly notes step 5).")
 part("UWT1V101MCL1GS", "Aluminium electrolytic capacitor 100 uF 35 V +/-20 %, SMD", "SMD can 6.3 x 7.7 mm",
-     notes=POL + " Cleaning: water or isopropyl alcohol only (Nichicon), no halogenated solvents.")
+     notes=POL + " Cleaning: isopropyl alcohol only (Nichicon's list), no water wash, no ultrasonic, no other "
+           "solvent; 5 min max in total.")
 part("RVT1C101M0605", "Aluminium electrolytic capacitor 100 uF 16 V +/-20 %, SMD", "SMD can 6.3 x 5.4 mm",
-     notes=POL + " Cleaning: water or isopropyl alcohol only, no halogenated solvents.")
+     notes=POL + " Cleaning: isopropyl alcohol only, no water wash, no ultrasonic, no other solvent.")
 
 # ---- MLCC ---------------------------------------------------------------------
 part("CC0603KRX7R9BB104", "Ceramic capacitor 100 nF 50 V X7R +/-10 %", "0603 (1608 metric)")
@@ -106,51 +108,64 @@ part("1206W4F6200T5E", "Thick-film resistor 620 Ohm +/-1 % 0.25 W", "1206 (3216 
 
 # ---- diodes, LED, ferrites -------------------------------------------------------
 CATH_TOP = "Polarised: cathode band to the bar on the silkscreen."
-part("1N4148W", "Small-signal switching diode 75 V (VR) 150 mA", "SOD-123", notes=CATH_TOP + " MSL 3.",
+part("1N4148W", "Small-signal switching diode 75 V (VR) 150 mA", "SOD-123",
+     notes=CATH_TOP + " MSL 3. The part listed is LCSC C81598 (maker shown by LCSC as ST(Semtech)). If it cannot be "
+           "bought, ask me before buying another maker's 1N4148W.",
      mfr="Semtech Electronics (LCSC brand name: ST(Semtech))")
 part("SMBJ15CA", "TVS diode 600 W, 15 V stand-off, bidirectional", "SMB (DO-214AA)",
-     notes="Bidirectional: either orientation.")
-part("BAT54S,215", "Dual Schottky diode, series pair, 30 V", "SOT-23", notes="Pin 1 to the silkscreen pin-1 mark.")
+     notes="Bidirectional: either orientation." + BRAND)
+part("BAT54S,215", "Dual Schottky diode, series pair, 30 V", "SOT-23", notes="Pin 1 to the silkscreen pin-1 mark."
+     + BRAND)
 part("BZT52B24-TP", "Zener diode 24 V +/-2 % (B grade)", "SOD-123",
      notes="BOTTOM SIDE. Polarised: cathode on the pad nearer the board edge that has the four 6 mm jack holes "
-           "(pin 1 in the centroid). MSL 3. Owner-approved part (substitute for the design's Vishay "
-           "BZT52B24-E3-08, which is equally acceptable). A +/-5 % BZT52C24 is NOT acceptable.")
+           "(pin 1 in the centroid). MSL 3. Owner-approved part: MCC only. A +/-5 % BZT52C24 is NOT acceptable."
+           + BRAND)
 part("MBR0540T1G", "Schottky diode 40 V 0.5 A", "SOD-123",
      notes="D8 on top: cathode band to the silkscreen bar. D9 on the BOTTOM: cathode on the pad nearer the board "
-           "edge that has the four 6 mm jack holes (pin 1 in the centroid). A reversed D9 shorts the -15 V rail.")
+           "edge that has the four 6 mm jack holes (pin 1 in the centroid). A reversed D9 shorts the -15 V rail."
+           + BRAND)
 part("LTST-C170KGKT", "LED yellow-green 571 nm, AlInGaP", "0805 (2012 metric)",
-     notes="Cathode toward R23 (pad 1). Cleaning: alcohol only (Lite-On), room temperature.")
+     notes="Polarised: cathode = pad 1 = Pad X/Y in the centroid, the end toward the jack edge (-X), at the "
+           "silkscreen cathode mark. Cleaning: isopropyl alcohol only, room temperature, under 1 minute (Lite-On).")
 part("BLM21PG221SN1D", "Ferrite bead 220 Ohm at 100 MHz", "0805 (2012 metric)")
 
 # ---- ICs -------------------------------------------------------------------------------
 PIN1 = "Pin 1 to the silkscreen pin-1 mark."
-part("LD1117S33TR", "LDO regulator 3.3 V 800 mA", "SOT-223", notes="Tab as the silkscreen outline.")
+part("LD1117S33TR", "LDO regulator 3.3 V 800 mA", "SOT-223", notes="Tab as the silkscreen outline." + BRAND)
 part("REF5025AIDGKT", "Voltage reference 2.5 V, A grade (0.1 %, 8 ppm/C max)", "VSSOP-8 (TI DGK)",
      notes=PIN1 + " REF5025AIDGKR is the same device on a larger reel and is equally acceptable.")
 part("OPA2277U/2K5", "Dual precision operational amplifier (OPA2277, high grade)", "SOIC-8",
-     notes=PIN1 + " MSL 3. Owner-approved part. Equally acceptable: OPA2277U (same device, tube) and "
-           "OPA2277UA/2K5 (the design's original grade). No other substitute.")
-part("DAC8552IDGKR", "Dual 16-bit DAC, SPI", "VSSOP-8 (TI DGK)", notes=PIN1)
-part("ADS1256IDBR", "24-bit delta-sigma ADC", "SSOP-28 (TI DB)", notes=PIN1)
+     notes=PIN1 + " MSL 3. Owner-approved part. OPA2277U (same device in a tube) is the only acceptable "
+           "alternative; not the OPA2277UA grade. Texas Instruments only (no other maker's OPA2277).")
+part("DAC8552IDGKR", "Dual 16-bit DAC, SPI", "VSSOP-8 (TI DGK)",
+     notes=PIN1 + " DAC8552IDGKT is the same device on a small reel and is equally acceptable.")
+part("ADS1256IDBR", "24-bit delta-sigma ADC", "SSOP-28 (TI DB)",
+     notes=PIN1 + " ADS1256IDBT is the same device on a small reel and is equally acceptable.")
 part("STM32F411RET6", "Microcontroller ARM Cortex-M4, 512 KB flash", "LQFP-64 10 x 10 mm, 0.5 mm pitch",
-     notes=PIN1 + " MSL 3: bake per J-STD-033 if the floor life is exceeded.")
-part("USBLC6-2SC6", "USB ESD protection array", "SOT-23-6", notes=PIN1)
-part("TMUX1101DBVR", "SPST analog switch, low leakage", "SOT-23-5 (TI DBV)", notes=PIN1)
+     notes=PIN1 + " MSL 3: bake per J-STD-033 if the floor life is exceeded. STM32F411RET6TR (tape and reel) "
+           "is the same part and equally acceptable.")
+part("USBLC6-2SC6", "USB ESD protection array", "SOT-23-6", notes=PIN1 + BRAND)
+part("TMUX1101DBVR", "SPST analog switch, low leakage", "SOT-23-5 (TI DBV)",
+     notes=PIN1 + " TMUX1101DBVRG4 is the same device (other packaging code) and is equally acceptable; not the DCK (SC70) package.")
 part("TLP176AM(TPL,E", "Photorelay (MOSFET output), 4-pin", "SO6 (4 leads, pins 1-3-4-6)",
-     notes=PIN1 + " The MPN includes the parenthesis: TLP176AM(TPL,E.")
+     notes=PIN1 + " The MPN is written with one opening parenthesis: TLP176AM(TPL,E. Distributor delivery "
+           "suffixes such as (T or (O are the same part (Toshiba).")
 part("ABLS-8.000MHZ-B2-T", "Quartz crystal 8.000 MHz, CL 18 pF, fundamental", "HC-49S SMD (HC-49/US SMD)",
      notes="NO ULTRASONIC CLEANING (quartz crystal).")
 part("HY7680M49SSMDOB2R20", "Quartz crystal 7.68 MHz, CL 20 pF, ESR 60 Ohm", "HC-49S SMD",
-     notes="NO ULTRASONIC CLEANING (quartz crystal). Owner-approved part.")
+     notes="NO ULTRASONIC CLEANING (quartz crystal). Owner-approved part. Listed only by LCSC (C5265772). If it "
+           "cannot be bought, do not substitute: ask me.", mfr="Huiyuan (Zhongshan Huiyuan Crystal Electronic Technology Co., Ltd)")
 
 # ---- through-hole parts ------------------------------------------------------------------
 part("OPA547T", "High-voltage, high-current operational amplifier", "TO-220-7, staggered leads (TI KVT)",
      typ="thru-hole",
-     notes="Vertical, tab side as the silkscreen outline. Not OPA547T-1 (straight leads), not OPA548T. Tab is at "
-           "-15 V: no heat sink. Bottom-side parts C19 and R8 sit between its pin rows and R9, C16 under it: do not "
-           "disturb or bridge them.")
+     notes="Vertical, tab side as the silkscreen outline. Insert as supplied: do not straighten or re-form the "
+           "staggered leads. Not OPA547T-1 (straight leads), not OPA547F, not OPA548T. 300 C / 10 s max per lead. Tab "
+           "is at -15 V: no heat sink. Bottom-side parts C19 and R8 sit between its pin rows and R9, C16 under it: "
+           "do not disturb or bridge them.")
 part("DZ254R-11-05-63", "Pin header 1 x 5, 2.54 mm, straight", "THT 1 x 5, 2.54 mm", typ="thru-hole",
-     notes="Pin 3 is in a solid ground pour (no thermal relief): longer dwell, check hole fill.")
+     notes="Pin 3 is in a solid ground pour (no thermal relief): longer dwell, check hole fill. Only source found: "
+           "LCSC C2935911. If unavailable, propose an equivalent 1 x 5 2.54 mm straight header for my approval.")
 part("USB4085-GF-A", "USB Type-C receptacle, through-hole", "THT (GCT USB4085)", typ="thru-hole",
      notes="Opening toward the board edge. Shell pins in solid ground pour: check hole fill. Open shell: keep "
            "liquid out, dry fully if washed.")
@@ -158,38 +173,46 @@ part("INA128P", "Instrumentation amplifier, PDIP-8 (INA128P, the P grade)", "PDI
      typ="thru-hole", ref_supplier="Texas Instruments (ti.com)",
      ref_url="https://www.ti.com/product/INA128/part-details/INA128P",
      notes="Notch (pin 1, square pad) toward the board edge with R10. No socket. NOT INA128PA (lower grade). "
-           "INA128PG4 = same device. ESD sensitive. High-impedance pins: remove all flux residue around "
-           "U6/U7 and the empty R14 pads. U6 pin 2 is in a solid ground pour.")
+           "INA128PG4 and INA128P.A = same device. 300 C / 10 s max per lead. ESD sensitive. High-impedance pins: "
+           "remove all flux residue around U6/U7 and the empty R14 pads. U6 pin 2 is in a solid ground pour.")
 part("0ZRM0010FF1E", "PTC resettable fuse, 100 mA hold, radial", "Radial, 5.1 mm lead spacing", typ="thru-hole",
      ref_supplier="Mouser", ref_url="https://www.mouser.com/en/ProductDetail/Bel-Fuse/0ZRM0010FF1E?qs="
      "MvPYbBWWJytN2D0%252BVsJnFg%3D%3D",
      notes="Bel Fuse (the footprint name says Bourns: ignore). Exact part only: other 100 mA PTCs are NOT "
-           "equivalent. Maker: avoid contact with chemical solvents.")
+           "equivalent. Maker: avoid contact with chemical solvents; wave peak 260 C, 10 s. SOURCING: distributors "
+           "sell it by the box of 3000 and showed no stock on 2026-12-11 (LCSC C3762076): if you cannot buy small "
+           "quantities, ask me before doing anything else.")
 part("RS02B10R00BE12", "Wirewound resistor 10.00 Ohm +/-0.1 % 3 W, axial", "Axial, 20.32 mm lead pitch",
      typ="thru-hole", mfr="Vishay Dale", ref_supplier="Mouser",
      ref_url="https://www.mouser.com/en/ProductDetail/Vishay-Dale/RS02B10R00BE12?qs=SpUj42xpVX6K3DDlFIeufg%3D%3D",
      notes="0.1 % (B) grade only; RS02B10R00FE12 (1 %) is NOT acceptable. Form the leads symmetrically and mount "
-           "the body flat, 1 mm above the board (see assembly notes PDF). Pad 2 is in a solid ground pour.")
+           "the body flat, 1 mm above the board (see assembly notes PDF). Pad 2 is in a solid ground pour. Stocked in "
+           "single pieces at Digi-Key, Mouser, TTI.")
 part("PR02000201000FA100", "Power metal-film resistor 100 Ohm +/-1 % 2 W, copper leads", "Axial, 12.70 mm lead pitch",
      typ="thru-hole", mfr="Vishay BCcomponents", ref_supplier="Mouser (reel code PR02000201000FR500)",
      ref_url="https://www.mouser.com/en/ProductDetail/Vishay-BC-Components/PR02000201000FR500?qs="
      "TQ%252BPkV%2FoKM8pvwn7qyszKQ%3D%3D",
      notes="PR02000201000FR500 is the same resistor on a reel (packaging code only) and is acceptable. NOT the 5 % "
            "parts (...JA100, ...JR500). Mount 3 mm above the board, leaning away from U12 (see assembly notes PDF). "
-           "Lacquer not resistant to aggressive fluxes and solvents: rosin flux, isopropyl alcohol only.")
+           "Lacquer not resistant to aggressive fluxes and solvents: rosin flux, isopropyl alcohol only. Solder "
+           "260 C / 10 s max. Mouser stocks the reel code; the ammo code has no stock.")
 part("B3F-1000", "Tactile switch 6 x 6 mm, through-hole", "THT 6 x 6 mm, 4 pins (6.5 x 4.5 mm)", typ="thru-hole",
-     mfr="Omron (sold as Aratas)", ref_supplier="Sager", ref_url="https://www.sager.com/product/b3f-1000-aratas/44360",
-     notes="NOT WASHABLE (Omron). Solder after any board cleaning, by hand: 350 C max at the tip, 3 s max per pin; "
-           "do not wash afterwards. Two pins in a solid ground pour.")
+     mfr="Omron / Aratas (formerly Omron Components)", ref_supplier="Sager",
+     ref_url="https://www.sager.com/product/b3f-1000-aratas/44360",
+     notes="NOT WASHABLE (Omron: 'Washing: Not possible'). Solder after any board cleaning, by hand, rosin-core "
+           "wire: 350 C max at the tip, 3 s max per pin, at most 2 solderings including rework, 5 min apart; no flux "
+           "on the top side; do not wash afterwards. Two pins in a solid ground pour.")
 part("1715747", "PCB terminal block, 4-way, 5.08 mm, screw (MKDS 1,5/ 4-5,08)", "THT 4 x 5.08 mm", typ="thru-hole",
      ref_supplier="Sager", ref_url="https://www.sager.com/product/1715747-phoenix-contact/50942",
      notes="Wire openings toward the board edge (silkscreen +15V/-15V/+5V/GND). Solder after any board cleaning "
-           "(open cavities hold liquid). Pin 4 is in a solid ground pour.")
+           "(open cavities hold liquid). Pin 4 is in a solid ground pour. Screws are tightened by me (0.5-0.6 N.m).")
 part("930147000", "4 mm banana socket BU 10, M6 x 0.75 thread, with two nuts", "Panel socket in 6.1 mm plated hole",
      typ="thru-hole", ref_supplier="RS Americas", ref_url="https://us.rs-online.com/product/altech-corp/930147000/70975267/",
-     notes="MECHANICAL, NO SOLDER. Fit last: socket from the top, one M6 x 0.75 nut (8 mm A/F) on each side, NO "
-           "washers, max 0.6 N.m (Hirschmann). Contact is by the clamped nut on the pad. Do not use M6 x 1.0 nuts. "
-           "Model BU 10 (also sold under the Altech label).")
+     notes="MECHANICAL, NO SOLDER. Fit last: socket from the top; on the bottom one M6 x 0.75 nut (8 mm A/F) and "
+           "a second nut to lock it; NO washers; nuts by hand, then an AF 8 wrench while holding the socket, max "
+           "0.6 N.m (Hirschmann BA403). Leave the solder tail free. Contact is by the clamped collar and nut on the "
+           "pads. If the sockets come without nuts, ask me before fitting; never M6 x 1.0 nuts. Model BU 10 (also listed under Altech or Pulsotronic); not BU 10 Au "
+           "(930147700).")
 
 DNS_ROW = dict(refs=["R14"], mfr="-", mpn="DNS", desc="Not fitted (U7 gain resistor position, gain = 1)",
                package="0603 (1608 metric)", type="DNS",

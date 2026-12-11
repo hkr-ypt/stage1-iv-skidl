@@ -12,7 +12,7 @@
                                                     Needs reportlab and pypdf.
 
 Everything is built from order_texts.py, so the PDF, the messages and the ordering guide
-(checked by check_pcbway.py and validate_pcbway_docs.py) cannot disagree.
+(checked by check 16 of check_pcbway.py) cannot disagree.
 """
 from __future__ import annotations
 
@@ -104,7 +104,9 @@ def notes_pdf():
         return t
 
     def img(name, width_mm):
-        path = os.path.join(IMG_JLC, name)
+        path = os.path.join(ROOT, "images", name)
+        if not os.path.exists(path):
+            path = os.path.join(IMG_JLC, name)
         from reportlab.lib.utils import ImageReader
         iw, ih = ImageReader(path).getSize()
         return Image(path, width=width_mm * mm, height=width_mm * mm * ih / iw)

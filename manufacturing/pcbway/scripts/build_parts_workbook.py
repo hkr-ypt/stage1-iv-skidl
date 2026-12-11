@@ -24,6 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import gen_pcbway_files as G  # noqa: E402
+import order_texts as T  # noqa: E402
 import pcbway_parts  # noqa: E402
 
 OUT = os.path.join(ROOT, "parts", "parts_to_order.xlsx")
@@ -52,13 +53,16 @@ SUPPLIES = [
 CHECKLIST = [
     "Read order_configuration.md section 0 (summary) and decide Q1 (boards to assemble, 2-5)",
     "Send message 1 of pcbway_support_messages.md (before paying) and keep the answer",
-    "Quote page: PCB fields as order_configuration.md section 2, size typed as 107.25 x 62.25 mm",
-    "Quote page: PCB 'Other special request' pasted (548 / 600 characters)",
-    "Quote page: Assembly fields as section 6; 'Pay attention' and 'Detailed information' pasted",
-    "Save to Cart; upload pcbway_bom.xlsx, the two centroid files and the assembly-notes PDF",
-    "Check PCBWay's e-mailed component quotation line by line against the BOM (part numbers, no substitutes)",
-    "Answer every engineering question by e-mail (order_configuration.md section 12)",
-    "Check PCBWay's sample photos against the photo checklist (section 13) before confirming",
+    "Quote page: PCB fields as order_configuration.md sections 2-5, size typed as 107.25 x 62.25 mm",
+    f"Quote page: PCB 'Other special request' pasted ({len(T.PCB_REQUEST)} / 600 characters)",
+    f"Quote page: assembly fields as sections 8-11; 'Pay attention' ({len(T.SENSITIVE)} / 500) and 'Detailed "
+    f"information of assembly' ({len(T.ASSEMBLY_DETAIL)} / 600) pasted",
+    "Pricing and build time panel as section 12a; Calculate; Save to Cart",
+    "Upload page: pcbway_bom.xlsx, pcbway_centroid.csv and the assembly-notes PDF (section 13)",
+    "Check PCBWay's e-mailed component quotation line by line against the BOM: part numbers, no substitutes, "
+    "bought quantities (no full reels or minimum-buy lots without asking)",
+    "Answer every engineering question by e-mail (order_configuration.md section 13)",
+    "Check PCBWay's sample photos (both sides) against the checklist in section 14 before confirming",
     "On arrival: cleaning_and_setup/receipt_cleaning_and_setup.md",
 ]
 

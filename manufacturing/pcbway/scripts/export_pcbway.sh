@@ -16,8 +16,10 @@
 #   upload/stage1_iv_odb.tgz                     ODB++ in the .tgz form PCBWay's "Flying Probe Testing"
 #                                                option asks for ("ODB++ (*.tgz)")
 #   upload/stage1_iv_ipc356.ipc                  IPC-D-356 netlist (bare-board test reference)
-#   assembly_drawings/assembly_top.pdf           F.Fab + F.Silkscreen + Edge.Cuts, as seen from the top
-#   assembly_drawings/assembly_bottom_mirrored.pdf  B.Fab + B.Silkscreen + Edge.Cuts, as seen from the bottom
+#   assembly_drawings/assembly_top.pdf           F.Fab + Edge.Cuts, as seen from the top
+#   assembly_drawings/assembly_bottom_mirrored.pdf  B.Fab + Edge.Cuts, as seen from the bottom
+#                                                both: one reference per part, pad outlines with pad numbers,
+#                                                no value text (the BOM governs values), R14 crossed out
 #   centroid/kicad_pos_reference.csv             KiCad's own position file (both sides), used by
 #                                                check_pcbway.py to cross-check the centroid
 set -euo pipefail
@@ -78,12 +80,53 @@ echo "wrote upload/stage1_iv_odb.tgz"
 kicad-cli pcb export ipcd356 -o "$OUT/upload/stage1_iv_ipc356.ipc" stage1_iv.kicad_pcb >/dev/null
 echo "wrote upload/stage1_iv_ipc356.ipc"
 
-kicad-cli pcb export pdf --layers F.Fab,F.SilkS,Edge.Cuts --mode-single --black-and-white --scale 0 \
+# drawing copy: exactly one reference per part on the Fab layers. 51 footprints carry both their Reference field
+# and the library's "${REFERENCE}" text on a Fab layer. Usually both sit at the body centre (the 1 mm field then
+# covers the pads of an 0603; the library text is sized to the body), but on some the library text is offset and
+# lands on a neighbour (D9's on D7). On the drawing copy only, whichever of the two lies farther from the centre of
+# the part's Fab outline (the field, on a tie) is moved to an unplotted user layer. Test points always keep the
+# library text, which sits beside the pad, as on the other test points.
+"$PY" - <<'PY'
+import pcbnew
+b = pcbnew.LoadBoard("stage1_iv.kicad_pcb")
+fab = (pcbnew.F_Fab, pcbnew.B_Fab)
+kept_text = kept_field = 0
+for fp in b.GetFootprints():
+    ref = fp.Reference()
+    if not (ref.IsVisible() and ref.GetLayer() in fab):
+        continue
+    texts = [i for i in fp.GraphicalItems()
+             if isinstance(i, pcbnew.PCB_TEXT) and i.GetText() == "${REFERENCE}" and i.GetLayer() in fab]
+    if not texts:
+        continue
+    xs, ys = [], []
+    for i in fp.GraphicalItems():
+        if isinstance(i, pcbnew.PCB_SHAPE) and i.GetLayer() in fab:
+            bb = i.GetBoundingBox()
+            xs += [bb.GetLeft(), bb.GetRight()]
+            ys += [bb.GetTop(), bb.GetBottom()]
+    if xs:
+        cx, cy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
+    else:
+        cx, cy = fp.GetPosition().x, fp.GetPosition().y
+    d = lambda t: ((t.GetPosition().x - cx) ** 2 + (t.GetPosition().y - cy) ** 2) ** 0.5
+    if fp.GetReference().startswith("TP") or d(texts[0]) <= d(ref) + 50000:  # library text on the body (or a TP): keep it
+        ref.SetLayer(pcbnew.Cmts_User)
+        kept_text += 1
+    else:                                       # offset library text: keep the centred field
+        for t in texts:
+            t.SetLayer(pcbnew.Cmts_User)
+        kept_field += 1
+pcbnew.SaveBoard("drawings.kicad_pcb", b)
+print(f"drawing copy: one Fab reference per part ({kept_text} library body labels kept, {kept_field} centred fields kept)")
+PY
+cp stage1_iv.kicad_pro drawings.kicad_pro
+kicad-cli pcb export pdf --layers F.Fab,Edge.Cuts --mode-single --black-and-white --scale 0 --exclude-value \
     --sketch-pads-on-fab-layers --crossout-DNP-footprints-on-fab-layers \
-    -o "$OUT/assembly_drawings/assembly_top.pdf" stage1_iv.kicad_pcb >/dev/null
-kicad-cli pcb export pdf --layers B.Fab,B.SilkS,Edge.Cuts --mode-single --black-and-white --mirror --scale 0 \
+    -o "$OUT/assembly_drawings/assembly_top.pdf" drawings.kicad_pcb >/dev/null
+kicad-cli pcb export pdf --layers B.Fab,Edge.Cuts --mode-single --black-and-white --mirror --scale 0 --exclude-value \
     --sketch-pads-on-fab-layers --crossout-DNP-footprints-on-fab-layers \
-    -o "$OUT/assembly_drawings/assembly_bottom_mirrored.pdf" stage1_iv.kicad_pcb >/dev/null
+    -o "$OUT/assembly_drawings/assembly_bottom_mirrored.pdf" drawings.kicad_pcb >/dev/null
 echo "wrote assembly_drawings/ (top; bottom as seen from the bottom)"
 
 kicad-cli pcb export pos --format csv --units mm --side both -o "$OUT/centroid/kicad_pos_reference.csv" \

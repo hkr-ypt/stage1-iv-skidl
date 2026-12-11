@@ -12,9 +12,9 @@ Nothing was sent to PCBWay.
 
 | Question | Answer |
 |---|---|
-| What to ask PCBWay | Clean the board **by alcohol brushing with isopropyl alcohol only, no ultrasonic, no water wash**, after the through-hole group U5, J2, J3, U6, U7, R10, R30, and dry at 80 °C or less; **then** hand-solder F1, F2, SW1, J1 without washing, and fit the jacks last (variant W) |
+| What to ask PCBWay | Clean the board **by alcohol brushing with isopropyl alcohol only, no ultrasonic, no water wash**, after the through-hole group U5, J2, J3, U6, U7, R10, R30, and dry at 60-70 °C; **then** hand-solder F1, F2, SW1, J1 without washing, and fit the jacks last (variant W) |
 | If PCBWay cannot | Fit everything else, do not clean, and ship F1, F2, SW1, J1 and J4-J7 **loose** (variant L); you then wash and fit them as in the JLCPCB package |
-| Why not PCBWay's standard washing | Its method for this order is not known in advance; PCBWay names **ultrasonic cleaning** as one of its two main methods, and its ultrasonic procedure includes a deionised-water rinse. Ultrasonic is ruled out by the crystals; water by the electrolytics' and LED's makers and by the open parts (J1, J3, SW1) |
+| Why not PCBWay's standard washing | Its method for this order is not known in advance; PCBWay names **ultrasonic cleaning** as one of its two main methods, and its ultrasonic procedure includes a deionised-water rinse. Ultrasonic is ruled out by the crystals. Plain water is ruled out by the open parts (J1, J3, SW1), which would hold it; the electrolytics' maker (Nichicon) allows only isopropyl alcohol or a few named water-based cleaners, and Lite-On (LED1) names alcohol only |
 | Why not clean after everything is fitted | SW1 cannot be washed (Omron), F1/F2 must avoid solvents (Bel), J1's cavities and the jack nuts trap liquid |
 | Is the owner's own cleaning still needed | **Not as a whole-board wash in variant W**: an inspection, a local touch-up where residue is found, and a 60 °C bake. In variant L: yes, the JLCPCB package's alcohol wash, unchanged |
 | Is there a measurement that proves cleanliness | No. PCBWay offers no ionic-contamination test for assembled boards [not found]; the unpowered checks and the bring-up measurements are the evidence |

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the PCBWay upload set against the board of record.
+"""Validate the PCBWay upload set against the board of record (checks 0-16).
 
     python3 check_pcbway.py          # exit 1 on any failure
     python3 check_pcbway.py --md     # also write reports/pcbway_file_checks.md
@@ -9,7 +9,7 @@ Pure Python (no KiCad needed). Checks:
   2  BOM quantities equal the number of designators; Type agrees with the footprint (SMD / through-hole)
   3  the BOM part numbers are exactly the order of record (manufacturing/jlcpcb/component_sourcing/sourcing.py)
   4  the xlsx and the csv BOM carry the same rows
-  5  the centroid lists every fitted part once, no DNS part, no test pad, no hole
+  5  the centroid (one file, both sides) lists every fitted part once, no DNS part, no test pad, no hole
   6  centroid positions, sides and rotations equal KiCad's own position file (centroid/kicad_pos_reference.csv)
   7  centroid pin-1 positions equal the board's pad "1"/"A1"; Mid is the pad centre
   8  ODB++ (.tgz): components, outline, nets and drill counts match the board and the Gerber drill files
@@ -19,7 +19,7 @@ Pure Python (no KiCad needed). Checks:
  12  the upload archive contains exactly the files the ordering guide names
  13  the BOM descriptions agree with the part data recorded from LCSC/JLCPCB (value, voltage, tolerance, dielectric)
  14  the stencil (paste) Gerbers have no aperture on R14 and one for every SMD part; Substitutes = No everywhere
- 15  the centroid zip holds exactly the two side files
+ 15  every upload file named in the texts sent to PCBWay exists in upload/
  16  the ordering guide and the support messages carry the current order texts word for word
 """
 from __future__ import annotations
@@ -47,8 +47,21 @@ import check_odb  # noqa: E402  (JLCPCB package's ODB++ reader)
 UP = os.path.join(ROOT, "upload")
 TOL = 0.011
 
-UPLOAD_SET = ["stage1_iv_gerbers.zip", "pcbway_bom.xlsx", "pcbway_centroid_top.csv", "pcbway_centroid_bottom.csv",
-              "stage1_iv_pcbway_assembly_notes.pdf", "stage1_iv_odb.tgz"]
+UPLOAD_SET = ["stage1_iv_gerbers.zip", "pcbway_bom.xlsx", "pcbway_centroid.csv", "stage1_iv_pcbway_assembly_notes.pdf",
+              "stage1_iv_odb.tgz"]
+
+
+def uploaded_bom_lines():
+    """The BOM as uploaded (upload/pcbway_bom.csv), not as the generator would make it."""
+    rows = list(csv.DictReader(io.StringIO(open(os.path.join(UP, "pcbway_bom.csv"), encoding="utf-8").read())))
+    lcsc = {r: ln["lcsc"] for ln in sourcing.LINES for r in ln["refs"]}
+    out = []
+    for row in rows:
+        refs = [r.strip() for r in row["*Designator"].split(",") if r.strip()]
+        out.append(dict(refs=refs, qty=row["*Qty"], type=row["Type"], mpn=row["*Mfg Part #"], mfr=row["Manufacturer"],
+                        desc=row["Description / Value"], subst=row["Substitutes (Yes/No)"],
+                        lcsc=lcsc.get(refs[0], "") if refs else ""))
+    return out
 
 results = []
 
@@ -112,7 +125,15 @@ def desc_vs_attributes(desc: str, a: dict) -> list:
 def main(argv) -> int:
     board = kicad_board.load(pcbway_parts.BOARD)
     fps = {f["ref"]: f for f in board["footprints"]}
-    lines = pcbway_parts.lines()
+    lines = uploaded_bom_lines()
+
+    # 0 -----------------------------------------------------------------------------------
+    stale = [rel for rel, text in G.build()["files"].items()
+             if not os.path.exists(os.path.join(ROOT, rel))
+             or open(os.path.join(ROOT, rel), encoding="utf-8", newline="").read() != text]
+    check(0, "Committed BOM, centroid and counts = what the generator makes from the board and the order of record",
+          not stale, f"stale: {stale}" if stale else "bom/pcbway_bom.csv, centroid/pcbway_centroid.csv, "
+          "bom/assembly_counts.json are current")
 
     # 1 -----------------------------------------------------------------------------------
     seen = {}
@@ -132,6 +153,8 @@ def main(argv) -> int:
     # 2 -----------------------------------------------------------------------------------
     bad = []
     for ln in lines:
+        if ln["type"] != "DNS" and str(len(ln["refs"])) != ln["qty"]:
+            bad.append(f"{','.join(ln['refs'])}: *Qty {ln['qty']} but {len(ln['refs'])} designators")
         for r in ln["refs"]:
             m = fps[r]["mount"]
             want = {"smd": "SMD", "tht": "thru-hole"}.get(m)
@@ -142,8 +165,9 @@ def main(argv) -> int:
                 bad.append(f"{r}: Type {ln['type']} but footprint is {m}")
             if fps[r]["dnp"] and ln["type"] != "DNS":
                 bad.append(f"{r} is DNP on the board but fitted in the BOM")
-    check(2, "BOM Type agrees with the footprints; DNP only as DNS", not bad, "; ".join(bad) or
-          f"{len(lines)} rows; SMD/thru-hole/DNS from the footprint attributes")
+    check(2, "Uploaded BOM: *Qty = designator count; Type agrees with the footprints; DNP only as DNS", not bad,
+          "; ".join(bad) or f"{len(lines)} rows of upload/pcbway_bom.csv; SMD/thru-hole/DNS from the footprint "
+          "attributes")
 
     # 3 -----------------------------------------------------------------------------------
     rec = {}
@@ -153,7 +177,7 @@ def main(argv) -> int:
     diff = [f"{r}: BOM {ln['mpn']} vs record {rec.get(r)}" for ln in lines if ln["type"] != "DNS"
             for r in ln["refs"] if rec.get(r) != ln["mpn"]]
     subst = sorted(r for ln in sourcing.LINES if ln["mode"] == "subst" for r in ln["refs"])
-    check(3, "Part numbers = the order of record (with the three approved substitutions)", not diff,
+    check(3, "Uploaded BOM part numbers = the order of record (with the three approved substitutions)", not diff,
           "; ".join(diff) or f"all {len(rec)} designators; approved substitutions in it: {', '.join(subst)}")
 
     # 4 -----------------------------------------------------------------------------------
@@ -167,24 +191,21 @@ def main(argv) -> int:
           f"{len(crows) - 1} rows; header {crows[0][:9]}")
 
     # 5 + 6 + 7 -----------------------------------------------------------------------------
-    cpl = []
-    side_ok = True
-    for side in ("top", "bottom"):
-        rows = list(csv.DictReader(io.StringIO(open(os.path.join(ROOT, "centroid", f"pcbway_centroid_{side}.csv"),
-                                                    encoding="utf-8").read())))
-        side_ok &= all(r["Layer"].lower() == side for r in rows)
-        up_same = open(os.path.join(UP, f"pcbway_centroid_{side}.csv"), encoding="utf-8").read() == \
-            open(os.path.join(ROOT, "centroid", f"pcbway_centroid_{side}.csv"), encoding="utf-8").read()
-        side_ok &= up_same
-        cpl += rows
+    cpl_text = open(os.path.join(ROOT, "centroid", "pcbway_centroid.csv"), encoding="utf-8").read()
+    cpl = list(csv.DictReader(io.StringIO(cpl_text)))
+    up_same = open(os.path.join(UP, "pcbway_centroid.csv"), encoding="utf-8").read() == cpl_text
+    layers = [r["Layer"] for r in cpl]
+    top_first = layers == sorted(layers, key=lambda x: 0 if x == "Top" else 1) and set(layers) <= {"Top", "Bottom"}
     fitted = sorted((r for ln in lines if ln["type"] != "DNS" for r in ln["refs"]), key=kicad_board.natural_key)
     crefs = [r["Designator"] for r in cpl]
-    check(5, "Centroid (top + bottom files) lists every fitted part once and nothing else",
-          sorted(crefs, key=kicad_board.natural_key) == fitted and len(set(crefs)) == len(crefs) and side_ok,
-          f"{len(crefs)} rows: top {sum(1 for r in cpl if r['Layer'] == 'Top')}, bottom "
-          f"{sum(1 for r in cpl if r['Layer'] == 'Bottom')} ({sum(1 for r in cpl if r['Type'] == 'SMD')} SMD, "
-          f"{sum(1 for r in cpl if r['Type'] != 'SMD')} through-hole); fitted parts {len(fitted)}; each file holds one "
-          f"side only; upload copies identical")
+    side_ok = all(r["Layer"] == fps[r["Designator"]]["side"] for r in cpl if r["Designator"] in fps)
+    check(5, "Centroid (one file, both sides) lists every fitted part once and nothing else",
+          sorted(crefs, key=kicad_board.natural_key) == fitted and len(set(crefs)) == len(crefs) and side_ok
+          and top_first and up_same,
+          f"{len(crefs)} rows: top {layers.count('Top')}, bottom {layers.count('Bottom')} "
+          f"({sum(1 for r in cpl if r['Type'] == 'SMD')} SMD, {sum(1 for r in cpl if r['Type'] != 'SMD')} through-hole); "
+          f"fitted parts in the uploaded BOM {len(fitted)}; Layer = the footprint's side; top rows first; upload copy "
+          "identical")
 
     val = lambda s: float(s.replace("mm", ""))  # noqa: E731
     x0, y0, x1, y1 = board["outline"]
@@ -232,10 +253,16 @@ def main(argv) -> int:
                                    abs(val(r["Mid Y"]) - val(r["Ref Y"])) > 0.05):
             bad.append(f"{r['Designator']} SMD centre is not the origin")
     d79 = {r["Designator"]: r for r in cpl if r["Designator"] in ("D7", "D9")}
-    jack_edge_ok = len(d79) == 2 and all(val(r["Pad X"]) < val(r["Mid X"]) for r in d79.values())
+    jacks_x = max(val(r["Ref X"]) for r in cpl if r["Designator"] in ("J4", "J5", "J6", "J7"))
+    pad_nets = {ref: {p["num"]: p["net"] for p in fps[ref]["pads"]} for ref in ("D7", "D9")}
+    cathode_ok = (pad_nets["D7"].get("1", "").endswith("SSR_LED_K") and pad_nets["D9"].get("1") == "AGND"
+                  and pad_nets["D7"].get("2") == "-15VA" and pad_nets["D9"].get("2") == "-15VA")
+    jack_edge_ok = len(d79) == 2 and cathode_ok and all(
+        jacks_x < val(r["Pad X"]) < val(r["Mid X"]) for r in d79.values())
     check(7, "Pin 1 and centre positions; D7/D9 cathode toward the jack edge", not bad and jack_edge_ok,
-          "; ".join(bad) or "pin 1 of every part at its pad; SMD centre = origin; D7 and D9 (bottom) pin 1 = cathode "
-          "is the pad nearer the left edge (X = 0), where J4-J7 are")
+          "; ".join(bad) or "pin 1 of every part at its pad; SMD centre = origin; D7 and D9 (bottom): pad 1 is the "
+          "cathode by net (D7 SSR_LED_K, D9 AGND; anodes -15VA) and lies between the jacks (X <= "
+          f"{jacks_x:.2f} mm) and the part centre, i.e. toward the jack edge")
 
     # 8 -----------------------------------------------------------------------------------
     odb_path = os.path.join(UP, "stage1_iv_odb.tgz")
@@ -340,16 +367,15 @@ def main(argv) -> int:
           f"{len(crows) - 1 - len(subs) - len(dns)} fitted rows{'; not No: ' + str(len(subs)) if subs else ''}")
 
     # 15 ----------------------------------------------------------------------------------
-    cz = os.path.join(UP, "pcbway_centroid.zip")
-    ok15 = os.path.exists(cz) and sorted(zipfile.ZipFile(cz).namelist()) == ["pcbway_centroid_bottom.csv",
-                                                                            "pcbway_centroid_top.csv"] and all(
-        zipfile.ZipFile(cz).read(n) == open(os.path.join(UP, n), "rb").read() for n in zipfile.ZipFile(cz).namelist())
-    check(15, "Centroid zip (for a one-file upload slot) = the two side files", ok15,
-          "upload/pcbway_centroid.zip holds pcbway_centroid_top.csv and pcbway_centroid_bottom.csv unchanged" if ok15
-          else "missing or different: run build_all.sh")
+    import re
+    import order_texts as T
+    texts = [T.NOTES_SUBTITLE, T.ASSEMBLY_DETAIL, T.PCB_REQUEST] + [m["text"] for m in T.MESSAGES]
+    named = sorted({n for t in texts for n in re.findall(r"[\w.-]+\.(?:xlsx|csv|pdf|zip|tgz)\b", t)})
+    missing = [n for n in named if not os.path.exists(os.path.join(UP, n))]
+    check(15, "Every upload file named in the texts sent to PCBWay exists", not missing and bool(named),
+          f"missing: {missing}" if missing else f"{', '.join(named)}")
 
     # 16 ----------------------------------------------------------------------------------
-    import order_texts as T
     guide = open(os.path.join(ROOT, "order_configuration.md"), encoding="utf-8").read()
     msgs = open(os.path.join(ROOT, "pcbway_support_messages.md"), encoding="utf-8").read()
     miss = [name for name in ("PCB_REQUEST", "SENSITIVE", "ASSEMBLY_DETAIL")

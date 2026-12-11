@@ -15,16 +15,17 @@ Outputs:
         *Package/Footprint , Type, Your Instructions / Notes
         + two reference columns (a supplier where the part was found, and its link).
         One row per manufacturer part number; *Qty is per board. Type is SMD, thru-hole or DNS.
-  centroid/pcbway_centroid_top.csv, centroid/pcbway_centroid_bottom.csv
-        One file per side (PCBWay: a combined top/bottom file "cause[s] confusion"), in the column layout of
-        PCBWay's sample centroid:
+  centroid/pcbway_centroid.csv
+        ONE file for both sides (the owner's choice; the Layer column says Top or Bottom; top rows first, then
+        bottom rows), in the column layout of PCBWay's sample centroid:
         Designator, Footprint, Mid X, Mid Y, Ref X, Ref Y, Pad X, Pad Y, Layer, Rotation, Comment, Type
         Millimetres, origin at the LOWER-LEFT corner of the board outline, Y up (PCBWay's KiCad guide puts the
         place-file origin there). Both sides viewed from the TOP: bottom-side X is not mirrored.
           Mid  = centre of the part's pads (for every SMD part this is also KiCad's origin)
           Ref  = KiCad footprint origin (pin 1 for the through-hole parts)
-          Pad  = position of pin 1 (pad "1", or "A1" for J3). Pin 1 is the CATHODE of every diode and the
-                 + terminal of every polarised capacitor.
+          Pad  = position of pin 1 (pad "1", or "A1" for J3). Pin 1 is the CATHODE of D1-D4, D7, D8, D9 and
+                 LED1 and the + terminal of every polarised capacitor; D5 is bidirectional; D6 (BAT54S) pin 1
+                 is the anode of its first diode (SOT-23 pin-1 position).
           Rotation = KiCad orientation in degrees, counter-clockwise positive, as KiCad's own position file and
                      PCBWay's KiCad plugin write it, for both sides.
         Every fitted part, SMD and through-hole (PCBWay: THT rows may be left out, but the designator sets of
@@ -193,12 +194,17 @@ def write_xlsx(path: str, rows, cnt: dict):
          "part; ask by e-mail first.", False),
         ("Reference supplier / link: where the part was found when the BOM was made (LCSC numbers are exact "
          "listings). Any authorised source is fine.", False),
-        ("Centroid: pcbway_centroid_top.csv and pcbway_centroid_bottom.csv. Millimetres, origin at the lower-left "
-         "corner of the board outline, Y up, both sides viewed from the top (bottom X not mirrored), rotation as KiCad "
-         "writes it. Pad X / Pad Y give the position of pin 1: the cathode of every diode, the + of every polarised "
-         "capacitor.", False),
-        ("Substitutes column: No on every line. The Notes column names the only acceptable alternatives (same "
-         "device in other packaging, or the design's own original part).", False),
+        ("Centroid: pcbway_centroid.csv, one file for both sides (Layer column: Top or Bottom). Millimetres, origin at "
+         "the lower-left corner of the board outline (Gerber point X 69.25 / Y -95.00 mm), Y up, both sides viewed "
+         "from the top (bottom X not mirrored), rotation as KiCad writes it. Pad X / Pad Y give the position of pin 1 "
+         "(pad 1): the cathode of D1-D4, D7, D8, D9 and LED1, the + terminal of C1, C2, C5-C8, C17, C18 and C29. "
+         "D5 is bidirectional; D6 (BAT54S) pin 1 is the SOT-23 pin-1 position.", False),
+        ("Substitutes column: No on every line. The only alternatives named in the Notes column are the same "
+         "device in other packaging (reel size, tube, packaging code). Nothing else without my written approval.",
+         False),
+        ("Manufacturer column is binding: a part sold under the same number by another maker is not acceptable.",
+         False),
+        ("Part numbers and values: this BOM governs. The assembly drawings show reference designators only.", False),
         ("Assembly drawings and special instructions: stage1_iv_pcbway_assembly_notes.pdf.", False),
     ]
     for text, bold in notes:
@@ -219,15 +225,13 @@ def build() -> dict:
     rows = bom_rows()
     cpl = centroid_rows(board)
     cnt = counts(board)
-    def cpl_csv(side):
-        return to_csv(CPL_HEADER, [
-            [r["ref"], r["footprint"], mm(r["mid"][0]), mm(r["mid"][1]), mm(r["origin"][0]), mm(r["origin"][1]),
-             mm(r["pad1"][0]), mm(r["pad1"][1]), r["layer"], fmt(r["rot"], 2), r["comment"], r["type"]]
-            for r in cpl if r["layer"] == side])
+    ordered = [r for r in cpl if r["layer"] == "Top"] + [r for r in cpl if r["layer"] == "Bottom"]
     files = {
         "bom/pcbway_bom.csv": to_csv(BOM_HEADER, rows),
-        "centroid/pcbway_centroid_top.csv": cpl_csv("Top"),
-        "centroid/pcbway_centroid_bottom.csv": cpl_csv("Bottom"),
+        "centroid/pcbway_centroid.csv": to_csv(CPL_HEADER, [
+            [r["ref"], r["footprint"], mm(r["mid"][0]), mm(r["mid"][1]), mm(r["origin"][0]), mm(r["origin"][1]),
+             mm(r["pad1"][0]), mm(r["pad1"][1]), r["layer"], fmt(r["rot"], 2), r["comment"], r["type"]]
+            for r in ordered]),
         "bom/assembly_counts.json": json.dumps(cnt, indent=1) + "\n",
     }
     return dict(files=files, rows=rows, counts=cnt)
@@ -251,12 +255,11 @@ def main(argv) -> int:
         print("PCBWay BOM/centroid are current" if not stale else f"STALE: {stale}")
         return 1 if stale else 0
     write_xlsx(os.path.join(ROOT, "upload", "pcbway_bom.xlsx"), out["rows"], out["counts"])
-    for rel in ("bom/pcbway_bom.csv", "centroid/pcbway_centroid_top.csv", "centroid/pcbway_centroid_bottom.csv"):
+    for rel in ("bom/pcbway_bom.csv", "centroid/pcbway_centroid.csv"):
         dst = os.path.join(ROOT, "upload", os.path.basename(rel))
         with open(dst, "w", encoding="utf-8", newline="") as f:
             f.write(files[rel])
-    print("wrote upload/pcbway_bom.xlsx, upload/pcbway_bom.csv, upload/pcbway_centroid_top.csv, "
-          "upload/pcbway_centroid_bottom.csv")
+    print("wrote upload/pcbway_bom.xlsx, upload/pcbway_bom.csv, upload/pcbway_centroid.csv")
     print(json.dumps(out["counts"], indent=1))
     return 0
 

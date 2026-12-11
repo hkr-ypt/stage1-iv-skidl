@@ -15,7 +15,7 @@ R14 stays empty by design.
 | You want to | Open |
 |---|---|
 | Fill in PCBWay's quote page, field by field | [`order_configuration.md`](order_configuration.md) |
-| Upload | [`upload/`](upload/): `pcbway_bom.xlsx`, `pcbway_centroid_top.csv`, `pcbway_centroid_bottom.csv` (or `pcbway_centroid.zip`), `stage1_iv_pcbway_assembly_notes.pdf`, `stage1_iv_gerbers.zip` (already uploaded), `stage1_iv_odb.tgz` (only for Flying Probe Testing). All together: `stage1_iv_pcbway_upload.zip` |
+| Upload | [`upload/`](upload/): `pcbway_bom.xlsx`, `pcbway_centroid.csv` (one file, both sides), `stage1_iv_pcbway_assembly_notes.pdf`, `stage1_iv_gerbers.zip` (already uploaded), `stage1_iv_odb.tgz` (only for Flying Probe Testing). All together: `stage1_iv_pcbway_upload.zip` |
 | See the parts and quantities | [`parts/parts_to_order.xlsx`](parts/parts_to_order.xlsx) (set the number of boards; PCBWay buys everything, so the "You buy" sheet lists only tools and supplies) |
 | Write to PCBWay | [`pcbway_support_messages.md`](pcbway_support_messages.md) |
 | Receive, clean and prepare the boards | [`cleaning_and_setup/receipt_cleaning_and_setup.md`](cleaning_and_setup/receipt_cleaning_and_setup.md) |
@@ -29,7 +29,7 @@ R14 stays empty by design.
 | Path | What it is | Made by |
 |---|---|---|
 | `upload/pcbway_bom.xlsx`, `bom/pcbway_bom.csv` | BOM in PCBWay's template (Item #, *Designator, *Qty, Manufacturer, *Mfg Part #, Description / Value, *Package/Footprint, Type, Your Instructions / Notes) plus Substitutes (No) and a reference supplier with link. 65 part numbers + R14 as DNS | `scripts/gen_pcbway_files.py` from `scripts/pcbway_parts.py` and the JLCPCB sourcing table |
-| `upload/pcbway_centroid_top.csv`, `..._bottom.csv` | Placement, one file per side, in the column layout of PCBWay's sample: mm, origin at the board's lower-left corner, both sides viewed from the top, KiCad rotation, pin-1 position | the same |
+| `upload/pcbway_centroid.csv` (= `centroid/pcbway_centroid.csv`) | Placement of all 123 fitted parts in one file (top rows first, then bottom; Layer column), in the column layout of PCBWay's sample: mm, origin at the board's lower-left corner, Y up, both sides viewed from the top, KiCad rotation, pin-1 position | the same |
 | `bom/assembly_counts.json` | The numbers for the quote page's "Other Parameters" | the same |
 | `upload/stage1_iv_pcbway_assembly_notes.pdf` | Instructions for PCBWay's engineers: order of work, parts that need care, R10/R30 and jack drawings, assembly drawings top and bottom | `scripts/write_pcbway_docs.py` from `scripts/order_texts.py` |
 | `upload/stage1_iv_gerbers.zip` | Gerbers and drill files: the JLCPCB package's file, byte-identical | `../jlcpcb/scripts/export_fab.sh` |
@@ -40,7 +40,8 @@ R14 stays empty by design.
 | `pcbway_support_messages.md` | Messages to PCBWay, ready to paste | `scripts/write_pcbway_docs.py` |
 | `parts/parts_to_order.xlsx`, `.csv` | Parts per board and per order (formulas), tools and supplies, checklist | `scripts/build_parts_workbook.py` |
 | `scripts/order_texts.py` | Every text for PCBWay's boxes and messages, with its limit | edited by hand |
-| `scripts/check_pcbway.py` | Fifteen checks of the upload set against the board | |
+| `scripts/make_overview.py` | `images/overview_pcbway.png`: the through-hole groups for the notes PDF | |
+| `scripts/check_pcbway.py` | Checks 0-16 of the upload set against the board and the texts | |
 
 ## Rebuilding
 
@@ -59,8 +60,8 @@ checks alone.
 
 `order_configuration.md` §15 has the full table. In short: PCBWay fits the
 twelve positions you would have fitted; the BOM is by manufacturer part
-number in PCBWay's template; the placement file is split by side and
-measured from the board corner; the cleaning is done by PCBWay with
+number in PCBWay's template; the placement file is one file for both
+sides, measured from the board corner; the cleaning is done by PCBWay with
 alcohol before the non-washable parts go on (or those parts come loose);
 the U6/U7 hole leakage check on receipt is no longer possible and is
 replaced by inspection and the bring-up gain checks.
