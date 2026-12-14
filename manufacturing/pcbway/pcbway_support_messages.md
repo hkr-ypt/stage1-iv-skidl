@@ -101,14 +101,18 @@ for order <number>, could you send photographs of one finished board before ship
 
 ## 6. Reply to the component quotation
 
-Reply to the quotation e-mail. Attach `quote_reply/T-2Y4W1214178A-1units-pcbway_bom-customer-reply.xls` (PCBWay's file with the answers in its Customer Reply column, written by `scripts/make_quote_reply.py`) and `upload/stage1_iv_pcbway_assembly_notes.pdf` (revision 2). Sending it approves the Y1 replacement (ECS-76.8-18-5PXEN-TR, or JSCJ CJ03-076802020B20 as second choice), a new substitution, and accepts higher prices for U3, U4, U5 and U8: see `quote_reply/README.md` §2. The quotation is for 1 assembled board; for more, add before "Thank you": "Please quote <N> assembled boards."
+Reply to the quotation e-mail and attach exactly two files: (A) `quote_reply/T-2Y4W1214178A-1units-pcbway_bom-customer-reply.xls`, PCBWay's own .xls with the answers in its Customer Reply column (written by `scripts/make_quote_reply.py`), and (B) `upload/stage1_iv_pcbway_assembly_notes.pdf` (revision 2). Do not attach `pcbway_bom.xlsx` or anything else. Sending it approves the Y1 replacement (ECS-76.8-18-5PXEN-TR, or JSCJ CJ03-076802020B20 as second choice), a new substitution, and accepts higher prices for U3, U4, U5 and U8: see `quote_reply/README.md` §2. The quotation is for 1 assembled board; for more, add before "Thank you": "Please quote <N> assembled boards."
 
 ```
 Subject: Re: quotation T-2Y4W1214178A - answers in the BOM
 
 Hello,
 
-thank you for the quotation T-2Y4W1214178A. My answers are in the "Customer Reply" column of the attached file (T-2Y4W1214178A-1units-pcbway_bom-customer-reply.xls); the cells are marked green. In short:
+thank you for the quotation T-2Y4W1214178A. I attach two files:
+A. T-2Y4W1214178A-1units-pcbway_bom-customer-reply.xls: your quotation file, with my answers in the "Customer Reply" column (green cells).
+B. stage1_iv_pcbway_assembly_notes.pdf, revision 2: it replaces the assembly notes PDF I uploaded with the order.
+
+My answers to your quotation, in short:
 
 1. Y1 (out of stock): please buy ECS Inc. ECS-76.8-18-5PXEN-TR instead (Digi-Key XC1688CT-ND, in stock). Only if you cannot get it: JSCJ CJ03-076802020B20 (LCSC C2875268). I approve only these two part numbers, and only for Y1. Please do not use any other crystal without asking me, even one with the same frequency and package.
 2. R14: confirmed, DNS (do not buy, do not place; its pads stay bare).
@@ -118,13 +122,13 @@ thank you for the quotation T-2Y4W1214178A. My answers are in the "Customer Repl
 6. U2, U3, U4, U5, U8 (TI): these are the precision parts of the instrument. My BOM gave LCSC as the reference supplier for them; I withdraw that. Please do not buy these five from LCSC or from brokers: buy them only from TI.com, Digi-Key, Mouser or Arrow, and write the supplier in the "PCBWay Update" column. Your prices for U3, U4, U5 and U8 are below Digi-Key's (for U4 and U8 also below TI.com's own price), so I expect them to go up, and I accept that. If you cannot buy one of them from an authorised channel, please tell me before buying it (I may send that part to you).
 7. C1, C7, C49, R9, R38: priced at 5-8 times Digi-Key's single-piece price; please check.
 
-I noted that you do not ship parts loose and do not return unused parts. Because of that, three of my assembly instructions change. The attached stage1_iv_pcbway_assembly_notes.pdf (revision 2) replaces the notes PDF I uploaded with the order. Please also replace the whole "Detailed information of assembly" text of the order with the text below (it is also printed at the end of section 6 of the PDF). If you cannot change that text on the order, please attach this e-mail to the order and tell me if I need to do anything. Where the order texts or the BOM notes differ, this e-mail, the Customer Reply column of the attached file and the PDF revision 2 apply.
+I noted that you do not ship parts loose and do not return unused parts. Because of that, three of my assembly instructions change. They are already changed in file B (the PDF, revision 2). Please also replace the whole "Detailed information of assembly" text of the order with the text below (it is also printed at the end of section 6 of file B). If you cannot change that text on the order, please attach this e-mail to the order and tell me if I need to do anything. Where the order texts or the BOM notes differ, this e-mail, the Customer Reply column of file A and file B apply.
 
 New "Detailed information of assembly" text:
 See stage1_iv_pcbway_assembly_notes.pdf. Lead-free. 1) R14 DNS: no paste/solder/flux. 2) Reflow bottom first. 3) THT by hand, not wave: U5,J2,J3,U6,U7,R10,R30; R10 flat 1 mm above board, R30 3 mm above, leaning away from U12. 4) Clean by alcohol brushing (IPA), no ultrasonic, dry 60-70 C. 5) Then hand-solder F1,F2,SW1,J1, no wash. 6) J4-J7 last: no solder, 2 M6x0.75 nuts below, no washer, max 0.6 Nm (no torque tool: finger-tight). If 4-5 is not possible: fit all parts, no cleaning or washing at all. 7) C6,C18 + on GND is correct. 8) No substitutes. 9) Rails, if added: remove.
 
 What changed:
-- If you cannot do steps 5 and 6 of the attached PDF exactly as written (alcohol brushing with isopropyl alcohol only, no ultrasonic, no water, dry at 60-70 C; then F1, F2, SW1 and J1 by hand with rosin-core wire, no washing), please fit all parts and do not clean or wash the board at all, not even locally around U6, U7 and U5. The BOM notes' flux-removal requests apply only if you clean. R14 stays DNS. I will clean the board myself. This replaces my old instruction "do not fit F1, F2, SW1, J1, J4-J7, ship loose".
+- If you cannot do steps 5 and 6 of file B exactly as written (alcohol brushing with isopropyl alcohol only, no ultrasonic, no water, dry at 60-70 C; then F1, F2, SW1 and J1 by hand with rosin-core wire, no washing), please fit all parts and do not clean or wash the board at all, not even locally around U6, U7 and U5. The BOM notes' flux-removal requests apply only if you clean. R14 stays DNS. I will clean the board myself. This replaces my old instruction "do not fit F1, F2, SW1, J1, J4-J7, ship loose".
 - The old item 9 "Return unused parts" is deleted; "Rails" is now item 9.
 - J4-J7 (item 6): if you have no torque tool that can be set to 0.6 Nm or less, turn nut and lock nut by hand only, with no wrench or pliers; I will tighten them. This replaces "then an AF 8 wrench" in the BOM note.
 
