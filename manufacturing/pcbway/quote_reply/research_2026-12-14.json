@@ -46,7 +46,7 @@
      }
     ],
     "datasheet_url": "https://ecsxtal.com/store/pdf/csm-7x.pdf",
-    "concerns": "Best overall match: CL 18 pF (inside preferred 12-18 pF), ESR 60 ohm, -40..+85 C, +/-30/+/-50 ppm (same stability class as approved part, tolerance +/-30 vs +/-20). Not stocked at LCSC (no LCSC listing found). Mouser/Farnell/Arrow pages could not be read (503), so stock there is unverified. Note the MPN frequency code '76.8' = 7.68 MHz per ECS frequency-abbreviation scheme (Digi-Key frequency field 7.68 MHz). Digi-Key manufacturer lead time 17 weeks if stock drains."
+    "concerns": "Best overall match: CL 18 pF (inside preferred 12-18 pF), ESR 60 ohm, -40..+85 C, +/-30, +/-50 ppm (same stability class as approved part, tolerance +/-30 vs +/-20). Not stocked at LCSC (no LCSC listing found). Mouser/Farnell/Arrow pages could not be read (503), so stock there is unverified. Note the MPN frequency code '76.8' = 7.68 MHz per ECS frequency-abbreviation scheme (Digi-Key frequency field 7.68 MHz). Digi-Key manufacturer lead time 17 weeks if stock drains."
    },
    {
     "mpn": "ABLS-7.680MHZ-R60-D4-T",
@@ -74,7 +74,7 @@
      }
     ],
     "datasheet_url": "https://abracon.com/Resonators/ABLS.pdf",
-    "concerns": "Electrically as good as candidate 1 (18 pF, 60 ohm, -40..85 C). Only one authorised source seen (Digi-Key, 1,000 pcs, manufacturer lead time 25 weeks); costs more than the ECS part. Not at LCSC (LCSC only lists the 100-ohm ABLS-7.680MHZ-D-4-Y-T, 0 stock). Digi-Key product detail URL was a 404 at /detail/abracon-llc/ABLS-7-680MHZ-R60-D4-T/ without the ID; data was read from the keyword-search page, which rendered the product."
+    "concerns": "Electrically as good as candidate 1 (18 pF, 60 ohm, -40..85 C). Only one authorised source seen (Digi-Key, 1,000 pcs, manufacturer lead time 25 weeks); costs more than the ECS part. Not at LCSC (LCSC only lists the 100-ohm ABLS-7.680MHZ-D-4-Y-T, 0 stock). Digi-Key product detail URL was a 404 at digikey.com/en/products/detail/abracon-llc/ABLS-7-680MHZ-R60-D4-T/ without the ID; data was read from the keyword-search page, which rendered the product."
    },
    {
     "mpn": "QT49S-7.680MAHJ-T",
@@ -371,7 +371,7 @@
      }
     ],
     "datasheet_url": "https://abracon.com/Resonators/ABLS.pdf",
-    "concerns": "Electrically equal to the ECS part (18 pF, 60 ohm, +/-30/+/-50, -40..+85) and from the same maker and series as Y2. Stock is a single DigiKey lot of 1,000, with a 25-week manufacturer lead time and no second source seen. Do NOT confuse it with ABLS-7.680MHZ-D-4-Y-T, which is the standard 100 ohm ESR version."
+    "concerns": "Electrically equal to the ECS part (18 pF, 60 ohm, +/-30, +/-50, -40..+85) and from the same maker and series as Y2. Stock is a single DigiKey lot of 1,000, with a 25-week manufacturer lead time and no second source seen. Do NOT confuse it with ABLS-7.680MHZ-D-4-Y-T, which is the standard 100 ohm ESR version."
    },
    {
     "mpn": "QT49S-7.680MAHJ-T",
@@ -1725,7 +1725,7 @@
     ]
    }
   ],
-  "could_not_check": "Mouser, Arrow and Newark/Farnell's own sites returned HTTP 503 or access-denied pages to WebFetch and curl. I did not try to get around those blocks, so no Mouser or Arrow price or stock is reported, and Newark figures come only from findchips. Findchips' static HTML showed Newark prices in CAD only, with no USD. That same static page leaves out the DigiKey, Mouser and Arrow rows (it shows 'Authorized (0)'), so DigiKey was read directly from digikey.com (WebFetch summaries of the search pages, which open the product page) and TI from ti.com. TI.com prices are from the price tables in the part-details page HTML. TI stock is from TI's store inventory endpoint (https://www.ti.com/storeservices/cart/opninventory?opn=...). For REF5025AIDGKT and TMUX1101DBVR the page's own schema.org data and static text say 'Out of stock' while the endpoint returned 54 and 183,928, so live cart availability is not confirmed. The REF5025 part page lives at /product/REF50/part-details/REF5025AIDGKT; /product/REF5025/part-details/... returns 404. TI-authorised status comes from ti.com/distributors (https://www.ti.com/en-us/support/faqs/purchasing-online/authorized-distributors). That list names TI.com, Arrow (outside Japan), DigiKey, Mouser, Macnica and TED, so Newark, TME, Maritex, LCSC and Win Source are not TI-authorised. For the non-TI makers (Toshiba, Nichicon, Rubycon, Vishay, Bel Fuse, GCT, Kyocera AVX, Murata) I did not check the makers' own distributor lists. Authorised status there rests on DigiKey's general statement (https://www.digikey.com/en/help/authorized-distributor) and on findchips' 'Authorized Distributor' labels; LCSC is marked unknown. The LCSC C-numbers come from the project's existing BOM; each LCSC page was fetched live and shows the same manufacturer part number. Out of scope and not checked: C1 TAJB106K025RNJ, quoted at $4.101 in the same PCBWay file."
+  "could_not_check": "Mouser, Arrow and Newark/Farnell's own sites returned HTTP 503 or access-denied pages to WebFetch and curl. I did not try to get around those blocks, so no Mouser or Arrow price or stock is reported, and Newark figures come only from findchips. Findchips' static HTML showed Newark prices in CAD only, with no USD. That same static page leaves out the DigiKey, Mouser and Arrow rows (it shows 'Authorized (0)'), so DigiKey was read directly from digikey.com (WebFetch summaries of the search pages, which open the product page) and TI from ti.com. TI.com prices are from the price tables in the part-details page HTML. TI stock is from TI's store inventory endpoint (https://www.ti.com/storeservices/cart/opninventory?opn=...). For REF5025AIDGKT and TMUX1101DBVR the page's own schema.org data and static text say 'Out of stock' while the endpoint returned 54 and 183,928, so live cart availability is not confirmed. The REF5025 part page lives at ti.com/product/REF50/part-details/REF5025AIDGKT; ti.com/product/REF5025/part-details/... returns 404. TI-authorised status comes from ti.com/distributors (https://www.ti.com/en-us/support/faqs/purchasing-online/authorized-distributors). That list names TI.com, Arrow (outside Japan), DigiKey, Mouser, Macnica and TED, so Newark, TME, Maritex, LCSC and Win Source are not TI-authorised. For the non-TI makers (Toshiba, Nichicon, Rubycon, Vishay, Bel Fuse, GCT, Kyocera AVX, Murata) I did not check the makers' own distributor lists. Authorised status there rests on DigiKey's general statement (https://www.digikey.com/en/help/authorized-distributor) and on findchips' 'Authorized Distributor' labels; LCSC is marked unknown. The LCSC C-numbers come from the project's existing BOM; each LCSC page was fetched live and shows the same manufacturer part number. Out of scope and not checked: C1 TAJB106K025RNJ, quoted at $4.101 in the same PCBWay file."
  },
  "price_verify": {
   "checks": [
