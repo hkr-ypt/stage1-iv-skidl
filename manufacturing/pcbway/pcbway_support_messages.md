@@ -11,6 +11,7 @@ Where to send: PCBWay's online chat or **service@pcbway.com**, or the message th
 | 3 | When PCBWay sends an engineering question (EQ) | Answer, and keep everything else unchanged | As needed |
 | 4 | If PCBWay reports a part it cannot buy | No substitution without approval | As needed |
 | 5 | Optional, before shipping | Check the four things most likely to go wrong | Optional |
+| 6 | Reply to the component quotation T-2Y4W1214178A (received 2026-12-14) | Y1 replacement, R14 and R30 confirmations, price and sourcing questions, and the two instruction changes forced by PCBWay's policies (no loose parts, no returned parts) | Send now, as a reply to PCBWay's e-mail |
 
 ## 1. Before ordering: process questions
 
@@ -97,3 +98,35 @@ Hello,
 for order <number>, could you send photographs of one finished board before shipping: both sides, and close-ups of R10 and R30 (mounting height), J4-J7 (mounting) and D7/D9 on the bottom side (orientation)? Thank you,
 <name>
 ```
+
+## 6. Reply to the component quotation
+
+Reply to the quotation e-mail. Attach `quote_reply/T-2Y4W1214178A-1units-pcbway_bom-customer-reply.xls` (PCBWay's file with the answers in its Customer Reply column, written by `scripts/make_quote_reply.py`) and `upload/stage1_iv_pcbway_assembly_notes.pdf` (revision 2). Sending it approves the Y1 replacement (ECS-76.8-18-5PXEN-TR, or JSCJ CJ03-076802020B20 as second choice): a new substitution, see `quote_reply/README.md`.
+
+```
+Subject: Re: quotation T-2Y4W1214178A - answers in the BOM
+
+Hello,
+
+thank you for the quotation T-2Y4W1214178A. My answers are in the "Customer Reply" column of the attached file (T-2Y4W1214178A-1units-pcbway_bom-customer-reply.xls); the cells are marked green. In short:
+
+1. Y1 (out of stock): please use ECS Inc. ECS-76.8-18-5PXEN-TR instead (Digi-Key XC1688CT-ND, in stock); if you cannot get it, JSCJ CJ03-076802020B20 (LCSC C2875268). Both are 7.68 MHz quartz crystals in the same HC-49/US SMD footprint. I approve these two for Y1 only.
+2. R14: confirmed, DNS (do not buy, do not place; its pads stay bare).
+3. R30: PR02000201000FR500 is correct (the same resistor on a reel).
+4. J4-J7 (Hirschmann 930147000): please re-check the price. USD 27.63 each is about 25 times TME's price (USD 1.09, in stock). Please also confirm that each socket comes with its two M6 x 0.75 nuts.
+5. U6, U7 (INA128P): please buy from a TI-authorised distributor; Digi-Key has it at USD 22.35 (your price USD 47.82).
+6. U3, U4, U5, U8: these are the precision parts of the instrument, and your prices are below TI's own and its authorised distributors' prices. Please buy them only from TI-authorised channels (TI.com, Digi-Key, Mouser, Arrow) and update the prices; I accept the higher cost.
+7. C1, C7, C49, R9, R38: priced at 5-8 times Digi-Key's single-piece price; please check.
+
+I noted that you do not ship parts loose and do not return unused parts. Two of my assembly instructions change because of that, and one is added. The attached stage1_iv_pcbway_assembly_notes.pdf (revision 2) replaces the first one; please apply the same changes to the "Detailed information of assembly" text of the order:
+- If you cannot clean with isopropyl alcohol (no ultrasonic, no water) before soldering F1, F2, SW1, J1 and fitting J4-J7, please fit all parts and do not clean or wash the board at all; I will clean it myself. This replaces "ship loose".
+- "Return unused parts" is withdrawn.
+- J4-J7: if you have no torque tool for 0.6 Nm, tighten nut and lock nut finger-tight only; I will tighten them.
+
+Before production, please tell me whether you will clean as asked (alcohol brushing, no ultrasonic, then F1, F2, SW1, J1 by hand, then J4-J7) or use the alternative (all parts fitted, no cleaning).
+
+Thank you,
+<name>
+```
+
+Reading the answer: PCBWay updates the prices in its "PCBWay Update" column. Check that U3, U4, U5, U8 and U6/U7 now carry authorised-channel prices, that Y1 shows one of the two approved part numbers, and which cleaning variant (W or N) PCBWay confirms.

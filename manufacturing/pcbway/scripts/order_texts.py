@@ -266,9 +266,86 @@ QUOTE_RECEIVED_FILE = "T-2Y4W1214178A_bom_quotation_received_2026-12-14.xls"
 QUOTE_REPLY_FILE = "T-2Y4W1214178A-1units-pcbway_bom-customer-reply.xls"
 
 QUOTE_REPLIES = {
+    "Y1": "Please buy ECS Inc. ECS-76.8-18-5PXEN-TR instead; I approve this replacement for Y1 only. 7.68 MHz "
+          "fundamental quartz crystal, HC-49/US SMD (same footprint), load capacitance 18 pF, ESR 60 Ohm max, "
+          "+/-30 ppm, +/-50 ppm, -40 to +85 C. Digi-Key XC1688CT-ND: 10,787 in stock, USD 0.45 each (cut tape, "
+          "checked 2026-12-14). If you cannot get it, JSCJ CJ03-076802020B20 (LCSC C2875268; 20 pF, 70 Ohm max) is "
+          "also acceptable. No other part without asking me. Same handling as Y2: quartz crystal, no ultrasonic "
+          "cleaning. C26/C27 stay as they are.",
     "R14": "Confirmed: R14 is DNS. Do not buy it and do not place it. Its two pads (bottom side, next to U7) must "
            "stay bare: no solder paste (the paste Gerber has no aperture there), no solder, no flux.",
     "R30": "Correct. PR02000201000FR500 is the same Vishay PR02 resistor (100 Ohm, 1 %, 2 W) on a reel; only the "
            "packaging code differs from PR02000201000FA100. Approved. Mounting notes unchanged (3 mm above the "
            "board, leaning away from U12).",
+    "J4,J5,J6,J7": "Please re-check this price. 930147000 is the Hirschmann BU 10 socket (bare brass, not the gold "
+                   "BU 10 Au, 930147700). TME sells 930147000 at USD 1.09 each (1,465 in stock) and Digi-Key lists "
+                   "930147000-ND (Altech) at USD 2.08 for 200 (factory stock; checked 2026-12-14); USD 27.63 each "
+                   "looks like another product or a pack price. Please also confirm that each socket comes with its two M6 x 0.75 nuts; "
+                   "if not, ask me before fitting.",
+    "U6,U7": "Please buy from a TI-authorised distributor: Digi-Key INA128P-ND lists INA128P at USD 22.35 each, "
+             "592 in stock (checked 2026-12-14); TI.com, Mouser and Arrow are also authorised. Your USD 47.82 is "
+             "about twice that. INA128P exactly (not INA128PA); INA128PG4 and INA128P.A are the same part.",
+    "U8": "Precision part: please buy it only from a TI-authorised source (TI.com, Digi-Key, Mouser, Arrow) and "
+          "update the price; I accept the higher cost. Your USD 4.96 is far below TI's own price (TI.com USD 19.09 "
+          "for 1-99 pieces; Digi-Key 296-25898-1-ND USD 24.68, 4,217 in stock; checked 2026-12-14), which points "
+          "to a non-authorised source, and ADS1256 is often counterfeited.",
+    "U4": "Precision part: please buy it only from a TI-authorised source (TI.com, Digi-Key, Mouser, Arrow) and "
+          "update the price. Your USD 3.30 is below TI's own price (TI.com USD 8.37 for 1-99 pieces; Digi-Key "
+          "296-46082-1-ND USD 10.59, 6,431 in stock; checked 2026-12-14). DAC8552IDGKT is the same part.",
+    "U3": "Precision part: please buy it only from a TI-authorised source (TI.com, Digi-Key, Mouser, Arrow) and "
+          "update the price. Your USD 6.42 is below the authorised price (Digi-Key 296-39113-1-ND USD 11.56 cut "
+          "tape, 6,580 in stock; checked 2026-12-14). OPA2277U (tube) is the same part; not OPA2277UA.",
+    "U5": "Please buy it only from a TI-authorised source (TI.com, Digi-Key, Mouser, Arrow) and update the price. "
+          "Your USD 10.24 is below the authorised price (Digi-Key OPA547T-ND USD 17.09, 1,716 in stock; checked "
+          "2026-12-14).",
+    "C1": "Please check this price: Digi-Key 478-5257-1-ND sells TAJB106K025RNJ at USD 0.80 for 1 piece "
+          "(71,831 in stock, 2026-12-14); TME USD 0.74.",
+    "C7": "Please check this price: Digi-Key sells UWT1V101MCL1GS at USD 0.50 for 1 piece (696,512 in stock, "
+          "2026-12-14).",
+    "C49": "Please check this price: Digi-Key 490-1642-1-ND sells GRM2195C1H103JA01D at USD 0.20 for 1 piece "
+           "(214,680 in stock, 2026-12-14).",
+    "R9": "Please check this price: Digi-Key 541-10.0UCT-ND sells CRCW120610R0FKEAHP at USD 0.24 for 1 piece "
+          "(478,864 in stock, 2026-12-14).",
+    "R38": "Please check this price: Digi-Key 541-100TCT-ND sells CRCW0805100RFKEAHP at USD 0.19 for 1 piece "
+           "(42,818 in stock, 2026-12-14).",
 }
+
+MSG_QUOTE_REPLY = """Subject: Re: quotation T-2Y4W1214178A - answers in the BOM
+
+Hello,
+
+thank you for the quotation T-2Y4W1214178A. My answers are in the "Customer Reply" column of the attached file (T-2Y4W1214178A-1units-pcbway_bom-customer-reply.xls); the cells are marked green. In short:
+
+1. Y1 (out of stock): please use ECS Inc. ECS-76.8-18-5PXEN-TR instead (Digi-Key XC1688CT-ND, in stock); if you cannot get it, JSCJ CJ03-076802020B20 (LCSC C2875268). Both are 7.68 MHz quartz crystals in the same HC-49/US SMD footprint. I approve these two for Y1 only.
+2. R14: confirmed, DNS (do not buy, do not place; its pads stay bare).
+3. R30: PR02000201000FR500 is correct (the same resistor on a reel).
+4. J4-J7 (Hirschmann 930147000): please re-check the price. USD 27.63 each is about 25 times TME's price (USD 1.09, in stock). Please also confirm that each socket comes with its two M6 x 0.75 nuts.
+5. U6, U7 (INA128P): please buy from a TI-authorised distributor; Digi-Key has it at USD 22.35 (your price USD 47.82).
+6. U3, U4, U5, U8: these are the precision parts of the instrument, and your prices are below TI's own and its authorised distributors' prices. Please buy them only from TI-authorised channels (TI.com, Digi-Key, Mouser, Arrow) and update the prices; I accept the higher cost.
+7. C1, C7, C49, R9, R38: priced at 5-8 times Digi-Key's single-piece price; please check.
+
+I noted that you do not ship parts loose and do not return unused parts. Two of my assembly instructions change because of that, and one is added. The attached stage1_iv_pcbway_assembly_notes.pdf (revision 2) replaces the first one; please apply the same changes to the "Detailed information of assembly" text of the order:
+- If you cannot clean with isopropyl alcohol (no ultrasonic, no water) before soldering F1, F2, SW1, J1 and fitting J4-J7, please fit all parts and do not clean or wash the board at all; I will clean it myself. This replaces "ship loose".
+- "Return unused parts" is withdrawn.
+- J4-J7: if you have no torque tool for 0.6 Nm, tighten nut and lock nut finger-tight only; I will tighten them.
+
+Before production, please tell me whether you will clean as asked (alcohol brushing, no ultrasonic, then F1, F2, SW1, J1 by hand, then J4-J7) or use the alternative (all parts fitted, no cleaning).
+
+Thank you,
+<name>"""
+
+MESSAGES.append(dict(
+    n=6, when="Reply to the component quotation T-2Y4W1214178A (received 2026-12-14)",
+    title="Reply to the component quotation",
+    purpose="Y1 replacement, R14 and R30 confirmations, price and sourcing questions, and the two instruction "
+            "changes forced by PCBWay's policies (no loose parts, no returned parts)",
+    needed="Send now, as a reply to PCBWay's e-mail",
+    text=MSG_QUOTE_REPLY,
+    intro="Reply to the quotation e-mail. Attach `quote_reply/T-2Y4W1214178A-1units-pcbway_bom-customer-reply.xls` "
+          "(PCBWay's file with the answers in its Customer Reply column, written by `scripts/make_quote_reply.py`) "
+          "and `upload/stage1_iv_pcbway_assembly_notes.pdf` (revision 2). Sending it approves the Y1 replacement "
+          "(ECS-76.8-18-5PXEN-TR, or JSCJ CJ03-076802020B20 as second choice): a new substitution, see "
+          "`quote_reply/README.md`.",
+    after="Reading the answer: PCBWay updates the prices in its \"PCBWay Update\" column. Check that U3, U4, U5, U8 "
+          "and U6/U7 now carry authorised-channel prices, that Y1 shows one of the two approved part numbers, and "
+          "which cleaning variant (W or N) PCBWay confirms."))

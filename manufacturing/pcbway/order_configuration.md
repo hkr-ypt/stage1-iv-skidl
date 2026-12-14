@@ -477,3 +477,31 @@ there, `docs/bringup_checklist.md` §2.
 | Product number | JLCPCB adds none by default | Remove for USD 1.50 | §4 |
 | Edge rails | JLCPCB adds them for Standard PCBA | Likely by PCBWay's published rule (copper within 3.5 mm of the edge); PCBWay decides and quotes; removed before delivery | §11 |
 | Gerbers | | Unchanged | Same file |
+
+## 16. The component quotation of 2026-12-14 and your reply
+
+PCBWay's quotation **T-2Y4W1214178A** (1 assembled board, components USD
+326.78; assembly and PCB not yet priced) matches the uploaded BOM line for
+line. It asks three things and states two policies.
+
+| PCBWay | Your reply (message 6, answers in the file's Customer Reply column) |
+|---|---|
+| Y1 out of stock: recommend a substitute or supply it | Use **ECS-76.8-18-5PXEN-TR** (7.68 MHz, 18 pF, 60 Ω, HC-49/US SMD, Digi-Key stock); second choice **JSCJ CJ03-076802020B20** (LCSC). A new substitution: sending the reply approves it |
+| R14 DNS | Confirmed |
+| R30 bought as PR02000201000FR500 | Correct (reel code, already allowed) |
+| "We do not ship part loose" | The fallback becomes "fit all parts, no cleaning at all" (variant N, §9) |
+| "We will not return unused parts" | "Return unused parts" withdrawn |
+
+The reply also:
+- asks PCBWay to re-check the jack price: USD 27.63 each, about 25x the
+  distributor price;
+- asks it to buy INA128P from a TI-authorised distributor (quoted at 2.1x
+  Digi-Key);
+- asks it to buy U3, U4, U5 and U8 only from TI-authorised channels: they
+  are quoted *below* TI's own prices, which points to grey-market stock;
+- asks it to check five small passives.
+
+The review, the evidence and what to check in PCBWay's answer:
+[`quote_reply/README.md`](quote_reply/README.md). Attach
+`quote_reply/T-2Y4W1214178A-1units-pcbway_bom-customer-reply.xls` and
+`upload/stage1_iv_pcbway_assembly_notes.pdf` (revision 2).

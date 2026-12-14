@@ -386,6 +386,21 @@ def main(argv) -> int:
           "; ".join(miss) or "the three box texts (with their counts) in order_configuration.md; all "
           f"{len(T.MESSAGES)} messages in pcbway_support_messages.md")
 
+    # 17 ----------------------------------------------------------------------------------
+    import contextlib
+    try:
+        import make_quote_reply as Q
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            ok17 = Q.check()
+        detail17 = " ".join(buf.getvalue().split())
+    except ImportError as e:            # xlrd missing
+        ok17, detail17 = False, f"cannot read .xls ({e}); pip install xlrd"
+    except FileNotFoundError as e:
+        ok17, detail17 = False, f"reply file missing: {e}"
+    check(17, "Quotation reply file = PCBWay's quotation plus the Customer Reply answers of order_texts", ok17,
+          detail17.replace("PASS ", "", 1))
+
     fails = [r for r in results if r[2] != "PASS"]
     for n, name, st, detail in results:
         print(f"{n:2d} {st}  {name}: {detail}")

@@ -69,7 +69,18 @@ def build():
             c.value = text
             c.alignment = Alignment(wrap_text=True, vertical="top")
             c.fill = green
+        # LibreOffice writes columns O-Q as one width record; split it so that only P gets wider
+        o = ws.column_dimensions["O"]
+        if o.max and o.max > 15:
+            q_width, o.max = o.width, 15
+            ws.column_dimensions["Q"].width = q_width
         ws.column_dimensions["P"].width = 70
+        for des, text in T.QUOTE_REPLIES.items():   # grow a row only if the answer needs more lines than it has
+            r = rows[des]
+            need = 13.0 * (len(text) // 78 + 1) + 4
+            have = ws.row_dimensions[r].height or 15
+            if need > have:
+                ws.row_dimensions[r].height = need
         mid = os.path.join(work, "reply.xlsx")
         wb.save(mid)
         soffice(["--convert-to", "xls:MS Excel 97", "--outdir", work, mid], work)
