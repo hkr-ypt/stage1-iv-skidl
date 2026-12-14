@@ -62,6 +62,9 @@ CHECKLIST = [
     "Upload page: pcbway_bom.xlsx, pcbway_centroid.csv and the assembly-notes PDF (section 13)",
     "Check PCBWay's e-mailed component quotation line by line against the BOM: part numbers, no substitutes, "
     "bought quantities (no full reels or minimum-buy lots without asking)",
+    "Answer the component quotation: message 6 of pcbway_support_messages.md with "
+    "quote_reply/T-2Y4W1214178A-1units-pcbway_bom-customer-reply.xls and the notes PDF revision 2 "
+    "(quote_reply/README.md); check PCBWay's updated prices and suppliers before paying",
     "Answer every engineering question by e-mail (order_configuration.md section 13)",
     "Check PCBWay's sample photos (both sides) against the checklist in section 14 before confirming",
     "On arrival: cleaning_and_setup/receipt_cleaning_and_setup.md",

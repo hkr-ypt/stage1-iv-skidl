@@ -5,7 +5,8 @@ with **Turnkey** assembly of 1 to 5 of them (PCBWay's component quotation of
 2026-12-14 is for 1), built from the board of record
 (`stage1_iv.kicad_pcb`, unchanged) and the parts approved for the JLCPCB
 order (`../jlcpcb/`), including the three approved substitutions. Nothing
-has been ordered or sent to PCBWay.
+has been ordered or paid. The BOM was uploaded and PCBWay quoted it on
+2026-12-14; the reply (message 6) is not sent by this package.
 
 **PCBWay buys and fits all 123 parts**, including the twelve positions
 JLCPCB could not or would not fit (U6, U7, F1, F2, R10, R30, SW1, J1, J4-J7).
@@ -19,6 +20,7 @@ R14 stays empty by design.
 | Upload | [`upload/`](upload/): `pcbway_bom.xlsx`, `pcbway_centroid.csv` (one file, both sides), `stage1_iv_pcbway_assembly_notes.pdf`, `stage1_iv_gerbers.zip` (already uploaded), `stage1_iv_odb.tgz` (only for Flying Probe Testing). All together: `stage1_iv_pcbway_upload.zip` |
 | See the parts and quantities | [`parts/parts_to_order.xlsx`](parts/parts_to_order.xlsx) (set the number of boards; PCBWay buys everything, so the "You buy" sheet lists only tools and supplies) |
 | Write to PCBWay | [`pcbway_support_messages.md`](pcbway_support_messages.md) |
+| Answer PCBWay's component quotation T-2Y4W1214178A | [`quote_reply/README.md`](quote_reply/README.md) and message 6 of `pcbway_support_messages.md` |
 | Receive, clean and prepare the boards | [`cleaning_and_setup/receipt_cleaning_and_setup.md`](cleaning_and_setup/receipt_cleaning_and_setup.md) |
 | Why the cleaning is arranged as it is | [`cleaning_and_setup/cleaning_method_assessment.md`](cleaning_and_setup/cleaning_method_assessment.md) |
 | Board against PCBWay's limits; open points | [`reports/manufacturing_readiness.md`](reports/manufacturing_readiness.md), [`reports/unresolved_issues.md`](reports/unresolved_issues.md) |
@@ -42,7 +44,8 @@ R14 stays empty by design.
 | `parts/parts_to_order.xlsx`, `.csv` | Parts per board and per order (formulas), tools and supplies, checklist | `scripts/build_parts_workbook.py` |
 | `scripts/order_texts.py` | Every text for PCBWay's boxes and messages, with its limit | edited by hand |
 | `scripts/make_overview.py` | `images/overview_pcbway.png`: the through-hole groups for the notes PDF | |
-| `scripts/check_pcbway.py` | Checks 0-16 of the upload set against the board and the texts | |
+| `quote_reply/` | PCBWay's quotation as received, the reply file (Customer Reply column), the review and the research record | `scripts/make_quote_reply.py` (needs LibreOffice and xlrd) from `order_texts.QUOTE_REPLIES` |
+| `scripts/check_pcbway.py` | Checks 0-17 of the upload set and the reply file against the board and the texts | |
 
 ## Rebuilding
 
@@ -55,7 +58,8 @@ netlist and drawings; `SKIP_FAB=1` skips that part. Python needs openpyxl,
 reportlab and pypdf. Open `parts/parts_to_order.xlsx` once in Excel or
 LibreOffice and save it, or pass `RECALC=<recalculation script>`, so that
 its formulas store values. `python3 scripts/check_pcbway.py` re-runs the
-checks alone.
+checks alone. `python3 scripts/make_quote_reply.py` rewrites the quotation
+reply file (LibreOffice needed; `--check` only compares).
 
 ## What is different from the JLCPCB package
 

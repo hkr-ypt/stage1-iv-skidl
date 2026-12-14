@@ -20,13 +20,19 @@ likely: copper runs to 0.5-0.8 mm from the edge and C5's body to about
 **Sourcing risk.** Three lines have a thin or single source on 2026-12-11:
 Y1 (Huiyuan, listed only by LCSC), F1/F2 (Bel 0ZRM0010FF1E, sold in boxes
 of 3000, no distributor stock found) and J2 (listed only by LCSC). The BOM
-tells PCBWay to ask rather than substitute; `unresolved_issues.md` §0.
+tells PCBWay to ask rather than substitute; `unresolved_issues.md` §0 and
+§1.2. PCBWay's quotation of 2026-12-14 priced F1/F2 and J2 and reported
+Y1 out of stock; the reply (message 6) approves ECS-76.8-18-5PXEN-TR, or
+JSCJ CJ03-076802020B20 (`../quote_reply/README.md`).
 
 **Before paying**, the owner sends message 1 (`../pcbway_support_messages.md`)
+and message 6 (the reply to the quotation),
 and checks PCBWay's e-mailed component quotation against the BOM, line by
 line, including minimum order quantities. The
 cleaning sequence (decision C1) needs PCBWay's answer, but the order texts
-already define what PCBWay does in either case, so no text has to change.
+already define what PCBWay does in either case, and message 6 asks PCBWay
+to replace the order's assembly text, which still carries the withdrawn
+"ship loose" and "return unused parts".
 
 ## What was run
 
@@ -35,7 +41,7 @@ already define what PCBWay does in either case, so no text has to change.
 | `scripts/export_pcbway.sh` (KiCad 10.0.8): DNP paste removal, zone refill, DRC with schematic parity on a copy | 0 errors, 0 unconnected, 0 parity issues; ODB++ .tgz, IPC-D-356, assembly drawings, position file written |
 | KiCad DRC with a 6 mil (0.1524 mm) clearance and track rule added (scratch copy) | Only the 0.150 mm pad gaps inside U2, U4 and J3 fall below it; no track below 0.20 mm |
 | KiCad DRC with PCBWay's published KiCad rules file (2-layer, 1 oz; scratch copy, by the research step) | Errors only at J3 (16 holes under 0.5 mm, 20 rings under 0.25 mm); warnings at J3 (14 hole pairs at 0.45 mm), 19 silkscreen-to-pad clearances under 0.15 mm, 2 silkscreen-on-edge. PCBWay labels those rules "without guarantee" |
-| `scripts/check_pcbway.py` | Checks 0-16, all PASS (`pcbway_file_checks.md`) |
+| `scripts/check_pcbway.py` | Checks 0-17, all PASS (`pcbway_file_checks.md`) |
 
 ## A. The board against PCBWay's limits (standard PCB, 2 layers, 1 oz)
 

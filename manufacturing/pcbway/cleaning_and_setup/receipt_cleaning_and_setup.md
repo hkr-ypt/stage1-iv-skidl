@@ -129,7 +129,8 @@ F1, F2) and the jacks are clamped on pads that must stay dry.
 **Always**, even where §1 found nothing: swab-clean the bottom-side joints
 of F1 and F2 (PCBWay soldered them after its cleaning, so their flux is
 still there; they sit next to the FORCE path), as in the JLCPCB SOP's
-step 6, working away from TP5 and TP3, not toward them.
+step 6: work away from TP5 and from U6, not toward them, and finish with
+one clean damp swab over the surroundings of TP5 and TP3.
 
 Where §1 found residue elsewhere, clean it locally with the same swab
 method, which is made for a board with these parts on it:
@@ -212,13 +213,17 @@ the board:
 2. **Swab method only** (§W2) within about 10 mm of F1 and F2 (the PTCs by
    the jack edge), and on the whole right-hand strip with SW1, J1 and J3.
    No liquid into SW1, J1's cavities or J3; no alcohol on the bodies of F1
-   and F2.
+   and F2. Inside this zone lie U6 pins 1-4 (pin 1 is U6's gain pin), D9,
+   R10 pad 1, D2 and TP5 (SENSE+). Clean them on both faces with the §W2
+   swab method, working away from F1 and F2: repeat with fresh swabs until
+   a swab comes away clean, then once more with a fresh one, and check at
+   10x for film or haze.
 3. **Everywhere else in the analog section**: flood-scrub-flush, **one area
    at a time**, with the board tilted so that the run-off leaves by the
    nearest board edge **without crossing F1 or F2** and nowhere near the
-   right-hand strip; a fresh-alcohol flush last. The critical places: U6,
-   U7 and the R14 pads, U5 (both faces), R35, R37/C48, U11, the D7/D9
-   area.
+   right-hand strip; a fresh-alcohol flush last. The critical places: U6
+   pins 5-8 (pins 1-4: item 2), U7 and the R14 pads, U5 (both faces), R35,
+   R37/C48, U11, D7 (D9: item 2).
 4. Limits that apply to the whole cleaning (makers): C5-C8 (Nichicon)
    5 minutes in total, LED1 (Lite-On) wet for under 1 minute, isopropyl
    alcohol only, room temperature.

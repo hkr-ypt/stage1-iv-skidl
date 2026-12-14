@@ -34,7 +34,10 @@ designed.
 
 **The parts** are the order of record approved on 2026-12-02, including the
 three approved substitutions (U3 OPA2277U/2K5, D7 MCC BZT52B24-TP, Y1
-Huiyuan HY7680M49SSMDOB2R20). No other substitution: the BOM says
+Huiyuan HY7680M49SSMDOB2R20). **Exception (§16):** the Huiyuan Y1 is out of
+stock; sending message 6 approves a new substitution, Y1 = ECS
+ECS-76.8-18-5PXEN-TR (second choice JSCJ CJ03-076802020B20). No other
+substitution: the BOM says
 "Substitutes: No" on every line, the page's China-alternatives switch is
 No, and the manufacturer column is binding (several of these part numbers
 are also sold by other makers under the same number). The only
@@ -102,7 +105,8 @@ Function test **No**, Firmware loading **No**.
 | **G1** | Gold thickness 2U" or 1U" | 2U" unless the price difference is out of proportion (§3) |
 | **P1** | Remove PCBWay's product number (+$1.5) | Yes (§4) |
 
-Settled and not to be reopened: the three substitutions (approved); the jack
+Settled and not to be reopened: the three substitutions (approved), except
+Y1, which the reply of 2026-12-14 replaces (§16); the jack
 (Hirschmann BU 10, 930147000, fits the board unchanged). Not settled and
 not part of this order: how the jacks also hold a front panel (no enclosure
 is defined; `reports/unresolved_issues.md`).
@@ -305,8 +309,11 @@ quotation (message 6), asks which of the two PCBWay will do.
 | Cannot tighten the jack nuts with a torque tool at 0.6 N·m | Nut and lock nut finger-tight only (order text item 6) | Tighten them yourself, 0.6 N·m at most (receipt document §1.3) |
 | No answer before you order | PCBWay follows the §12 text: W or N may arrive | Decide on arrival with the "Which variant you have" table of the receipt document |
 
-In both variants the texts already submitted stay valid; nothing has to
-be changed on the order.
+The texts first submitted with the order still carry the withdrawn
+"ship loose" fallback and "Return unused parts". Message 6 asks PCBWay to
+replace them with the §12 text and the notes PDF revision 2; check in
+PCBWay's answer that it did. After that, both variants are covered and
+nothing else on the order has to change.
 
 ## 10. Other Parameters (behind "More")
 
@@ -373,7 +380,8 @@ See stage1_iv_pcbway_assembly_notes.pdf. Lead-free. 1) R14 DNS: no paste/solder/
 | Fit all, no cleaning at all, if not possible | The defined fallback (variant N): an uncleaned board is what the owner's cleaning in variant N expects; PCBWay's standard wash may be ultrasonic with a water rinse. Shipping parts loose is not offered by PCBWay (§16) |
 | Finger-tight without a torque tool | Hirschmann's 0.6 N·m is a maximum; the owner torques the nuts on arrival |
 | C6, C18 | The two polarised capacitors whose + is on the ground pad: an inspector could "correct" them |
-| No substitutes | PCBWay buys only the parts it assembles and returns none (sales reply, 2026-12-14), so the earlier "return unused parts" item was dropped |
+| No substitutes | The BOM is the approved order of record; the only exception is Y1, replaced by the reply of 2026-12-14 (§16): ECS-76.8-18-5PXEN-TR or JSCJ CJ03-076802020B20 |
+| ("Return unused parts", dropped) | PCBWay buys only the parts it assembles and returns none (sales reply, 2026-12-14) |
 | Rails | The board has no fiducials (§11) |
 | Sample photos (notes PDF and message 2 only) | Both sides, so that D7/D9 on the bottom and the R10/R30 heights can be checked before PCBWay solders the through-hole parts |
 | Packing | Anti-static packing is "on request" [PW]; the notes PDF asks for an ESD bag per board, not vacuum-sealed or airtight: Nichicon says not to keep capacitors in an airtight container after cleaning |
@@ -454,8 +462,8 @@ pre-shipping photos too if you sent message 5, and check again on arrival:
 - R10 flat, 1 mm above the board; R30 3 mm above and leaning toward the
   jack edge, clear of U12.
 - R14 pads empty and clean.
-- J4-J7 (variant W): collar on top, one nut below plus a lock nut, no
-  washers.
+- J4-J7 (both variants): collar on top, one nut below plus a lock nut, no
+  washers (finger-tight if PCBWay had no torque tool).
 
 Then follow `cleaning_and_setup/receipt_cleaning_and_setup.md` and, from
 there, `docs/bringup_checklist.md` §2.
@@ -495,10 +503,12 @@ line. It asks three things and states two policies.
 The reply also:
 - asks PCBWay to re-check the jack price: USD 27.63 each, about 25x the
   distributor price;
-- asks it to buy INA128P from a TI-authorised distributor (quoted at 2.1x
-  Digi-Key);
-- asks it to buy U3, U4, U5 and U8 only from TI-authorised channels: they
-  are quoted *below* TI's own prices, which points to grey-market stock;
+- asks it to re-check the INA128P price (quoted at 2.1x Digi-Key) and keep
+  to a TI-authorised source;
+- withdraws the BOM's LCSC references for U2, U3, U4, U5 and U8 and asks
+  PCBWay to buy them only from TI-authorised channels: U3, U4, U5 and U8
+  are quoted below Digi-Key's price (U4 and U8 also below TI.com's own),
+  which matches LCSC and broker prices;
 - asks it to check five small passives.
 
 The review, the evidence and what to check in PCBWay's answer:

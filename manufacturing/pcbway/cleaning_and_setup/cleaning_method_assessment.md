@@ -54,8 +54,11 @@ that matters, and the owner can only inspect and touch up.
 So the request in the order texts, alcohol brushing and no ultrasonic, is
 one of PCBWay's own two methods, restricted in a way PCBWay itself lists as
 a normal customer requirement. The part that is not a published service is
-the sequence (clean, then hand-solder four parts); the texts give PCBWay a
-published alternative ("purchased but no need to be soldered") if it cannot.
+the sequence (clean, then hand-solder four parts); if it cannot, the texts
+ask it to fit all parts and not clean at all (variant N). The published
+alternative "purchased but no need to be soldered" (parts shipped loose)
+is no longer available: PCBWay's sales reply of 2026-12-14 says it does
+not ship parts loose.
 
 ## 4. The parts against cleaning
 
@@ -99,5 +102,9 @@ Makers' statements, as gathered for the JLCPCB package (`../../jlcpcb/procuremen
   measurements (§1.4 and §2 of `receipt_cleaning_and_setup.md`).
 - Brushing charges the board; the INA128P's CDM rating is only 50 V. PCBWay
   is told the parts are ESD sensitive; nothing more can be verified.
-- In variant W the owner cannot measure the U6/U7 gain-pin leakage on
+- In variant N, U6's gain pin 1, TP5 (SENSE+), D2, D9 and R10 pad 1 lie
+  within the swab-only zone round F1 and F2, so their flux is removed by
+  swabbing alone, without a flood and flush. What remains shows only in
+  the §1.4 humidity check of the gain and in the bring-up measurements.
+- In both variants the owner cannot measure the U6/U7 gain-pin leakage on
   receipt any more (`receipt_cleaning_and_setup.md` §1.4).

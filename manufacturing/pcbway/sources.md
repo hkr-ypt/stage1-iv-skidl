@@ -63,7 +63,7 @@ the Gerber archive already uploaded and Assembly Service ticked.
 | https://www.pcbway.com/helpcenter/pcb_assembly_ordering/When_can_you_ship_out_the_assembled_pcbs_after_sample_photos_confirmation_.html | About 3 working days after the photos |
 | https://www.pcbway.com/pcb_prototype/Electronic_Components.html | Sourcing: local suppliers first, then Digi-Key, Mouser, Farnell, Arrow, Avnet; 5-10 working days for imports |
 | https://www.pcbway.com/helpcenter/pcb_assembly_ordering/Why_the_unit_cost_of_components_is_higher_than_suppliers_such_as_Digiky_.html | What the quoted part prices include |
-| https://www.pcbway.com/assembly-special-remind.html | Leftover parts not returned unless asked; panel and rail rules |
+| https://www.pcbway.com/assembly-special-remind.html | Leftover parts not returned unless asked (superseded: PCBWay's sales reply of 2026-12-14 says unused parts are not returned and parts are not shipped loose); panel and rail rules |
 | https://www.pcbway.com/helpcenter/pcb_assembly_ordering/What_are_the_requests_on_pcb_for_assembly_by_machine_.html | Rails and fiducials for machine assembly |
 | https://www.pcbway.com/helpcenter/pcb_assembly_ordering/Can_you_choose_to_have_different_quantity_for_PCB_and_assembled_boards_respectively_.html | PCB quantity at least the assembly quantity |
 | https://www.pcbway.com/helpcenter/pcb_assembly_ordering/How_to_input_the_number_of_unique_parts_.html | "Other Parameters" definitions |
@@ -86,3 +86,16 @@ the Gerber archive already uploaded and Assembly Service ticked.
 | https://www.pcbway.com/helpcenter/pcb_assembly_ordering/What_document_is_needed_for_IC_program_.html | Firmware loading |
 | https://www.pcbway.com/pcb_prototype/PCB_Shelf_Life.html | MSL parts may need baking |
 | https://macdermidalpha.com/sites/default/files/2024-11/ALPHA-OM-340-SDP-TDS-GL-EN-09Sep2024.pdf | OM-340 is "a lead-free, no-clean solder paste" |
+
+## Read 2026-12-14 (reply to quotation T-2Y4W1214178A)
+
+| URL | Used for |
+|---|---|
+| https://www.pcbway.com/terms_service.html | Effective 2026-12-08: "PCBWay does not provide standalone electronic component sales" (no loose parts) |
+| https://www.pcbway.com/pcb_prototype/Electronic_Components.html | "All components are procured exclusively from authorized distributors"; supplier named by the customer accepted; no substitutes without approval |
+| https://www.pcbway.com/helpcenter/pcb_assembly_ordering/Can_we_buy_components_from_specific_supplier_or_provide_link_for_purchasing_.html | "please remark the supplier name or include the link in the BOM" |
+| https://www.pcbway.com/helpcenter/pcb_assembly_ordering/What_issues_should_be_paid_attention_to_for_customer_supplied_components_.html | Customer-supplied parts: marking, packing, overage, shipping and customs at the customer's cost |
+| https://www.pcbway.com/blog/Engineering_Technical/Brief_Introduction_of_PCB_Cleaning_Technologies.html | PCBWay (2018): ultrasonic "may cause internal damage to the components (such as crystal vibration, etc.)" |
+
+Distributor pages (Digi-Key, TME, LCSC, TI.com) and the Y1 data sheets read that day are listed with their figures in `quote_reply/research_2026-12-14.json`.
+
