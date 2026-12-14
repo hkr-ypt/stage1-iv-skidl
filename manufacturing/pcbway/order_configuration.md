@@ -27,7 +27,7 @@ Nothing here has been submitted to PCBWay.
 
 **What is ordered.** Five 2-layer FR-4 boards, 107.25 x 62.25 mm, 1.6 mm,
 1 oz, ENIG with 2U" gold, green, plus **Turnkey** assembly on both sides of
-2 to 5 of them (decision Q1). PCBWay buys and fits **all 123 parts**: the
+1 to 5 of them (decision Q1; PCBWay's quotation of 2026-12-14 is for 1). PCBWay buys and fits **all 123 parts**: the
 111 that JLCPCB would have fitted and the twelve that you would have fitted
 yourself (U6, U7, F1, F2, R10, R30, SW1, J1, J4-J7). R14 stays empty, as
 designed.
@@ -53,7 +53,9 @@ the BOM notes: **Y1** (Huiyuan) is listed only by LCSC, which showed it out
 of stock; **F1/F2** (Bel 0ZRM0010FF1E) are sold by distributors in boxes
 of 3000, none in stock; **J2** (DEALON header) is listed only by LCSC. Each
 note tells PCBWay to ask you rather than substitute
-(`reports/unresolved_issues.md` §1).
+(`reports/unresolved_issues.md` §1). **PCBWay's quotation of 2026-12-14
+settled two of the three:** it priced F1/F2 (7-10 working days) and J2, and
+reported **Y1 out of stock**; the answer is in §16.
 
 **Files** (all in `manufacturing/pcbway/upload/`; also together in
 `stage1_iv_pcbway_upload.zip` for e-mail):
@@ -72,8 +74,8 @@ Surface finish **Immersion gold (ENIG)** with **2U"** (capture: HASL lead
 free); Remove product No. **Yes (extra +$1.5)** (capture: No); Other
 special request filled in. Everything else stays as captured.
 
-**Assembly fields to change from the capture:** Quantity **2-5** (capture:
-1); paste the §9 text into the sensitive-parts box ("Yes" is already
+**Assembly fields to change from the capture:** Quantity **1-5** (capture:
+1; PCBWay quoted 1); paste the §9 text into the sensitive-parts box ("Yes" is already
 selected in the capture); the "Other Parameters" counts of §10; Detailed
 information of assembly filled in (§12). Already right in the capture,
 check only: Turnkey, Both sides, alternatives made in China **No**,
@@ -85,7 +87,7 @@ Function test **No**, Firmware loading **No**.
 |---|---|---|
 | 1 | Send message 1 of `pcbway_support_messages.md` and keep the answer. It settles decision C1 (how PCBWay cleans, and whether it can solder F1, F2, SW1, J1 after cleaning) and asks about rails, the jacks, the flying-probe price, the 2U" price and minimum-buy lots | §9, §11 |
 | 2 | On the quote page, compare the price of 2U" with 1U" (Calculate with each) | §3 |
-| 3 | When PCBWay e-mails the **component quotation**, check it line by line against `pcbway_bom.xlsx`: every part number exact (or one of the packaging variants named in the BOM notes), no substitute, the right maker. Quantities a little above per-board x boards are normal (PCBWay includes spares for loss [PW]); but where a line is a full reel or a minimum-buy lot (watch R30, R10, F1/F2, J4-J7), ask for cut tape or a small lot before accepting | §13 |
+| 3 | When PCBWay e-mails the **component quotation** (received 2026-12-14: §16 and message 6), check it line by line against `pcbway_bom.xlsx`: every part number exact (or one of the packaging variants named in the BOM notes), no substitute, the right maker. Quantities a little above per-board x boards are normal (PCBWay includes spares for loss [PW]); but where a line is a full reel or a minimum-buy lot (watch R30, R10, F1/F2, J4-J7), ask for cut tape or a small lot before accepting | §13 |
 | 4 | Answer every engineering question by e-mail before production starts | §13 |
 | 5 | Check the sample photographs PCBWay sends against the photo checklist before confirming them | §14 |
 
@@ -93,9 +95,9 @@ Function test **No**, Firmware loading **No**.
 
 | # | Decision | Recommendation |
 |---|---|---|
-| **Q1** | Boards to assemble: 2, 3, 4 or 5 of the 5 | 5 if the component quotation is acceptable; the bring-up checklist has tests "only if a board can be spared". Type the same number into `parts/parts_to_order.xlsx` (Order summary, cell B3) |
+| **Q1** | Boards to assemble: 1 to 5 of the 5 | The quotation of 2026-12-14 is for 1 (components USD 326.78 for that board, before assembly and PCB cost). 2 or more if you can afford it, as the bring-up checklist has tests "only if a board can be spared". Type the same number into `parts/parts_to_order.xlsx` (Order summary, cell B3) |
 | **Q2** | Build time and shipping (§12a) | Standard PCB build time, not 24 h: component sourcing (imported parts 5-10 working days [PW]), the review and the sample photos set the delivery date, not the PCB build. Shipping: your choice |
-| **C1** | Cleaning and the order of the last steps | Ask first (message 1). The texts in §9 and §12 already tell PCBWay what to do in both cases: clean with alcohol, no ultrasonic, then solder F1, F2, SW1, J1 and fit the jacks; or, if that is not possible, do not clean, fit everything else and ship those eight parts loose |
+| **C1** | Cleaning and the order of the last steps | Ask first (message 1 or the quotation reply, message 6). The texts in §9 and §12 already tell PCBWay what to do in both cases: clean with alcohol, no ultrasonic, then solder F1, F2, SW1, J1 and fit the jacks; or, if that is not possible, fit everything and do not clean at all (you clean it) |
 | **F1** | Flying Probe Testing of the assembled boards | **No** by default: PCBWay's standard line already has solder-paste inspection, AOI before and after reflow and a first-sample check of resistor and capacitor values (§11). Yes only if PCBWay quotes a small fee and keeps the probes off the high-impedance analog pads |
 | **G1** | Gold thickness 2U" or 1U" | 2U" unless the price difference is out of proportion (§3) |
 | **P1** | Remove PCBWay's product number (+$1.5) | Yes (§4) |
@@ -238,7 +240,7 @@ Tick **"The PCBs above need assembly"** (ticked in the capture).
 | 3 flexible options | **Turnkey** (PCBWay supply parts), Kitted or Consigned, Combo | **Turnkey** | PCBWay buys all 65 part numbers. Its sourcing: local suppliers first, otherwise Digi-Key, Mouser, Farnell, Arrow, Avnet [PW] | Required |
 | Board type | **Single pieces**, Panelized PCBs | **Single pieces** | §11 "rails" | Default |
 | Assembly side(s) | Top side, Bottom side, **Both sides** | **Both sides** | 100 parts on top, 23 on the bottom | Required |
-| Quantity | 1 | **2, 3, 4 or 5** | Decision Q1. "Please fill in total quantity of single PCBs" [PDF] | **YOUR DECISION** |
+| Quantity | 1 | **1 to 5** (quoted: 1) | Decision Q1. "Please fill in total quantity of single PCBs" [PDF] | **YOUR DECISION** |
 | Pay attention: Contains sensitive components/parts | No, **Yes** | **Yes**, and paste the text of §9 | | Required |
 | Do you accept alternatives/substitutes made in China? | **No**, Yes | **No** | Only the owner-approved parts. PCBWay: "No substitutes will be used without getting your approval" [PW] | Required |
 | Function test | **No**, Yes | **No** | PCBWay needs your test method and equipment [PW]. This board needs ±15 V and 5 V supplies, firmware and judgment of analog readings: that is bring-up | Not applicable |
@@ -290,15 +292,18 @@ published [?]. What this board needs:
 
 The "Detailed information of assembly" text (§12) asks for exactly that
 sequence, and gives PCBWay a defined alternative if it cannot follow it:
-do not clean, fit everything else and pack F1, F2, SW1, J1 and J4-J7 loose
-with the boards. Message 1 asks before you pay which of the two PCBWay
-will do.
+fit all parts and do not clean or wash the board at all. (The first
+alternative, shipping F1, F2, SW1, J1 and J4-J7 loose, was withdrawn:
+PCBWay's sales reply of 2026-12-14 says it does not ship parts loose and
+buys only the parts it assembles; §16.) Message 1, or the reply to the
+quotation (message 6), asks which of the two PCBWay will do.
 
 | PCBWay's answer to message 1, questions 1-3 | Effect | What you do on arrival |
 |---|---|---|
 | Can clean with isopropyl alcohol, no ultrasonic, dry at 60-70 °C (never above 80 °C), and hand-solder F1, F2, SW1, J1 afterwards | **Variant W**: complete boards | `cleaning_and_setup/receipt_cleaning_and_setup.md`, variant W: inspection, local cleaning of the joints made after PCBWay's clean, a 60 °C bake, checks |
-| Cannot (e.g. it would clean ultrasonically or with water, or cannot tighten the jack nuts to 0.6 N·m) | **Variant L**: PCBWay does not clean, fits 115 parts and packs F1, F2, SW1, J1, J4-J7 loose ("purchased but no need to be soldered" is one of PCBWay's standard BOM instructions [PW]) | The same document, variant L: your alcohol wash of the analog section, bake, then fit the eight parts as in the JLCPCB installation guide (stages B and C) |
-| No answer before you order | PCBWay follows the §12 text: W or L may arrive | Decide on arrival with the "Which variant you have" table of the receipt document |
+| Cannot (e.g. it would clean ultrasonically or with water) | **Variant N**: PCBWay fits all 123 parts and does not clean or wash the board | The same document, variant N: jacks off, your alcohol clean of the analog section (swabs only near F1, F2, SW1, J1, J3), 60 °C bake, jacks back on |
+| Cannot tighten the jack nuts with a torque tool at 0.6 N·m | Nut and lock nut finger-tight only (order text item 6) | Tighten them yourself, 0.6 N·m at most (receipt document §1.3) |
+| No answer before you order | PCBWay follows the §12 text: W or N may arrive | Decide on arrival with the "Which variant you have" table of the receipt document |
 
 In both variants the texts already submitted stay valid; nothing has to
 be changed on the order.
@@ -348,11 +353,11 @@ change the board itself.
 ## 12. Detailed information of assembly (600 characters)
 
 Limit **600** characters [PW, page code]. Paste exactly
-(<!-- count:ASSEMBLY_DETAIL -->587<!-- /count --> characters):
+(<!-- count:ASSEMBLY_DETAIL -->582<!-- /count --> characters):
 
 <!-- text:ASSEMBLY_DETAIL -->
 ```
-See stage1_iv_pcbway_assembly_notes.pdf. Lead-free. 1) R14 DNS: no paste/solder/flux. 2) Reflow bottom first. 3) THT by hand, not wave: U5,J2,J3,U6,U7,R10,R30; R10 flat 1 mm above board, R30 3 mm above, leaning away from U12. 4) Clean by alcohol brushing (IPA), no ultrasonic, dry 60-70 C. 5) Then hand-solder F1,F2,SW1,J1, no wash. 6) J4-J7 last: no solder, 2 M6x0.75 nuts below, no washer, max 0.6 Nm. If 4-6 is not possible: do not clean, do not fit F1,F2,SW1,J1,J4-J7, ship loose. 7) C6,C18 + on GND is correct. 8) No substitutes. 9) Return unused parts. 10) Rails, if added: remove.
+See stage1_iv_pcbway_assembly_notes.pdf. Lead-free. 1) R14 DNS: no paste/solder/flux. 2) Reflow bottom first. 3) THT by hand, not wave: U5,J2,J3,U6,U7,R10,R30; R10 flat 1 mm above board, R30 3 mm above, leaning away from U12. 4) Clean by alcohol brushing (IPA), no ultrasonic, dry 60-70 C. 5) Then hand-solder F1,F2,SW1,J1, no wash. 6) J4-J7 last: no solder, 2 M6x0.75 nuts below, no washer, max 0.6 Nm (no torque tool: finger-tight). If 4-5 is not possible: fit all parts, no cleaning or washing at all. 7) C6,C18 + on GND is correct. 8) No substitutes. 9) Rails, if added: remove.
 ```
 
 | Item | Why |
@@ -365,9 +370,10 @@ See stage1_iv_pcbway_assembly_notes.pdf. Lead-free. 1) R14 DNS: no paste/solder/
 | R10, R30 heights | The design: R10 flat 1 mm above the board (thermal-EMF symmetry), R30 3 mm above and leaning away from U12 (heat). PCBWay accepts "leave some gap between components and PCB surface" as a BOM instruction [PW] |
 | Alcohol brushing, no ultrasonic, then F1, F2, SW1, J1, then jacks | §9, decision C1. "Alcohol brushing" is one of the two cleaning methods PCBWay names; "PCB can't be washed by ultrasonic" is on its own list of customer requirements [PW] |
 | Jacks | Hirschmann: 0.6 N·m maximum; an M6 washer would bridge to the ground pour; the thread is M6 x 0.75 |
-| Do not clean and ship loose if not possible | The defined fallback (variant L): an uncleaned board is what the owner's wash in variant L expects; PCBWay's standard wash may be ultrasonic with a water rinse |
+| Fit all, no cleaning at all, if not possible | The defined fallback (variant N): an uncleaned board is what the owner's cleaning in variant N expects; PCBWay's standard wash may be ultrasonic with a water rinse. Shipping parts loose is not offered by PCBWay (§16) |
+| Finger-tight without a torque tool | Hirschmann's 0.6 N·m is a maximum; the owner torques the nuts on arrival |
 | C6, C18 | The two polarised capacitors whose + is on the ground pad: an inspector could "correct" them |
-| No substitutes; unused parts back | PCBWay does not return leftover parts unless asked [PW]; they are your spares |
+| No substitutes | PCBWay buys only the parts it assembles and returns none (sales reply, 2026-12-14), so the earlier "return unused parts" item was dropped |
 | Rails | The board has no fiducials (§11) |
 | Sample photos (notes PDF and message 2 only) | Both sides, so that D7/D9 on the bottom and the R10/R30 heights can be checked before PCBWay solders the through-hole parts |
 | Packing | Anti-static packing is "on request" [PW]; the notes PDF asks for an ESD bag per board, not vacuum-sealed or airtight: Nichicon says not to keep capacitors in an airtight container after cleaning |
@@ -460,13 +466,13 @@ there, `docs/bringup_checklist.md` §2.
 |---|---|---|---|
 | Who fits the twelve "customer" positions | You | **PCBWay** (Turnkey) | You asked for as many items in the BOM as possible; PCBWay buys from global distributors |
 | BOM | `Comment, Designator, Footprint, JLCPCB Part #`, 58 rows, LCSC numbers | PCBWay's template: manufacturer + MPN, description, package, Type (SMD / thru-hole / DNS), instructions, Substitutes = No; 65 part numbers + R14 as DNS | PCBWay buys by manufacturer part number [PW] |
-| Stock | JLCPCB's live stock, checked by script | Not published by PCBWay: all parts assumed available, as instructed; known risks flagged (Y1, F1/F2, J2) | §0 |
+| Stock | JLCPCB's live stock, checked by script | Not published by PCBWay: all parts assumed available, as instructed; known risks flagged (Y1, F1/F2, J2). The quotation found all but Y1 | §0, §16 |
 | Placement file | One CPL, JLCPCB rotation offsets, Gerber frame | One file for both sides (your choice; Layer column), KiCad rotations, origin at the board's lower-left corner, centre, origin and pin-1 positions in PCBWay's sample columns | PCBWay's KiCad guide puts the origin there [PW]; PCBWay's help also suggests one file per side, so the Layer column and the top-rows-first order keep the sides apart |
 | ODB++ | `.zip` | `.tgz` | PCBWay's flying-probe option asks for "ODB++ (*.tgz)" [PW] |
 | Text boxes | 200 / 500 / 500 characters | 600 / 500 / 600 | PCBWay's page code |
 | Gold thickness choices | 1U", 2U" | 1U", 2U", 3U" | Page |
 | Solder mask dams at U2, U4, J3 | Kept (JLCPCB green: 0.10 mm) | Opened (PCBWay green: 0.19 mm) | PCBWay's minimum [PW] |
-| Cleaning | Owner's job after hand-fitting; JLCPCB told not to clean | PCBWay cleans with alcohol, then fits the non-washable parts; or ships them loose | §9 |
+| Cleaning | Owner's job after hand-fitting; JLCPCB told not to clean | PCBWay cleans with alcohol, then fits the non-washable parts; or fits everything without cleaning and you clean (PCBWay does not ship parts loose) | §9 |
 | Receipt leakage check of U6/U7 gain holes | Possible (holes empty on arrival) | **Lost**: U6 and U7 arrive fitted. Replaced by inspection of the R14 pads and a humidity test of the calibrated gain (the bring-up calibration itself absorbs a static leak) | `cleaning_and_setup/receipt_cleaning_and_setup.md` §1.4 |
 | Product number | JLCPCB adds none by default | Remove for USD 1.50 | §4 |
 | Edge rails | JLCPCB adds them for Standard PCBA | Likely by PCBWay's published rule (copper within 3.5 mm of the edge); PCBWay decides and quotes; removed before delivery | §11 |

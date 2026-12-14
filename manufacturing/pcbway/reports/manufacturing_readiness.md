@@ -7,7 +7,7 @@ page, quote page, help centre) on that date; URLs in `../sources.md`.
 ## Verdict
 
 **The files are ready to order** as 5 PCBs plus PCBWay Turnkey assembly of
-2-5 boards, with all 123 parts fitted by PCBWay. No fabrication rule blocks
+1-5 boards (quoted for 1), with all 123 parts fitted by PCBWay. No fabrication rule blocks
 the order. Four points will probably come back as PCBWay engineering
 questions, and each is answered in advance in the order texts: J3's
 maker-defined pad stack (0.40 mm holes, 0.15 mm ring, 0.45 mm hole spacing),
@@ -79,7 +79,7 @@ default is below the IPC-4552 range that PCBWay's own article quotes
 | J4-J7 | Mechanical, nuts, 0.6 N·m, no washers | Notes PDF; last step |
 | C17, C18 | MSL 3, reflow only, dry at 40 °C only | "Pay attention" text |
 | U2 (REF5025) | TI: solder in the last reflow pass | Bottom side first |
-| Cleaning | PCBWay's process has a washing step; agent and ultrasonic use not published | Alcohol, no ultrasonic, before F1, F2, SW1, J1 and the jacks; else those parts shipped loose (`../cleaning_and_setup/`) |
+| Cleaning | PCBWay's process has a washing step; agent and ultrasonic use not published | Alcohol, no ultrasonic, before F1, F2, SW1, J1 and the jacks; else everything fitted, no cleaning by PCBWay, and the owner cleans; PCBWay does not ship parts loose (`../cleaning_and_setup/`) |
 | Tests | Bare-board flying probe free; AOI; assembled-board flying probe optional (ODB++ .tgz) | Decision F1 |
 | Quality standard | IPC-A-610 Class 2 | Accepted |
 

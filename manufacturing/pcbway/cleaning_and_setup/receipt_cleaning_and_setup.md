@@ -15,24 +15,28 @@ else is marked as this procedure's own practice.
 
 PCBWay was asked (order texts, decision C1) to clean the board with
 isopropyl alcohol, without ultrasonic, **before** soldering F1, F2, SW1 and
-J1 and fitting the jacks J4-J7, and to ship those eight parts loose if it
-cannot work that way. Look in the box:
+J1 and fitting the jacks J4-J7. If it cannot work that way it was asked to
+fit all parts and **not clean the board at all**. (An earlier fallback,
+shipping those eight parts loose, was withdrawn: PCBWay's sales reply of
+2026-12-14 says it does not ship parts loose.) Either way all 123 parts
+arrive fitted. Ask PCBWay which it did, and look at the board:
 
 | You find | Variant | Go to |
 |---|---|---|
-| All 123 parts fitted, the four jacks clamped | **W** | Part W |
-| F1, F2, SW1, J1 and the four jacks (with their nuts) loose in the package; the other 115 parts fitted | **L** | Part L |
-| Anything else (some of the eight fitted, others loose; jacks fitted but SW1 loose) | Ask PCBWay what was done. The full wash of L3 is allowed only if F1, F2, SW1 and J1 are **all** loose; remove any fitted jacks first (lock nut, then nut) and use Part L. If any of F1, F2, SW1 or J1 is fitted, use Part W (local swab cleaning only, bake at 60 °C), then fit the loose ones as in §L5 | W or L, as stated |
+| PCBWay cleaned: the analog section (U5, U6, U7, R14 pads) is free of flux; some flux only at F1, F2, SW1, J1 | **W** | Part W |
+| PCBWay did not clean: amber or glassy rosin residue round the joints everywhere | **N** | Part N |
+| Unclear (patchy residue; PCBWay's answer does not say) | treat it as **N** | Part N |
+| Any part loose in the package after all (against PCBWay's stated policy) | first N2-N4 for the board, then fit the loose part: F1, F2, SW1, J1 by `../../jlcpcb/procurement/manual_installation_guide.md` §4 and the SOP's step 6; jacks by §N5 | Part N |
 
 ## The procedure at a glance
 
-| Step | Variant W | Variant L |
+| Step | Variant W | Variant N |
 |---|---|---|
 | 1 | Inspection on receipt (§1), no power | the same |
-| 2 | Swab clean of the F1/F2 joints; local touch-up where residue is found (§W2) | Bring-up wire stubs, if wanted (§L2) |
-| 3 | Bring-up wire stubs, if wanted, with a swab clean (§W3) | Alcohol wash of the analog section (§L3, the JLCPCB SOP's step 3) |
-| 4 | Bake 60 °C, 1 h; re-check the jack nuts (§W4) | Dry 65 °C, 1 h (§L4) |
-| 5 | Electrical cleanliness checks (§2) | Fit F1, F2, SW1, J1; local cleaning; fit the jacks (§L5) |
+| 2 | Swab clean of the F1/F2 joints; local touch-up where residue is found (§W2) | Bring-up wire stubs, if wanted (§N2) |
+| 3 | Bring-up wire stubs, if wanted, with a swab clean (§W3) | Jacks off; alcohol clean of the analog section: swabs near F1, F2, SW1, J1, J3, flood-scrub-flush elsewhere (§N3) |
+| 4 | Bake 60 °C, 1 h; re-check the jack nuts (§W4) | Bake 60 °C, 1 h (§N4) |
+| 5 | Electrical cleanliness checks (§2) | Refit and torque the jacks (§N5) |
 | 6 | Ready for bring-up (§3) | Electrical cleanliness checks (§2), ready for bring-up (§3) |
 
 Handling throughout: ESD-safe bench, wrist strap, boards by their edges.
@@ -56,15 +60,15 @@ report; PCBWay handles complaints by e-mail to the sales representative.
 | R30 (PR02, 100 Ω) | Body **3 mm** above the board, leaning toward the jack edge, clear of U12 and D5; lacquer intact at both caps; last colour band **brown** (1 %), not gold | Body on the board, touching U12, cracked lacquer, a gold last band |
 | U5 (OPA547T) | Upright, tab side as the outline; staggered leads; nothing bridged on the bottom between its pins (C19, R8) or under it (R9, C16) | Bridge; bent leads |
 | J2, J3 | Joints filled; J3's shell joints on the bottom wetted (solid ground copper) | |
-| F1, F2, SW1, J1, J4-J7 | Variant W only: see 1.3 | |
+| F1, F2, SW1, J1, J4-J7 | see 1.3 | |
 
 ### 1.2 Cleanliness and soldering
 
 | Look for | Where | Finding and action |
 |---|---|---|
-| Tacky, clear or amber flux | through-hole joints on the bottom: U6, U7 (critical), U5, R10, R30, J2, J3; variant W also F1, F2, SW1, J1 | In variant W PCBWay was to remove it at U6, U7 and U5 before soldering the last four parts: residue there is a finding (photograph it; clean it, §W2). At F1, F2, SW1, J1 (soldered after the cleaning) a little residue is expected |
-| Thin amber or glassy residue round surface-mount joints | everywhere | Normal reflow residue if PCBWay did not clean (variant L). Removed in the wash (L3). In variant W it should be gone in the analog section |
-| **White or grey film**, drying rings, a solvent smell | anywhere; also under and beside U8, U9, in J3 | A wash that was not rinsed or dried properly. Report it. Clean it with the §W2 method in variant W, or the §L3 wash in variant L only |
+| Tacky, clear or amber flux | through-hole joints on the bottom: U6, U7 (critical), U5, R10, R30, J2, J3, F1, F2, SW1, J1 | In variant W PCBWay was to remove it at U6, U7 and U5 before soldering the last four parts: residue there is a finding (photograph it; clean it, §W2). At F1, F2, SW1, J1 (soldered after the cleaning) a little residue is expected. In variant N it is everywhere and expected: §N3 removes it |
+| Thin amber or glassy residue round surface-mount joints | everywhere | Normal reflow residue if PCBWay did not clean (variant N); removed in §N3. In variant W it should be gone in the analog section |
+| **White or grey film**, drying rings, a solvent smell | anywhere; also under and beside U8, U9, in J3 | A wash that was not rinsed or dried properly (or a wash PCBWay was asked not to do). Report it. Clean it with the §W2 swab method, or as §N3 if it is widespread |
 | Solder balls, splashes | between fine-pitch pins (U9, U8, U2, U4), at R18 (bottom: a +15 V track runs between its pads), around U5, under the jacks' nuts | Remove each (wooden pick, then brush). A ball bridging pins or R18's pads: stop and report |
 | **R14 pads (bottom, next to U7)** | must be **empty, flat and clean**: no solder, no paste, no flux, no fibres | Anything on them: clean (§W2) and report. This is now the only direct check of U7's gain node: see 1.4 |
 | Crystals Y1, Y2 | can and both leads | Dents, tilt, cracked joint: report. Their pads are short at the outer ends (design note): look at the toe fillets |
@@ -73,14 +77,14 @@ report; PCBWay handles complaints by e-mail to the sales representative.
 | C17, C18 | joints and bodies | No iron marks; they must have been reflowed (Kyocera AVX: no hand soldering) |
 | Polarity | C1, C2, C5-C8, C17, C18, C29, D1-D9, LED1, pin 1 of the ICs | The list in `../order_configuration.md` §14. **D7 and D9 (bottom): cathode band on the pad nearer the board edge with the four jack holes**; C6 and C18: + on the ground pad is correct |
 
-### 1.3 Variant W: the parts PCBWay fitted after cleaning
+### 1.3 The parts PCBWay fitted last (both variants)
 
 | Part | Check |
 |---|---|
-| F1, F2 (Bel 0ZRM0010FF1E) | Seated, leads trimmed on the bottom; body unmarked by solvent |
+| F1, F2 (Bel 0ZRM0010FF1E) | Seated, leads trimmed on the bottom; body unmarked by solvent (variant W: soldered after the cleaning) |
 | SW1 (B3F-1000) | Seated flat, all four pins soldered; **clicks** when pressed; no flux on the top face or round the plunger (it is not sealed: "cannot be washed", Omron) |
 | J1 (Phoenix 1715747) | Wire openings toward the board edge; four joints filled (pin 4 in solid ground copper); screws turn freely; no liquid or residue in the cavities |
-| J4-J7 (Hirschmann BU 10) | Collar on the **top** ring; **one nut on the bottom ring and a lock nut**; **no washers anywhere** (an M6 washer would bridge to the ground pour); no solder, no flux on the rings; firm, not crushed. Do not re-tighten above 0.6 N·m (Hirschmann). The stack is drawn in `../../jlcpcb/procurement/images/jack_stack.png` |
+| J4-J7 (Hirschmann BU 10) | Collar on the **top** ring; **one nut on the bottom ring and a lock nut**; **no washers anywhere** (an M6 washer would bridge to the ground pour); no solder, no flux on the rings; firm, not crushed. Do not re-tighten above 0.6 N·m (Hirschmann). If PCBWay had no torque tool it was told to leave nut and lock nut finger-tight: then tighten them yourself (nut, then lock nut; 0.6 N·m max; `../../jlcpcb/procurement/manual_installation_guide.md` §5); in variant N only after §N5. The stack is drawn in `../../jlcpcb/procurement/images/jack_stack.png` |
 
 ### 1.4 The leakage check that is no longer possible
 
@@ -141,18 +145,8 @@ method, which is made for a board with these parts on it:
 4. Air-dry 30 minutes before W3 or W4.
 
 If residue is widespread in the analog section (PCBWay evidently did not
-clean), photograph it and report it to PCBWay first. To clean it yourself:
-
-1. Remove the four jacks (lock nut, then nut; keep each set together).
-2. Near F1, F2 (the two PTCs by the jack edge: Bel, "Avoid contact of PTC
-   device with chemical solvent"), SW1, J1 and J3: swab method only, as
-   above.
-3. Everywhere else in the analog section: the flood-scrub-flush method of
-   §L3, **one area at a time**, with the board tilted so that the run-off
-   leaves by the nearest board edge **without crossing F1 or F2**, and
-   nowhere near the right-hand strip with SW1, J1 and J3; a fresh-alcohol
-   flush last.
-4. Refit the jacks as in §L5, step 3, then W3 and W4.
+clean), photograph it, tell PCBWay, and treat the board as **variant N**
+(Part N) from §N2 on.
 
 ### W3. Wire stubs for bring-up (optional)
 
@@ -191,43 +185,56 @@ pad on the bottom face, under 0.1 Ω on the meter's lowest range.
 
 Then §2.
 
-## Part L: eight parts arrived loose
+## Part N: everything fitted, PCBWay did not clean
 
-PCBWay fitted U5, U6, U7, R10, R30, J2, J3 and every surface-mount part,
-did not clean as asked (or not at all), and packed F1, F2, SW1, J1 and the
-four jacks loose. This is exactly the state the JLCPCB procedure reaches
-after its "stage A", so its existing steps apply unchanged from here.
+PCBWay could not clean before the last parts went on, so, as asked, it
+fitted all 123 parts and did not clean or wash the board. Rosin flux is on
+every joint, including the high-impedance nodes. Four parts on the board
+must not be washed (SW1 and J1: not washable or hold liquid; F1, F2: Bel,
+"Avoid contact of PTC device with chemical solvent"), so the whole-board
+wash of the JLCPCB SOP is not allowed as it stands: you clean round them.
 
-First, on receipt: the eight holes of F1, F2, SW1 and J1 and the four jack
-holes must be open (no solder in them) and the jack pads (top and bottom
-rings) clean and flat. Solder in a hole or on a ring: photograph it and
-report it before going on.
+### N2. Wire stubs (optional, before the cleaning)
 
-### L2. Wire stubs (optional, before the wash)
+As W3 (same stubs), but before N3, so that the cleaning also removes their
+flux; no separate swab clean is needed.
 
-As W3 (same stubs), but before the wash, so that the wash also removes
-their flux; no separate swab clean is needed.
+### N3. Clean the analog section with isopropyl alcohol
 
-### L3. Wash the analog section with isopropyl alcohol
+Materials, zones (figure `wash_zones.png`) and the flood-scrub-flush method
+are those of `../../jlcpcb/procurement/post_pcba_cleaning_sop.md`
+**step 3**, with these changes because F1, F2, SW1, J1 and the jacks are on
+the board:
 
-`../../jlcpcb/procurement/post_pcba_cleaning_sop.md` **step 3**: materials,
-zones (figure `wash_zones.png`), the flood-scrub-flush method, two passes,
-five minutes in total. F1, F2, SW1, J1 and the jacks are not on the board,
-as that procedure requires.
+1. **Remove the four jacks** first (lock nut, then nut, from the bottom;
+   keep each socket with its two nuts). Their rings must end up clean and
+   dry.
+2. **Swab method only** (§W2) within about 10 mm of F1 and F2 (the PTCs by
+   the jack edge), and on the whole right-hand strip with SW1, J1 and J3.
+   No liquid into SW1, J1's cavities or J3; no alcohol on the bodies of F1
+   and F2.
+3. **Everywhere else in the analog section**: flood-scrub-flush, **one area
+   at a time**, with the board tilted so that the run-off leaves by the
+   nearest board edge **without crossing F1 or F2** and nowhere near the
+   right-hand strip; a fresh-alcohol flush last. The critical places: U6,
+   U7 and the R14 pads, U5 (both faces), R35, R37/C48, U11, the D7/D9
+   area.
+4. Limits that apply to the whole cleaning (makers): C5-C8 (Nichicon)
+   5 minutes in total, LED1 (Lite-On) wet for under 1 minute, isopropyl
+   alcohol only, room temperature.
+5. Air-dry 30 minutes, board on edge.
 
-### L4. Dry: 65 °C for 1 hour
+### N4. Bake: 60 °C for 1 hour
 
-The same SOP, **step 4** (the parts on the board limit it to 80 °C; 65 °C
-is used).
+As W4 (J1 and SW1 are on the board: 60 °C, not the 65 °C of the JLCPCB
+SOP), jacks still off.
 
-### L5. Fit the eight parts, clean locally, clamp the jacks
+### N5. Refit the jacks
 
-1. F1, F2, SW1, J1: `../../jlcpcb/procurement/manual_installation_guide.md`
-   **§4 (stage B)**. Note its SW1 limits (Omron: 350 °C at the tip, 3 s per
-   pin, two attempts at most) and the pins in solid ground copper.
-2. Local cleaning of those joints: the SOP's **step 6**.
-3. The jacks: the installation guide's **§5 (stage C)**: no washers, one
-   nut on the bottom ring, a lock nut, 0.6 N·m at most.
+`../../jlcpcb/procurement/manual_installation_guide.md` **§5 (stage C)**:
+socket from the top, collar on the top ring; nut, then lock nut, on the
+bottom ring; **no washers**; 0.6 N·m at most. Check each bore to its bottom
+pad (under 0.1 Ω) and re-check the nuts the next day, as after W4.
 
 Then §2.
 
@@ -268,8 +275,8 @@ zero (see 1.4).
 
 If one of those is off and drifts with humidity, after bring-up (every part
 fitted, jacks clamped): clean the area concerned **only by the swab method
-of §W2**, whichever variant the board started as (the full wash of L3 is
-for a board without F1, F2, SW1, J1 and the jacks); then bake 1 h at
+of §W2**, whichever variant the board started as (for a larger area, the
+§N3 method with the jacks removed); then bake 1 h at
 **60 °C** (never 65 °C with J1 and SW1 fitted) and re-check the jack nuts
 as after W4.
 
@@ -280,8 +287,9 @@ All of these, before any supply is connected:
 - [ ] Inspection §1 passed; anything reported to PCBWay is settled.
 - [ ] Variant W: F1/F2 joints swab-cleaned, touch-up done where needed,
       baked 1 h at 60 °C.
-      Variant L: washed (two passes), dried 1 h at 65 °C, eight parts fitted
-      and swab-cleaned.
+      Variant N: jacks removed, analog section cleaned (swabs near F1, F2,
+      SW1, J1, J3; flood-scrub-flush elsewhere), baked 1 h at 60 °C, jacks
+      refitted and torqued.
 - [ ] R10 1 mm above the board and flat; R30 3 mm above, leaning toward the
       jacks; U6, U7 marked INA128P.
 - [ ] Jacks: collar on top, nut + lock nut below, no washers, 0.6 N·m max;
@@ -300,8 +308,8 @@ replacement for it.
 | `bringup_checklist.md` §1 | For the PCBWay order |
 |---|---|
 | "Order of assembly": bottom-side SMD, top side, through-hole | PCBWay: bottom side first, top last (also TI's wish for U2), then through-hole by hand |
-| "Before the wash ... fit SW1, J1 and the jacks after the wash, or use a washable switch" | Kept: PCBWay cleans before fitting SW1, J1, F1, F2 and the jacks (W), or ships them loose for you (L). F1 and F2 are added to that group (Bel's solvent caution), as in the JLCPCB package |
-| "Flux removal (required)" with IPA for rosin; "then bake it dry (1 h at 60-70 °C)" | W: PCBWay's alcohol clean, your touch-up and 60 °C bake. L: your alcohol wash and 65 °C bake, as in the JLCPCB package |
+| "Before the wash ... fit SW1, J1 and the jacks after the wash, or use a washable switch" | Kept where PCBWay can: it cleans before fitting SW1, J1, F1, F2 and the jacks (W). If it cannot, it fits everything without cleaning and you clean round those parts with the jacks removed (N); PCBWay does not ship parts loose. F1 and F2 are added to that group (Bel's solvent caution), as in the JLCPCB package |
+| "Flux removal (required)" with IPA for rosin; "then bake it dry (1 h at 60-70 °C)" | W: PCBWay's alcohol clean, your touch-up and 60 °C bake. N: your alcohol clean (swabs near the non-washable parts) and 60 °C bake |
 | R30 "a full 3 mm above the board, leaning away from U12"; R10 flat, symmetric leads | In PCBWay's instructions (BOM notes, notes PDF with drawings); checked in §1.1 |
 | C17/C18 dried at 40 °C, not a hot bake, before reflow | In PCBWay's "sensitive parts" text; it concerns PCBWay, not the finished board |
 | The list of high-impedance nodes | The inspection of §1.2, the touch-up of W2 and the checks of §2 |

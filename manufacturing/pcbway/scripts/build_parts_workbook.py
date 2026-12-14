@@ -5,10 +5,10 @@
     then recalculate once (Excel, LibreOffice, or the xlsx skill's recalc.py) so the formulas store values.
 
 With a Turnkey order PCBWay buys every part. The workbook is therefore:
-  Order summary   the one input (boards to assemble, 2-5) and the totals derived from it
+  Order summary   the one input (boards to assemble, 1-5) and the totals derived from it
   BOM             every line PCBWay buys, with the quantity for the chosen number of boards (formula)
   You buy         what is left for the owner: nothing for the board itself; tools and supplies for the
-                  receipt inspection and cleaning; the fallback if PCBWay ships eight parts loose
+                  receipt inspection and cleaning (PCBWay does not ship parts loose)
   Checklist       the ordering steps, to tick off
 Quantities are formulas on the "Order summary" input. No prices: PCBWay quotes the components by e-mail
 after reviewing the BOM, and its quote is the only price that counts.
@@ -34,7 +34,7 @@ SUPPLIES = [
     # (item, why, needed when, quantity)
     ("Isopropyl alcohol, 99 % or better (electronics or laboratory grade), in a wash bottle",
      "The only cleaner every relevant maker allows (Nichicon C7, Lite-On LED1, Vishay R30). Not 70 % rubbing alcohol",
-     "Receipt: local cleaning if residue is found; variant L: the wash", "250-500 ml"),
+     "Receipt: local cleaning if residue is found; variant N: cleaning of the analog section", "250-500 ml"),
     ("Lint-free swabs and wipes", "Local cleaning without leaving fibres", "Receipt", "1 pack each"),
     ("Soft ESD-safe brush (natural hair or dissipative bristles)", "Scrubbing without charging the board",
      "Receipt", "1"),
@@ -45,13 +45,14 @@ SUPPLIES = [
     ("Oven or warm-air cabinet that holds 60 C, with a thermometer", "Drying bake of the finished board (60 C max "
      "with J1 and SW1 fitted)", "Receipt", "1"),
     ("Two thin 8 mm open-end spanners, or one spanner and an 8 mm nut driver; torque tool reading 0.6 N.m if you "
-     "have one", "Check or fit the jack nuts (Hirschmann: 0.6 N.m max)", "Receipt; variant L", "1 set"),
-    ("Temperature-controlled soldering iron, rosin-core (ROL0) solder wire", "Only in variant L (PCBWay ships F1, F2, "
-     "SW1, J1 loose) and for the bring-up wire stubs", "Variant L; bring-up", "1"),
+     "have one", "Check, tighten or refit the jack nuts (Hirschmann: 0.6 N.m max; PCBWay may leave them finger-tight; "
+     "variant N takes the jacks off for cleaning)", "Receipt; variant N", "1 set"),
+    ("Temperature-controlled soldering iron, rosin-core (ROL0) solder wire", "Bring-up wire stubs; touch-up",
+     "Bring-up", "1"),
 ]
 
 CHECKLIST = [
-    "Read order_configuration.md section 0 (summary) and decide Q1 (boards to assemble, 2-5)",
+    "Read order_configuration.md section 0 (summary) and decide Q1 (boards to assemble, 1-5)",
     "Send message 1 of pcbway_support_messages.md (before paying) and keep the answer",
     "Quote page: PCB fields as order_configuration.md sections 2-5, size typed as 107.25 x 62.25 mm",
     f"Quote page: PCB 'Other special request' pasted ({len(T.PCB_REQUEST)} / 600 characters)",
@@ -107,8 +108,9 @@ def write(path):
     s["A2"] = "Yellow cell = the one input. Everything else is calculated. PCBWay buys every part (Turnkey)."
     s["A2"].font = f9
     rows = [
-        ("Boards to assemble (decision Q1: 2, 3, 4 or 5)", 5, "INPUT. Example value 5. PCBWay assembles this many of "
-         "the 5 PCBs; the rest arrive bare. Type the same number in the quote page's assembly Quantity."),
+        ("Boards to assemble (decision Q1: 1 to 5)", 1, "INPUT. Set to 1, the quantity of PCBWay's component "
+         "quotation T-2Y4W1214178A of 2026-12-14. PCBWay assembles this many of the 5 PCBs; the rest arrive bare. "
+         "Type the same number in the quote page's assembly Quantity."),
         ("PCBs ordered", 5, "Fixed: PCBWay's minimum PCB quantity; must be at least the number assembled"),
         ("Part numbers (unique parts) per board", cnt["unique_parts"], "Quote page, Other Parameters: Number of Unique "
          "Parts"),
@@ -133,8 +135,8 @@ def write(path):
             s.cell(i, col).alignment = wrap
     s["B3"].fill = inp
     s["B3"].font = blue
-    dv = DataValidation(type="whole", operator="between", formula1="2", formula2="5", allow_blank=False,
-                        showErrorMessage=True, errorTitle="2 to 5", error="Assemble 2, 3, 4 or 5 of the 5 PCBs.")
+    dv = DataValidation(type="whole", operator="between", formula1="1", formula2="5", allow_blank=False,
+                        showErrorMessage=True, errorTitle="1 to 5", error="Assemble 1 to 5 of the 5 PCBs.")
     s.add_data_validation(dv)
     dv.add("B3")
     s["A15"] = "Prices: not in this workbook. PCBWay e-mails a component quotation after reviewing the BOM (1-2 " \
@@ -176,10 +178,11 @@ def write(path):
     y.column_dimensions["A"].width = 60
     y["A1"] = "What is left for you to buy"
     y["A1"].font = Font(name="Arial", size=13, bold=True)
-    y["A2"] = ("For the board itself: nothing. PCBWay buys all 65 part numbers (Turnkey). If PCBWay cannot clean and "
-               "then hand-solder as asked, it ships F1, F2, SW1, J1 and J4-J7 loose with the boards (variant L of "
-               "the receipt procedure): those parts still come from PCBWay. Not designed and not part of this order: "
-               "hardware to mount the jacks in a front panel.")
+    y["A2"] = ("For the board itself: nothing. PCBWay buys all 65 part numbers (Turnkey) and fits all 123 parts; it "
+               "does not ship parts loose and does not return unused parts (sales reply, 2026-12-14). If it cannot "
+               "clean and then hand-solder as asked, it fits everything without cleaning (variant N of the receipt "
+               "procedure) and you clean. Not designed and not part of this order: hardware to mount the jacks in a "
+               "front panel.")
     y["A2"].alignment = wrap
     y["A2"].font = f10
     y.merge_cells("A2:D2")
@@ -190,8 +193,7 @@ def write(path):
             c = y.cell(i, j, v)
             c.font, c.border, c.alignment = f9, border, wrap
     n = 5 + len(SUPPLIES) + 1
-    y.cell(n, 1, "Optional: ask PCBWay to ship the unused purchased parts back with the boards (the 'Detailed "
-                 "information of assembly' text asks for it). They are your spares; nothing else needs buying.")
+    y.cell(n, 1, "No spares come back: PCBWay buys only the quantity it assembles. Nothing else needs buying.")
     y.cell(n, 1).font = f9
     y.cell(n, 1).alignment = wrap
     y.merge_cells(start_row=n, start_column=1, end_row=n, end_column=4)

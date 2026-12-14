@@ -12,20 +12,20 @@ design facts (its §3 and §5); this list covers what is open for PCBWay.
 | Which variant of the three substitutions | The approved ones only (U3 OPA2277U/2K5, D7 MCC BZT52B24-TP, Y1 Huiyuan HY7680M49SSMDOB2R20). The only alternatives named in the BOM notes are the same devices in other packaging: U2 REF5025AIDGKR, U3 OPA2277U (tube; not the OPA2277UA grade), U4 DAC8552IDGKT, U8 ADS1256IDBT, U9 STM32F411RET6TR, TMUX1101DBVRG4, U6/U7 INA128PG4 or INA128P.A, R30 PR02000201000FR500. Nothing else; Substitutes = No on every line |
 | PCBWay's file formats | BOM in PCBWay's template; centroid as one file for both sides (your request; Layer column, top rows first), mm, lower-left origin; ODB++ as .tgz; Gerbers unchanged |
 | Text-box limits | 600 (PCB request), 500 (sensitive parts), 600 (assembly detail), from the page's code |
-| How the cleaning is arranged | Alcohol brushing by PCBWay before the non-washable parts, or those parts shipped loose; owner's procedure for both outcomes |
+| How the cleaning is arranged | Alcohol brushing by PCBWay before the non-washable parts, or everything fitted without any cleaning (PCBWay does not ship parts loose); owner's procedure for both outcomes |
 
 ## 1. For the owner to decide or confirm before paying
 
 | # | Issue | Options | Recommendation |
 |---|---|---|---|
-| 1.1 | **Cleaning sequence (C1).** PCBWay names ultrasonic cleaning and alcohol brushing as its main methods but does not publish which an order gets, and hand-soldering after cleaning is not a published service | W: alcohol brushing, no ultrasonic, then F1, F2, SW1, J1, then the jacks; L: those eight parts shipped loose | Ask (message 1, questions 1-3). The order text already covers both answers |
+| 1.1 | **Cleaning sequence (C1).** PCBWay names ultrasonic cleaning and alcohol brushing as its main methods but does not publish which an order gets, and hand-soldering after cleaning is not a published service | W: alcohol brushing, no ultrasonic, then F1, F2, SW1, J1, then the jacks; N: everything fitted, no cleaning at all (PCBWay does not ship parts loose) | Ask (message 1, questions 1-3, or the quotation reply, message 6). The order text already covers both answers |
 | 1.2 | **Stock and minimum order quantities (checked 2026-12-11; not a PCBWay stock list, which is not published).** Y1 (Huiyuan HY7680M49SSMDOB2R20) is listed only by LCSC (C5265772), out of stock that day; F1/F2 (Bel 0ZRM0010FF1E) sold in boxes of 3000, no stock found; J2 (DZ254R-11-05-63) listed only by LCSC (C2935911). The other lines were treated as in stock, as you asked | PCBWay buys them; PCBWay asks you; or a replacement you approve | The BOM tells PCBWay to ask, never to substitute. Check the e-mailed quotation for these three lines and for MOQ or full-reel charges on every line. A replacement for any of them is a new substitution and needs your approval (for Y1 and F1/F2 also a check of footprint and specifications) |
 | 1.3 | **Rails and fiducials.** PCBWay's rules ask for fiducials on single boards and rails when copper is within 3.5 mm of the edge; this board has no fiducials, and copper runs to 0.5-0.8 mm from the edge (SMD pads ≥ 4.3 mm; C5's body about 2.3 mm). Rails are **likely** | Single pieces as ordered; or rails added by PCBWay and removed before delivery | Accept rails if PCBWay asks, at its stated cost, without any change to the board; removed before delivery (assembly text item 10) |
 | 1.4 | **Component quotation.** The online price excludes components; PCBWay e-mails the full quotation after review | Check every line | Part numbers exact, quantities = per board x boards, no substitute |
 | 1.5 | **2U" gold price** not published | 2U"; 1U" if out of proportion | 2U" (inside the IPC-4552 range PCBWay quotes) |
 | 1.6 | **Flying Probe Testing price and stage** not published | No; Yes | No by default (PCBWay's standard SPI, AOI and first-sample RC check, plus the bring-up diode checks) |
-| 1.7 | **Jack fitting torque.** PCBWay publishes no torque-controlled fastening | PCBWay fits them (W) or ships them loose | Either; the order text asks for 0.6 N·m max or loose |
-| 1.8 | Boards to assemble (2-5), build time, shipping (Q1, Q2) | | 5 if the quotation is acceptable |
+| 1.7 | **Jack fitting torque.** PCBWay publishes no torque-controlled fastening | PCBWay fits them with a torque tool, or finger-tight | Either; the order text asks for 0.6 N·m max, finger-tight without a torque tool; you torque them on arrival |
+| 1.8 | Boards to assemble (1-5; quoted for 1), build time, shipping (Q1, Q2) | | Your choice; components are USD 326.78 per board |
 | 1.9 | **Front panel for the jacks** (inherited): no enclosure is defined; with two nuts a BU 10 clamps the board or a panel, not both | | Decide before an enclosure is designed; no effect on this order |
 
 ## 2. Cannot be verified from outside PCBWay (does not block ordering)

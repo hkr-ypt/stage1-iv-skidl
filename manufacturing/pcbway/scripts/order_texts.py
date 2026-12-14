@@ -44,9 +44,9 @@ ASSEMBLY_DETAIL = (
     "See stage1_iv_pcbway_assembly_notes.pdf. Lead-free. 1) R14 DNS: no paste/solder/flux. 2) Reflow bottom first. "
     "3) THT by hand, not wave: U5,J2,J3,U6,U7,R10,R30; R10 flat 1 mm above board, R30 3 mm above, leaning away from "
     "U12. 4) Clean by alcohol brushing (IPA), no ultrasonic, dry 60-70 C. 5) Then hand-solder F1,F2,SW1,J1, no wash. "
-    "6) J4-J7 last: no solder, 2 M6x0.75 nuts below, no washer, max 0.6 Nm. If 4-6 is not possible: do not clean, "
-    "do not fit F1,F2,SW1,J1,J4-J7, ship loose. 7) C6,C18 + on GND is correct. 8) No substitutes. 9) Return unused "
-    "parts. 10) Rails, if added: remove."
+    "6) J4-J7 last: no solder, 2 M6x0.75 nuts below, no washer, max 0.6 Nm (no torque tool: finger-tight). If 4-5 "
+    "is not possible: fit all parts, no cleaning or washing at all. 7) C6,C18 + on GND is correct. 8) No "
+    "substitutes. 9) Rails, if added: remove."
 )
 
 LIMITED = [
@@ -66,7 +66,9 @@ NOTES_SUBTITLE = (
     "outline, which is Gerber point X 69.25 / Y -95.00; Y up; both sides viewed from the top, bottom X not mirrored; "
     "rotation as KiCad writes it; Pad X/Y = pin 1), stage1_iv_gerbers.zip. The last two pages are the assembly "
     "drawings (reference designators and pad numbers only): top, and bottom as seen from the bottom. Please e-mail "
-    "any question before deciding yourselves."
+    "any question before deciding yourselves. Revision 2 (2026-12-14), replacing the first issue: as you do not ship "
+    "parts loose, the fallback in step 8 is now 'fit all parts, no cleaning at all'; no return of unused parts; "
+    "jack nuts finger-tight if no torque tool is available."
 )
 
 ORDER_OF_WORK = [
@@ -91,14 +93,15 @@ ORDER_OF_WORK = [
     "side.",
     "<b>Mechanical, last</b>: J4-J7 (Hirschmann BU 10). No solder. Collar on the top ring, both nuts on the bottom. "
     "See the stack below.",
-    "<b>If steps 5-7 cannot be done as written</b> (for example, your cleaning uses ultrasonic or water, or the jack "
-    "nuts cannot be tightened to 0.6 N.m or less): do not clean, do not fit F1, F2, SW1, J1, J4-J7, and pack those "
-    "parts (with the jacks' nuts) loose with the boards. Please tell me which you will do before production.",
+    "<b>If steps 5 and 6 cannot be done as written</b> (for example, your cleaning uses ultrasonic or water): "
+    "<b>fit all parts</b> in the same order (group B after group A, the jacks last) and <b>do not clean or wash the "
+    "board at all</b>; I will clean it myself. If the jack nuts cannot be tightened with a torque tool at 0.6 N.m or "
+    "less, tighten nut and lock nut <b>finger-tight only</b>; I will torque them. Please tell me which you will do "
+    "before production.",
     "<b>Sample photos</b>: please photograph both sides, including D7 and D9 on the bottom (cathode band), R10 and "
     "R30 (height above the board), U5, U6, U7 and J3 orientation, and the empty R14 pads.",
     "<b>Packing</b>: each assembled board in its own ESD bag, not vacuum-sealed or airtight (Nichicon: no airtight "
-    "container after cleaning). No labels or tape on the board. Please ship the unused purchased parts back with the "
-    "boards.",
+    "container after cleaning). No labels or tape on the board.",
 ]
 
 SPECIAL_ROWS = [
@@ -140,6 +143,7 @@ JACK_STACK = [
     "Tighten to 0.6 N.m maximum (Hirschmann mounting instruction BA403). The electrical contact is the clamped "
     "collar and nut on the gold rings: keep the rings clean and dry, no flux, no solder.",
     "If the sockets came without nuts, ask me before fitting. Never ordinary M6 nuts (1.0 mm pitch).",
+    "Without a torque tool: nut and lock nut finger-tight only; I will tighten them to 0.6 N.m.",
     "The solder lug at the end of the socket stays free.",
 ]
 
@@ -169,13 +173,13 @@ NOTES_SECTIONS = [
 # ---------------------------------------------------------------------------------------------
 MSG_PREORDER = """Hello,
 
-before I order PCB + Turnkey assembly (5 PCBs, 2-5 assembled), I would like to confirm a few points. The board is a precision analog instrument (2 layers, 107.25 x 62.25 mm, parts on both sides, 123 parts, 15 of them through-hole). Gerbers, BOM (your template), centroid and an assembly-notes PDF are attached.
+before I order PCB + Turnkey assembly (5 PCBs, 1-5 assembled), I would like to confirm a few points. The board is a precision analog instrument (2 layers, 107.25 x 62.25 mm, parts on both sides, 123 parts, 15 of them through-hole). Gerbers, BOM (your template), centroid and an assembly-notes PDF are attached.
 
 1. Cleaning: your website names ultrasonic cleaning and alcohol brushing as your main cleaning methods. Which would you use on this order, with what agent, and how are the boards dried (temperature)?
 2. Can you clean this board by alcohol brushing with isopropyl alcohol only (no ultrasonic, no water wash, 5 minutes in total at room temperature), remove all flux around U6, U7, U5 and the empty R14 pads, and dry it at 60-70 C (never above 80 C)?
-3. Can you do this sequence: SMT (bottom side first, top side last); through-hole U5, J2, J3, U6, U7, R10, R30 by hand; clean as in 2; then hand-solder F1, F2, SW1 and J1 with no washing afterwards; then fit J4-J7 mechanically? If not, please do not clean the board, fit everything except F1, F2, SW1, J1, J4-J7, and pack those parts loose with the boards.
+3. Can you do this sequence: SMT (bottom side first, top side last); through-hole U5, J2, J3, U6, U7, R10, R30 by hand; clean as in 2; then hand-solder F1, F2, SW1 and J1 with no washing afterwards; then fit J4-J7 mechanically? If not, please fit all parts and do not clean or wash the board at all; I will clean it myself.
 4. R10 must be mounted flat 1 mm above the board and R30 3 mm above the board with formed leads (drawings in the PDF). How will you hold the heights, and will the sample photos show them?
-5. J4-J7 (Hirschmann BU 10, 930147000) are panel sockets clamped to the board with their two M6 x 0.75 nuts (collar on the top ring, nut and lock nut below), no washers, 0.6 Nm maximum, no solder. Can you fit them with a torque tool set to 0.6 Nm or less? Do the sockets you buy come with the nuts? If they do not, please ask me before fitting (never M6 x 1.0 nuts).
+5. J4-J7 (Hirschmann BU 10, 930147000) are panel sockets clamped to the board with their two M6 x 0.75 nuts (collar on the top ring, nut and lock nut below), no washers, 0.6 Nm maximum, no solder. Can you fit them with a torque tool set to 0.6 Nm or less (if not, finger-tight only, and I will torque them)? Do the sockets you buy come with the nuts? If they do not, please ask me before fitting (never M6 x 1.0 nuts).
 6. The board has no fiducials and no break-away rails. All SMD pads are at least 5.8 mm from the two long edges and 4.3 mm from the short edges (the body of C5 comes to about 2.3 mm from the right edge); copper comes to 0.5 mm from the edge. Can you assemble it as single pieces, or do you need rails (at what cost)? If you add rails, please remove them before delivery.
 7. Flying Probe Testing of the assembled boards: at which stage is it done (before or after through-hole soldering), what does it check, and what would it cost for this board? I can supply ODB++ (.tgz) and the BOM.
 8. ENIG: what is the extra cost of 2U" gold instead of 1U" for 5 boards?
@@ -183,7 +187,7 @@ before I order PCB + Turnkey assembly (5 PCBs, 2-5 assembled), I would like to c
 10. In the quotation, please show the quantity you will buy for each line. Where a part is sold in small quantities (cut tape, single pieces), please do not buy full reels or minimum-buy lots; if a line is only available as a large lot (possibly R30, R10, F1/F2, J4-J7), please tell me before buying.
 11. C17 and C18 (Kyocera AVX TCJB106M035R0200) are MSL 3 polymer tantalum capacitors: reflow only, no soldering iron, and if they need drying before placement only at 40 C. Is that possible?
 12. Sample photos: will they show both sides of the board? Please include D7/D9 on the bottom side, R10/R30 heights and the empty R14 pads.
-13. Packing: each assembled board in its own ESD bag, not vacuum-sealed or airtight after cleaning; and can the unused purchased parts be shipped back with the boards?
+13. Packing: each assembled board in its own ESD bag, not vacuum-sealed or airtight after cleaning.
 14. Centroid: I send one file for both sides, pcbway_centroid.csv (Layer column Top/Bottom, top rows first; mm; origin at the board's lower-left corner, Y up; rotation as KiCad writes it, bottom side seen from the top with X not mirrored; Pad X/Y = pin 1). Is one file fine, and will you read the bottom side this way?
 
 Thank you,
@@ -195,7 +199,7 @@ order number <number>, stage1-iv, PCB + Turnkey assembly. Attached: pcbway_bom.x
 
 Please follow the assembly notes, in particular:
 - R14 is DNS: no paste, no solder, no flux on its pads.
-- Clean by alcohol brushing with isopropyl alcohol only, no ultrasonic, dry at 60-70 C (never above 80 C); then hand-solder F1, F2, SW1, J1 without washing; J4-J7 last, mechanical only (no solder, no washers, both nuts below, 0.6 Nm max). If this sequence is not possible, do not clean the board, do not fit F1, F2, SW1, J1, J4-J7, and pack them loose with the boards.
+- Clean by alcohol brushing with isopropyl alcohol only, no ultrasonic, dry at 60-70 C (never above 80 C); then hand-solder F1, F2, SW1, J1 without washing; J4-J7 last, mechanical only (no solder, no washers, both nuts below, 0.6 Nm max; without a torque tool finger-tight only). If this sequence is not possible, fit all parts and do not clean or wash the board at all.
 - C6 and C18 have their + terminal on the GND pad: this is correct.
 - D7 and D9 on the bottom side: cathode on the pad nearer the board edge with the four 6 mm jack holes.
 - No substitutions. The only alternatives in the BOM notes are the same device in other packaging. Please ask me first.
@@ -215,7 +219,7 @@ The design files are correct as sent unless I say otherwise above; please do not
 
 MSG_SHORTAGE = """Hello,
 
-about the part <MPN> for <designators> in order <number>: please do not substitute it. The only acceptable alternatives are the same-device packaging variants written in the BOM notes. If none of them can be bought, please tell me the lead time, or leave the position(s) unfitted and pack the part(s) separately if they arrive later; I will decide after your reply.
+about the part <MPN> for <designators> in order <number>: please do not substitute it. The only acceptable alternatives are the same-device packaging variants written in the BOM notes. If none of them can be bought, please tell me the lead time and your recommended replacement; I will decide after your reply (or send you the part myself).
 
 Thank you,
 <name>"""
@@ -235,8 +239,9 @@ MESSAGES = [
                "`order_configuration.md` §9 (decision C1).",
          after="Reading the answer: if PCBWay confirms questions 2 and 3 as written, keep the "
                "\"Detailed information of assembly\" text as it is (it already says the same). If it cannot, the "
-               "same text already tells it what to do instead (no cleaning; ship F1, F2, SW1, J1, J4-J7 loose); you then fit "
-               "those eight positions yourself (`cleaning_and_setup/receipt_cleaning_and_setup.md`, variant L)."),
+               "same text already tells it what to do instead (fit everything, no cleaning at all; PCBWay does not "
+               "ship parts loose); you then clean the board yourself (`cleaning_and_setup/receipt_cleaning_and_setup.md`, "
+               "variant N)."),
     dict(n=2, when="Right after ordering", title="After ordering: files and the key instructions",
          purpose="Gives PCBWay the files by e-mail if the order page did not take them, repeats the instructions "
                  "that matter most and asks for sample photos of both sides", needed="Recommended",
@@ -251,3 +256,19 @@ MESSAGES = [
     dict(n=5, when="Optional, before shipping", title="Photographs before shipping",
          purpose="Check the four things most likely to go wrong", needed="Optional", text=MSG_PHOTOS),
 ]
+
+# ---------------------------------------------------------------------------------------------
+# Reply to PCBWay's BOM quotation T-2Y4W1214178A (received 2026-12-14): the "Customer Reply" column
+# (make_quote_reply.py writes these into PCBWay's .xls, row by *Designator) and the e-mail (message 6).
+# ---------------------------------------------------------------------------------------------
+QUOTE_NO = "T-2Y4W1214178A"
+QUOTE_RECEIVED_FILE = "T-2Y4W1214178A_bom_quotation_received_2026-12-14.xls"
+QUOTE_REPLY_FILE = "T-2Y4W1214178A-1units-pcbway_bom-customer-reply.xls"
+
+QUOTE_REPLIES = {
+    "R14": "Confirmed: R14 is DNS. Do not buy it and do not place it. Its two pads (bottom side, next to U7) must "
+           "stay bare: no solder paste (the paste Gerber has no aperture there), no solder, no flux.",
+    "R30": "Correct. PR02000201000FR500 is the same Vishay PR02 resistor (100 Ohm, 1 %, 2 W) on a reel; only the "
+           "packaging code differs from PR02000201000FA100. Approved. Mounting notes unchanged (3 mm above the "
+           "board, leaning away from U12).",
+}

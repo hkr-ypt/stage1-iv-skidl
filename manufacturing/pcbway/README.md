@@ -1,7 +1,8 @@
 # PCBWay package: stage1-iv PCB + Turnkey assembly
 
 Everything needed to order the stage1-iv board from **PCBWay** as 5 PCBs
-with **Turnkey** assembly of 2 to 5 of them, built from the board of record
+with **Turnkey** assembly of 1 to 5 of them (PCBWay's component quotation of
+2026-12-14 is for 1), built from the board of record
 (`stage1_iv.kicad_pcb`, unchanged) and the parts approved for the JLCPCB
 order (`../jlcpcb/`), including the three approved substitutions. Nothing
 has been ordered or sent to PCBWay.
@@ -62,6 +63,7 @@ checks alone.
 twelve positions you would have fitted; the BOM is by manufacturer part
 number in PCBWay's template; the placement file is one file for both
 sides, measured from the board corner; the cleaning is done by PCBWay with
-alcohol before the non-washable parts go on (or those parts come loose);
+alcohol before the non-washable parts go on (or, if it cannot, it fits
+everything without cleaning and you clean; PCBWay does not ship parts loose);
 the U6/U7 hole leakage check on receipt is no longer possible and is
 replaced by inspection and the bring-up gain checks.

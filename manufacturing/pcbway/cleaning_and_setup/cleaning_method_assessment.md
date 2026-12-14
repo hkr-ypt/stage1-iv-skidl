@@ -13,10 +13,10 @@ Nothing was sent to PCBWay.
 | Question | Answer |
 |---|---|
 | What to ask PCBWay | Clean the board **by alcohol brushing with isopropyl alcohol only, no ultrasonic, no water wash**, after the through-hole group U5, J2, J3, U6, U7, R10, R30, and dry at 60-70 °C; **then** hand-solder F1, F2, SW1, J1 without washing, and fit the jacks last (variant W) |
-| If PCBWay cannot | Fit everything else, do not clean, and ship F1, F2, SW1, J1 and J4-J7 **loose** (variant L); you then wash and fit them as in the JLCPCB package |
+| If PCBWay cannot | Fit **all** parts and **do not clean or wash at all** (variant N); you then clean the analog section yourself, with the jacks removed and only swabs near F1, F2, SW1, J1 and J3. (The first fallback, shipping those eight parts loose, is not available: PCBWay's sales reply of 2026-12-14 says it does not ship parts loose and buys only the parts it assembles.) |
 | Why not PCBWay's standard washing | Its method for this order is not known in advance; PCBWay names **ultrasonic cleaning** as one of its two main methods, and its ultrasonic procedure includes a deionised-water rinse. Ultrasonic is ruled out by the crystals. Plain water is ruled out by the open parts (J1, J3, SW1), which would hold it; the electrolytics' maker (Nichicon) allows only isopropyl alcohol or a few named water-based cleaners, and Lite-On (LED1) names alcohol only |
 | Why not clean after everything is fitted | SW1 cannot be washed (Omron), F1/F2 must avoid solvents (Bel), J1's cavities and the jack nuts trap liquid |
-| Is the owner's own cleaning still needed | **Not as a whole-board wash in variant W**: an inspection, a local touch-up where residue is found, and a 60 °C bake. In variant L: yes, the JLCPCB package's alcohol wash, unchanged |
+| Is the owner's own cleaning still needed | **Not as a whole-board wash in variant W**: an inspection, a swab of the F1/F2 joints, a local touch-up where residue is found, and a 60 °C bake. In variant N: yes, the JLCPCB package's alcohol method on the analog section, adapted to the parts that are now on the board (`receipt_cleaning_and_setup.md` Part N) |
 | Is there a measurement that proves cleanliness | No. PCBWay offers no ionic-contamination test for assembled boards [not found]; the unpowered checks and the bring-up measurements are the evidence |
 
 ## 2. What the board needs
@@ -83,9 +83,10 @@ Makers' statements, as gathered for the JLCPCB package (`../../jlcpcb/procuremen
 | Option | For | Against | Verdict |
 |---|---|---|---|
 | A. PCBWay's standard washing, after everything is fitted | No special request | Method unknown and possibly ultrasonic with a water rinse; SW1, F1, F2, J1, jacks washed | **Rejected** |
-| B. No cleaning by PCBWay, everything fitted | Simple for PCBWay | Rosin residue at U6, U7, U5 stays; the owner cannot flood-wash the analog section any more (F1, F2 and the jacks sit in it, SW1/J1 nearby) | **Rejected** |
+| **N. No cleaning by PCBWay, everything fitted** (was option B) | Simple for PCBWay; nothing is washed by an unknown method; the jacks can be taken off again | Rosin residue at U6, U7, U5 stays until the owner cleans; the owner can no longer flood the area round F1 and F2 (swabs only there) and must keep the run-off away from SW1, J1 and J3 | **Fallback, written into the order text** (it replaced L once PCBWay said it does not ship parts loose) |
 | **W. Alcohol brushing, no ultrasonic, after the first through-hole group; then F1, F2, SW1, J1 by hand; jacks last** | The clean happens where the flux is made, before the parts that cannot be washed; it is one of PCBWay's own methods | Needs PCBWay to agree to the sequence; brushing quality is PCBWay's | **Requested** |
-| **L. As W but without the clean and without the last eight parts, which come loose** | A PCBWay standard option; leads to the state the JLCPCB procedure was written for | Eight parts and a wash for the owner | **Fallback, written into the same order text** |
+| L. As W but without the clean and without the last eight parts, which come loose | Leads to the state the JLCPCB procedure was written for | PCBWay does not ship parts loose (sales reply, 2026-12-14) | **Not available** |
+| D. As L, but the eight parts are left out of PCBWay's order (DNP) and bought by the owner | Allows the JLCPCB package's full wash | PCBWay then does not buy them; F1/F2 were found only in boxes of 3000 at distributors, while PCBWay quoted them; eight more parts for the owner to buy and fit | Not proposed (keep in reserve if PCBWay cannot even leave the board uncleaned) |
 | Sealed switch instead of SW1 (Omron B3W-1000) | Would remove SW1 from the problem | Not one of the approved parts; does not solve F1, F2, J1 or the jacks, so the sequence is needed anyway | Not proposed |
 
 ## 6. Residual risks
