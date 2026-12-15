@@ -259,3 +259,13 @@ buys:
 
 The texts already on the order may keep the old name; the reply
 supersedes them.
+
+## 7. Correspondence
+
+| Date | From | Content |
+|---|---|---|
+| 2026-12-14 | PCBWay | Quotation T-2Y4W1214178A (1 board, components USD 326.78); Y1 out of stock; no loose parts, no returns |
+| 2026-12-14 | You | Message 6 with file A (reply .xls) and file B (notes PDF revision 2) |
+| 2026-12-15 | PCBWay | "I have uploaded the new file "stage1_iv_pcbway_assembly_notes (2).pdf" online. We will update the bom file again and will check if we can do the cleaning as you request." |
+| 2026-12-15 | You | Message 7 (no attachments): only revision 2 to be used; confirm the assembly text was replaced; cleaning, torque tool and jack nuts to be answered with the updated quotation |
+

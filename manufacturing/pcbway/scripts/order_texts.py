@@ -379,3 +379,32 @@ MESSAGES.append(dict(
           "and U6/U7 now carry authorised-channel prices and U2-U8 name TI.com, Digi-Key, Mouser or Arrow as the "
           "supplier, that Y1 shows one of the two approved part numbers, and which cleaning variant (W or N) "
           "PCBWay confirms."))
+
+MSG_QUOTE_FOLLOWUP = """Subject: Re: quotation T-2Y4W1214178A - answers in the BOM
+
+Hello,
+
+thank you. Three short points while you update the BOM:
+
+1. Assembly notes: please make sure your engineers use only "stage1_iv_pcbway_assembly_notes (2).pdf" (revision 2). If the first version is still on the order, please remove it or mark it as replaced. Where the assembly text says "stage1_iv_pcbway_assembly_notes.pdf", it means revision 2.
+2. "Detailed information of assembly": could you confirm that you replaced it with the new text from my last e-mail? If you cannot change it on the order, please note on the order that my last e-mail and the PDF revision 2 apply.
+3. With the updated BOM, please also tell me:
+   a) whether you can do the cleaning as asked, or will use the alternative (all parts fitted, no cleaning at all);
+   b) whether you have a torque tool for J4-J7 (0.6 Nm max; without one, nuts by hand only);
+   c) whether the J4-J7 sockets come with their two M6 x 0.75 nuts.
+
+Please send the updated quotation before buying any parts; I will pay after that.
+
+Thank you,
+<name>"""
+
+MESSAGES.append(dict(
+    n=7, when="After PCBWay's answer of 2026-12-15 (notes PDF revision 2 uploaded; BOM and cleaning being checked)",
+    title="Follow-up while PCBWay updates the quotation",
+    purpose="Make sure only the revision 2 PDF is used, confirm the order's assembly text was replaced, and get the "
+            "open answers (cleaning, torque tool, jack nuts) with the updated quotation",
+    needed="Send now, as a reply to PCBWay's e-mail of 2026-12-15",
+    text=MSG_QUOTE_FOLLOWUP,
+    intro="No attachments: PCBWay already has both files (it uploaded the notes PDF revision 2 to the order as "
+          "\"stage1_iv_pcbway_assembly_notes (2).pdf\").",
+    after="Reading the answer: the same checks as for message 6 (`quote_reply/README.md` §6)."))

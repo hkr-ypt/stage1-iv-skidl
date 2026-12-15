@@ -12,6 +12,7 @@ Where to send: PCBWay's online chat or **service@pcbway.com**, or the message th
 | 4 | If PCBWay reports a part it cannot buy | No substitution without approval | As needed |
 | 5 | Optional, before shipping | Check the four things most likely to go wrong | Optional |
 | 6 | Reply to the component quotation T-2Y4W1214178A (received 2026-12-14) | Y1 replacement, R14 and R30 confirmations, price and sourcing questions, and the two instruction changes forced by PCBWay's policies (no loose parts, no returned parts) | Send now, as a reply to PCBWay's e-mail |
+| 7 | After PCBWay's answer of 2026-12-15 (notes PDF revision 2 uploaded; BOM and cleaning being checked) | Make sure only the revision 2 PDF is used, confirm the order's assembly text was replaced, and get the open answers (cleaning, torque tool, jack nuts) with the updated quotation | Send now, as a reply to PCBWay's e-mail of 2026-12-15 |
 
 ## 1. Before ordering: process questions
 
@@ -141,3 +142,29 @@ Thank you,
 ```
 
 Reading the answer: PCBWay updates the prices in its "PCBWay Update" column. Check that U3, U4, U5, U8 and U6/U7 now carry authorised-channel prices and U2-U8 name TI.com, Digi-Key, Mouser or Arrow as the supplier, that Y1 shows one of the two approved part numbers, and which cleaning variant (W or N) PCBWay confirms.
+
+## 7. Follow-up while PCBWay updates the quotation
+
+No attachments: PCBWay already has both files (it uploaded the notes PDF revision 2 to the order as "stage1_iv_pcbway_assembly_notes (2).pdf").
+
+```
+Subject: Re: quotation T-2Y4W1214178A - answers in the BOM
+
+Hello,
+
+thank you. Three short points while you update the BOM:
+
+1. Assembly notes: please make sure your engineers use only "stage1_iv_pcbway_assembly_notes (2).pdf" (revision 2). If the first version is still on the order, please remove it or mark it as replaced. Where the assembly text says "stage1_iv_pcbway_assembly_notes.pdf", it means revision 2.
+2. "Detailed information of assembly": could you confirm that you replaced it with the new text from my last e-mail? If you cannot change it on the order, please note on the order that my last e-mail and the PDF revision 2 apply.
+3. With the updated BOM, please also tell me:
+   a) whether you can do the cleaning as asked, or will use the alternative (all parts fitted, no cleaning at all);
+   b) whether you have a torque tool for J4-J7 (0.6 Nm max; without one, nuts by hand only);
+   c) whether the J4-J7 sockets come with their two M6 x 0.75 nuts.
+
+Please send the updated quotation before buying any parts; I will pay after that.
+
+Thank you,
+<name>
+```
+
+Reading the answer: the same checks as for message 6 (`quote_reply/README.md` §6).
