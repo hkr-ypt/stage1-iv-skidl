@@ -302,6 +302,9 @@ PCBWay's sales reply of 2026-12-14 says it does not ship parts loose and
 buys only the parts it assembles; §16.) Message 1, or the reply to the
 quotation (message 6), asks which of the two PCBWay will do.
 
+**PCBWay's answer (2026-12-16): it will clean as requested (variant W) and,
+having no torque tool, tighten the jack nuts by hand only.**
+
 | PCBWay's answer to message 1, questions 1-3 | Effect | What you do on arrival |
 |---|---|---|
 | Can clean with isopropyl alcohol, no ultrasonic, dry at 60-70 °C (never above 80 °C), and hand-solder F1, F2, SW1, J1 afterwards | **Variant W**: complete boards | `cleaning_and_setup/receipt_cleaning_and_setup.md`, variant W: inspection, local cleaning of the joints made after PCBWay's clean, a 60 °C bake, checks |

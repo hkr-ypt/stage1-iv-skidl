@@ -268,4 +268,5 @@ supersedes them.
 | 2026-12-14 | You | Message 6 with file A (reply .xls) and file B (notes PDF revision 2) |
 | 2026-12-15 | PCBWay | "I have uploaded the new file "stage1_iv_pcbway_assembly_notes (2).pdf" online. We will update the bom file again and will check if we can do the cleaning as you request." |
 | 2026-12-15 | You | Message 7 (no attachments): only revision 2 to be used; confirm the assembly text was replaced; cleaning, torque tool and jack nuts to be answered with the updated quotation |
-
+| 2026-12-16 | PCBWay | BOM updated "according to your reply"; quotation complete, price updated online; "The current component cost is the lowest that we can provide", parts with a lower price may be supplied by you. Old notes PDF removed, only revision 2 used; a Chinese note for the factory carries the new requirements; **cleaning as requested (variant W)**; **no torque tool: jack nuts by hand only**; the jacks bought come with nuts as shown on the seller's website, "subject to the actual goods received" |
+| 2026-12-16 | You | Message 8 (no attachments): prices accepted as quoted (your decision); one-line confirmation asked for Y1 and the TI sources before parts are bought; hand-tightened jack nuts accepted, ask before fitting if nuts are missing; sample photos of both sides. Then pay. Message 2 is no longer needed |

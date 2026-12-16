@@ -408,3 +408,31 @@ MESSAGES.append(dict(
     intro="No attachments: PCBWay already has both files (it uploaded the notes PDF revision 2 to the order as "
           "\"stage1_iv_pcbway_assembly_notes (2).pdf\").",
     after="Reading the answer: the same checks as for message 6 (`quote_reply/README.md` §6)."))
+
+MSG_QUOTE_ACCEPT = """Subject: Re: quotation T-2Y4W1214178A - answers in the BOM
+
+Hello,
+
+thank you for the answers and for updating the quotation. I accept the updated quotation and will pay for the order.
+
+Before you buy the parts, please confirm in one line that the updated BOM has:
+1. Y1: ECS-76.8-18-5PXEN-TR (or, only if that was not available, JSCJ CJ03-076802020B20), and no other crystal;
+2. U2, U3, U4, U5, U8: bought from a TI-authorised source (TI.com, Digi-Key, Mouser or Arrow).
+
+J4-J7: tightening the nuts by hand is fine; I will tighten them myself. If the sockets arrive without nuts, please tell me before fitting them (do not use M6 x 1.0 nuts).
+
+Please send the sample photos of both sides before soldering the through-hole parts, as described in the PDF (revision 2).
+
+Thank you,
+<name>"""
+
+MESSAGES.append(dict(
+    n=8, when="After PCBWay's answer of 2026-12-16 (quotation updated; cleaning as requested; no torque tool)",
+    title="Accept the updated quotation",
+    purpose="Accept the prices as quoted (owner's decision), get a one-line confirmation of the two part points "
+            "(Y1, TI sources), settle the jack nuts and remind of the sample photos",
+    needed="Send, then pay",
+    text=MSG_QUOTE_ACCEPT,
+    intro="No attachments. After this, message 2 is not needed: PCBWay already has every file, the notes PDF "
+          "revision 2 and a Chinese note for its factory.",
+    after="When PCBWay confirms which Y1 it buys, update the order of record (`quote_reply/README.md` §6)."))
