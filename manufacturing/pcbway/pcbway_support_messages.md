@@ -13,7 +13,7 @@ Where to send: PCBWay's online chat or **service@pcbway.com**, or the message th
 | 5 | Optional, before shipping | Check the four things most likely to go wrong | Optional |
 | 6 | Reply to the component quotation T-2Y4W1214178A (received 2026-12-14) | Y1 replacement, R14 and R30 confirmations, price and sourcing questions, and the two instruction changes forced by PCBWay's policies (no loose parts, no returned parts) | Send now, as a reply to PCBWay's e-mail |
 | 7 | After PCBWay's answer of 2026-12-15 (notes PDF revision 2 uploaded; BOM and cleaning being checked) | Make sure only the revision 2 PDF is used, confirm the order's assembly text was replaced, and get the open answers (cleaning, torque tool, jack nuts) with the updated quotation | Send now, as a reply to PCBWay's e-mail of 2026-12-15 |
-| 8 | After PCBWay's answer of 2026-12-16 (quotation updated; cleaning as requested; no torque tool) | Accept the prices as quoted (owner's decision), get a one-line confirmation of the two part points (Y1, TI sources), settle the jack nuts and remind of the sample photos | Send, then pay |
+| 8 | After PCBWay's updated quotation of 2026-12-16 (Y1 = ECS-76.8-18-5PXEN-TR; TI parts from Mouser; jacks with nuts; cleaning as requested; no torque tool) | Accept the quotation (prices accepted as quoted: owner's decision), have the PCB size checked (107.25 x 62.25 mm, not the page default 100 x 100 mm) and remind of the sample photos | Send, then pay |
 
 ## 1. Before ordering: process questions
 
@@ -172,20 +172,16 @@ Reading the answer: the same checks as for message 6 (`quote_reply/README.md` §
 
 ## 8. Accept the updated quotation
 
-No attachments. After this, message 2 is not needed: PCBWay already has every file, the notes PDF revision 2 and a Chinese note for its factory.
+No attachments. If the order page already shows 107.25 x 62.25 mm, delete the PCB-size paragraph. After this, message 2 is not needed: PCBWay already has every file, the notes PDF revision 2 and a Chinese note for its factory.
 
 ```
 Subject: Re: quotation T-2Y4W1214178A - answers in the BOM
 
 Hello,
 
-thank you for the answers and for updating the quotation. I accept the updated quotation and will pay for the order.
+thank you for the updated quotation. I accept it and will pay for the order.
 
-Before you buy the parts, please confirm in one line that the updated BOM has:
-1. Y1: ECS-76.8-18-5PXEN-TR (or, only if that was not available, JSCJ CJ03-076802020B20), and no other crystal;
-2. U2, U3, U4, U5, U8: bought from a TI-authorised source (TI.com, Digi-Key, Mouser or Arrow).
-
-J4-J7: tightening the nuts by hand is fine; I will tighten them myself. If the sockets arrive without nuts, please tell me before fitting them (do not use M6 x 1.0 nuts).
+One point to check before production: the PCB size. The board is 107.25 x 62.25 mm (the board outline in the Gerber files), but the order page showed the default size of 100 x 100 mm. Please make sure the PCB is made and quoted at 107.25 x 62.25 mm.
 
 Please send the sample photos of both sides before soldering the through-hole parts, as described in the PDF (revision 2).
 
