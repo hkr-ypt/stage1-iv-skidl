@@ -9,6 +9,10 @@ submitted to JLCPCB.
 the JLCPCB quote page field by field and says what to select, what to
 upload and what to paste.
 
+**Ordering from PCBWay instead?** Use [`../pcbway/`](../pcbway/README.md):
+PCBWay Turnkey fits all 123 parts. It reuses this package's Gerbers, part
+choices (the order of record) and part data, and some of its procedures.
+
 ## What is here
 
 | Path | What it is |

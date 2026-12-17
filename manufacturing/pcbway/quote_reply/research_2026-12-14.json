@@ -1,0 +1,1871 @@
+{
+ "about": "Research record for the reply to PCBWay quotation T-2Y4W1214178A, 2026-12-14: Y1 substitute search (two finders, one adversarial verifier), price comparison of quoted lines against authorised distributors (two researchers, one verifier), PCBWay policy pages. Values as read live that day; see quote_reply/README.md for the conclusions.",
+ "y1_finder_distributor": {
+  "candidates": [
+   {
+    "mpn": "ECS-76.8-18-5PXEN-TR",
+    "maker": "ECS Inc. International",
+    "frequency_mhz": "7.68",
+    "mode": "Fundamental",
+    "cl_pf": "18",
+    "esr_max_ohm": "60 (CSM-7X datasheet ESR table, 7.000-8.999 MHz: 60 ohm max; Digi-Key also lists 60 ohm)",
+    "tolerance_ppm": "+/-30 @25C (CSM-7X standard; tolerance code blank = std)",
+    "stability_ppm": "+/-50 (option E)",
+    "temp_range": "-40 to +85 C (option N); Digi-Key lists -40..85 C",
+    "package": "HC-49/US SMD (ECS CSM-7X series, 5PX = 4.3 mm max height), resistance-weld metal can",
+    "body_mm": "11.35 max x 4.8 max x 4.3 max (datasheet); Digi-Key 11.40 x 4.80 x 4.30",
+    "terminal_or_land_pattern": "CSM-7X datasheet (https://ecsxtal.com/store/pdf/csm-7x.pdf, Fig.1/Fig.2): lead inner ends 4.4 mm apart, overall lead span 13.2 mm max, lead width 0.63+/-0.12. Suggested land: two pads 5.5 x 2.0 mm, 4.0 mm gap, 15.0 mm overall (pads span |x| = 2.0 to 7.5 mm from centre). Drive level 500 uW max. Crystal symmetrical.",
+    "footprint_fit": "yes. Board pads (KiCad file libraries/footprints/Crystal.pretty/Crystal_SMD_HC49-SD.kicad_mod: pads at x=+/-4.25, size 4.5 x 2.0) occupy |x| = 2.0 to 6.5 mm, i.e. inner edges 4.0 mm apart, outer edges 13.0 mm apart. ECS land has the identical 4.0 mm gap and 2.0 mm width; board pads are only 1.0 mm shorter outboard. Leads run |x| = 2.2 to <=6.6 mm, so they sit on the board pads (worst-case tip overhang 0.1 mm). Body 11.35 x 4.8 fits the 11.5 x 4.8 outline.",
+    "stock": [
+     {
+      "distributor": "Digi-Key",
+      "distributor_part_no": "XC1688CT-ND (cut tape); XC1688TR-ND (T&R); XC1688DKR-ND (Digi-Reel)",
+      "stock_qty": "10,787",
+      "unit_price_usd": "0.45 @1; 0.394 @10; 0.3732 @25 (cut tape)",
+      "packaging_min_qty": "Cut tape from 1 pc; T&R 1,000",
+      "url": "https://www.digikey.com/en/products/detail/ecs-inc/ECS-76-8-18-5PXEN-TR/2213790",
+      "verified_live": true
+     },
+     {
+      "distributor": "Newark (Farnell/element14 group) - via findchips aggregator",
+      "distributor_part_no": "ECS-76.8-18-5PXEN-TR",
+      "stock_qty": "1,261 (aggregator figure)",
+      "unit_price_usd": "0.2045-0.2886 range (aggregator)",
+      "packaging_min_qty": "unverified",
+      "url": "https://www.findchips.com/search/ECS-76.8-18-5PXEN-TR",
+      "verified_live": false
+     },
+     {
+      "distributor": "Avnet Americas - via findchips aggregator",
+      "distributor_part_no": "ECS-76.8-18-5PXEN-TR",
+      "stock_qty": "2,000 (aggregator figure, tape and reel)",
+      "unit_price_usd": "0.2192-0.3108 range (aggregator)",
+      "packaging_min_qty": "unverified (listed as Tape and Reel)",
+      "url": "https://www.findchips.com/search/ECS-76.8-18-5PXEN-TR",
+      "verified_live": false
+     }
+    ],
+    "datasheet_url": "https://ecsxtal.com/store/pdf/csm-7x.pdf",
+    "concerns": "Best overall match: CL 18 pF (inside preferred 12-18 pF), ESR 60 ohm, -40..+85 C, +/-30, +/-50 ppm (same stability class as approved part, tolerance +/-30 vs +/-20). Not stocked at LCSC (no LCSC listing found). Mouser/Farnell/Arrow pages could not be read (503), so stock there is unverified. Note the MPN frequency code '76.8' = 7.68 MHz per ECS frequency-abbreviation scheme (Digi-Key frequency field 7.68 MHz). Digi-Key manufacturer lead time 17 weeks if stock drains."
+   },
+   {
+    "mpn": "ABLS-7.680MHZ-R60-D4-T",
+    "maker": "Abracon LLC",
+    "frequency_mhz": "7.680",
+    "mode": "Fundamental (AT, standard)",
+    "cl_pf": "18 (standard CL, field left blank in P/N)",
+    "esr_max_ohm": "60 (custom ESR option R60; standard table would be 100 ohm for 6.000-7.999 MHz)",
+    "tolerance_ppm": "+/-30 (code 4)",
+    "stability_ppm": "+/-50 (stability field blank = std +/-50)",
+    "temp_range": "-40 to +85 C (code D)",
+    "package": "HC49/US (AT49) SMD, resistance weld",
+    "body_mm": "11.4+/-0.2 x 4.7+/-0.15 x 4.2 max",
+    "terminal_or_land_pattern": "ABLS datasheet p.3 (https://abracon.com/Resonators/ABLS.pdf): lead inner ends 4.88+/-0.2 mm apart, overall 12.7+/-0.6 mm, lead width 0.6 +0.2/-0.1. Recommended land: pads 5.6 x 2.1 mm at 9.5 mm centres (|x| = 1.95 to 7.55 mm). Drive level 100 uW typ, 1000 uW max.",
+    "footprint_fit": "yes. Board pads |x| = 2.0-6.5 mm, 2.0 mm wide (inner edges 4.0 mm, outer 13.0 mm). Leads run |x| = 2.34-2.54 (inner) to 6.35 nominal / 6.65 worst-case (outer): fully on pad nominally, worst-case 0.15 mm tip overhang. Maker land is 1 mm longer outboard and 0.1 mm wider; the board pad still covers the whole lead foot.",
+    "stock": [
+     {
+      "distributor": "Digi-Key",
+      "distributor_part_no": "535-ABLS-7.680MHZ-R60-D4-TCT-ND (cut tape); 535-ABLS-7.680MHZ-R60-D4-TTR-ND (T&R); 535-ABLS-7.680MHZ-R60-D4-TDKR-ND",
+      "stock_qty": "1,000",
+      "unit_price_usd": "0.61 @1; 0.532 @10; 0.5032 @25 (cut tape)",
+      "packaging_min_qty": "Cut tape from 1 pc; T&R 1,000",
+      "url": "https://www.digikey.com/en/products/result?keywords=ABLS-7.680MHZ-R60-D4-T",
+      "verified_live": true
+     }
+    ],
+    "datasheet_url": "https://abracon.com/Resonators/ABLS.pdf",
+    "concerns": "Electrically as good as candidate 1 (18 pF, 60 ohm, -40..85 C). Only one authorised source seen (Digi-Key, 1,000 pcs, manufacturer lead time 25 weeks); costs more than the ECS part. Not at LCSC (LCSC only lists the 100-ohm ABLS-7.680MHZ-D-4-Y-T, 0 stock). Digi-Key product detail URL was a 404 at digikey.com/en/products/detail/abracon-llc/ABLS-7-680MHZ-R60-D4-T/ without the ID; data was read from the keyword-search page, which rendered the product."
+   },
+   {
+    "mpn": "QT49S-7.680MAHJ-T",
+    "maker": "QST (QST Products / TXC group; element14 and Newark list it under TXC)",
+    "frequency_mhz": "7.680",
+    "mode": "Fundamental",
+    "cl_pf": "18 (code J)",
+    "esr_max_ohm": "80 (QT49S datasheet: 5-10 MHz 80 ohm max)",
+    "tolerance_ppm": "+/-30 (code A)",
+    "stability_ppm": "+/-30 over -40..+85 C (code H)",
+    "temp_range": "-40 to +85 C",
+    "package": "QT49S HC-49S/US SMD, resistance-welded metal can",
+    "body_mm": "11.4+/-0.05 x 4.8 max x 3.8+/-0.3 (datasheet); Digi-Key 11.40 x 4.80 x 4.10 max",
+    "terminal_or_land_pattern": "QT49S datasheet p.2 (https://www.qstproducts.com/Crystal/QT49S.pdf): leads 4.5 mm max each, inner gap 4.88 max, overall 12.7+/-0.5. Suggested layout: pads 5.5 x 2.0 mm, 4.0 mm gap (|x| = 2.0 to 7.5 mm). Drive level 1-500 uW (100 uW typ).",
+    "footprint_fit": "yes. Maker land has the same 4.0 mm inner gap and 2.0 mm width as the board; board pads are 1.0 mm shorter outboard (end at |x| = 6.5). Leads span |x| ~2.44 to 6.35 nominal (6.6 worst case), so they land on the 4.5 x 2.0 board pads.",
+    "stock": [
+     {
+      "distributor": "Digi-Key",
+      "distributor_part_no": "4981-QT49S-7.680MAHJ-TCT-ND (cut tape); 4981-QT49S-7.680MAHJ-TTR-ND; 4981-QT49S-7.680MAHJ-TDKR-ND",
+      "stock_qty": "1,277",
+      "unit_price_usd": "0.39 @1; 0.342 @10; 0.3236 @25 (cut tape)",
+      "packaging_min_qty": "Cut tape from 1 pc; T&R 1,000",
+      "url": "https://www.digikey.com/en/products/detail/qst/QT49S-7-680MAHJ-T/21689990",
+      "verified_live": true
+     },
+     {
+      "distributor": "Newark - via findchips aggregator",
+      "distributor_part_no": "QT49S-7.680MAHJ-T",
+      "stock_qty": "108 (aggregator figure)",
+      "unit_price_usd": "0.2025-0.2992 range (aggregator)",
+      "packaging_min_qty": "unverified",
+      "url": "https://www.findchips.com/search/QT49S-7.680MAHJ-T",
+      "verified_live": false
+     },
+     {
+      "distributor": "element14 China (cn.element14.com, order code 4200040)",
+      "distributor_part_no": "4200040",
+      "stock_qty": "unverified (page returned 503; a search snippet showed '318 In Stock')",
+      "unit_price_usd": "unverified",
+      "packaging_min_qty": "unverified",
+      "url": "https://cn.element14.com/txc/qt49s-7-680mahj-t/xtal-7-68mhz-18pf-smd-12-7mm-x/dp/4200040",
+      "verified_live": false
+     }
+    ],
+    "datasheet_url": "https://www.qstproducts.com/Crystal/QT49S.pdf",
+    "concerns": "ESR 80 ohm max is exactly at the required limit (60 ohm parts above are better). Tighter temperature stability (+/-30 ppm over -40..85 C) than the approved part. Lower profile (3.8 mm). LCSC lists only the sibling QT49S-7.680MAAJ-T (C7267549), 0 stock."
+   },
+   {
+    "mpn": "ECS-76.8-18-5PX-GM-TR",
+    "maker": "ECS Inc. International",
+    "frequency_mhz": "7.68",
+    "mode": "Fundamental",
+    "cl_pf": "18",
+    "esr_max_ohm": "60 (CSM-7X ESR table, 7.000-8.999 MHz)",
+    "tolerance_ppm": "+/-30 (std)",
+    "stability_ppm": "+/-30 (option G)",
+    "temp_range": "-20 to +70 C (option M)",
+    "package": "HC-49/US SMD (CSM-7X, 5PX 4.3 mm max)",
+    "body_mm": "11.35 max x 4.8 max x 4.3 max (datasheet); Digi-Key 11.40 x 4.80 x 4.30",
+    "terminal_or_land_pattern": "Same CSM-7X drawing as ECS-76.8-18-5PXEN-TR: lead inner ends 4.4 mm apart, overall 13.2 max; suggested land 5.5 x 2.0 mm pads, 4.0 mm gap, 15.0 overall.",
+    "footprint_fit": "yes (same package as candidate 1: identical 4.0 mm gap / 2.0 mm width to the board pads; leads |x| = 2.2 to <=6.6 mm sit on board pads that end at 6.5 mm).",
+    "stock": [
+     {
+      "distributor": "Digi-Key",
+      "distributor_part_no": "50-ECS-76.8-18-5PX-GM-TRCT-ND (cut tape); 50-ECS-76.8-18-5PX-GM-TR-ND (T&R); 50-ECS-76.8-18-5PX-GM-TRDKR-ND",
+      "stock_qty": "1,711",
+      "unit_price_usd": "0.42 @1; 0.364 @10; 0.3444 @25 (cut tape)",
+      "packaging_min_qty": "Cut tape from 1 pc; T&R 1,000",
+      "url": "https://www.digikey.com/en/products/detail/ecs-inc/ECS-76-8-18-5PX-GM-TR/17802068",
+      "verified_live": true
+     },
+     {
+      "distributor": "Newark - via findchips aggregator",
+      "distributor_part_no": "ECS-76.8-18-5PX-GM-TR",
+      "stock_qty": "428 (aggregator figure)",
+      "unit_price_usd": "0.2143-0.3215 range (aggregator)",
+      "packaging_min_qty": "unverified",
+      "url": "https://www.findchips.com/search/ECS-76.8-18-5PX-GM-TR",
+      "verified_live": false
+     }
+    ],
+    "datasheet_url": "https://ecsxtal.com/store/pdf/csm-7x.pdf",
+    "concerns": "Meets the minimum -20..+70 C range only (not the preferred -40..+85 C). Otherwise equal to candidate 1 with tighter stability (+/-30 ppm). Avnet Americas shows 0 stock (findchips)."
+   },
+   {
+    "mpn": "CJ03-076802020B20",
+    "maker": "JSCJ (Jiangsu Changjing Electronics Technology Co., Ltd.)",
+    "frequency_mhz": "7.68",
+    "mode": "Fundamental",
+    "cl_pf": "20",
+    "esr_max_ohm": "70 (maker spec sheet 3.5: resonance resistance 70 ohm max)",
+    "tolerance_ppm": "+/-20",
+    "stability_ppm": "+/-20 (ref. 25 C)",
+    "temp_range": "-40 to +85 C",
+    "package": "HC-49/SMD (49SMD)",
+    "body_mm": "11.4+/-0.3 x 4.8+/-0.2 x 4.0+/-0.5 (lead span 12.7+/-0.6)",
+    "terminal_or_land_pattern": "JSCJ spec sheet p.4 (LCSC datasheet link): lead inner ends 4.88+/-0.2 mm apart, overall 12.7+/-0.6, lead width 0.75+/-0.3. Suggested pad layout: pads 6.0 x 2.0 mm at 9.0 mm centres (|x| = 1.5 to 7.5 mm). Drive level <300 uW.",
+    "footprint_fit": "yes. Leads |x| = 2.34-2.54 to 6.35 nominal (6.65 worst case) land on the board pads (|x| 2.0-6.5, 2.0 mm wide). Body width tolerance (up to 5.0 mm) can slightly exceed the 4.8 mm silkscreen outline; no copper conflict.",
+    "stock": [
+     {
+      "distributor": "LCSC",
+      "distributor_part_no": "C2875268",
+      "stock_qty": "4,875 (domestic 4,875 ship immediately; hasThirdPartyStock=false)",
+      "unit_price_usd": "0.0862 @5; 0.0763 @50; 0.0714 @150",
+      "packaging_min_qty": "Min buy 5 pcs (cut from 1,000-pc reel)",
+      "url": "https://www.lcsc.com/product-detail/C2875268.html (stock read from LCSC product API https://wmsc.lcsc.com/ftps/wm/product/detail?productCode=C2875268)",
+      "verified_live": true
+     }
+    ],
+    "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/e92e8f5acd3d2be2d79ad4ecacef5982.pdf?productCode=C2875268",
+    "concerns": "Same CL (20 pF) as the approved Huiyuan part, which the owner already accepted, but outside the preferred 12-18 pF. ESR 70 ohm (meets <=80; worse than the 60 ohm original). Best local (China/LCSC) option with good tolerance/stability; easiest for PCBWay to buy. Whether LCSC is an authorised channel for JSCJ was not verified (LCSC own stock, not third-party)."
+   },
+   {
+    "mpn": "S1T76800ZWJAC",
+    "maker": "JYJE (Shenzhen Jingyoujia Electronic Co., Ltd.)",
+    "frequency_mhz": "7.68",
+    "mode": "Fundamental",
+    "cl_pf": "20",
+    "esr_max_ohm": "70 per LCSC parameter list; series datasheet table gives 60 ohm max for 7.000-10.000 MHz (conflict, take 70)",
+    "tolerance_ppm": "+/-20 (LCSC)",
+    "stability_ppm": "+/-30 (LCSC)",
+    "temp_range": "-40 to +85 C (LCSC)",
+    "package": "S1T 49SSMD (HC-49S SMD), current-weld sealed",
+    "body_mm": "width 4.6+/-0.1, overall lead span 12.2+/-0.3, can 10.2 max long, height 4.0 max (M) / 3.5 / 3.2 / 3.0 max for M2/M3/M4 variants (which variant this P/N is: unverified)",
+    "terminal_or_land_pattern": "JYJE S1T datasheet: lead length 3.75 mm, inner gap 4.4 mm typ, overall 12.2+/-0.3, lead width 0.75+/-0.1. No recommended land pattern given. Drive level 10-50 uW typical.",
+    "footprint_fit": "yes (by terminal dimensions; no maker land pattern). Leads |x| = 2.2 to ~6.1-6.25 mm sit fully inside board pads |x| = 2.0-6.5 mm.",
+    "stock": [
+     {
+      "distributor": "LCSC",
+      "distributor_part_no": "C2149327",
+      "stock_qty": "835 (domestic, ship immediately; hasThirdPartyStock=false)",
+      "unit_price_usd": "0.1319 @5; 0.1081 @50; 0.0962 @150",
+      "packaging_min_qty": "Min buy 5 pcs (1,000-pc reel)",
+      "url": "https://www.lcsc.com/product-detail/C2149327.html (stock read from https://wmsc.lcsc.com/ftps/wm/product/detail?productCode=C2149327)",
+      "verified_live": true
+     }
+    ],
+    "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/81f0ab5d031f2307dccebf109d0fab90.pdf?productCode=C2149327",
+    "concerns": "CL 20 pF (accepted but not preferred). The datasheet is a generic series sheet; ESR conflict (60 vs 70 ohm), and its 'drive level 10-50 uW typical' is lower than the >=100 uW typical asked for, so drive margin is unclear. Do not confuse with S1C76800ZWJAC (C2149376), which is the through-hole HC-49S and does NOT fit."
+   },
+   {
+    "mpn": "QT49S-7.680MBBK-T",
+    "maker": "QST",
+    "frequency_mhz": "7.680",
+    "mode": "Fundamental",
+    "cl_pf": "20 (code K)",
+    "esr_max_ohm": "80 (QT49S datasheet, 5-10 MHz)",
+    "tolerance_ppm": "+/-50 (code B)",
+    "stability_ppm": "+/-50 over -20..+70 C (code B)",
+    "temp_range": "-20 to +70 C",
+    "package": "QT49S HC-49S/US SMD",
+    "body_mm": "11.4 x 4.8 max x 3.8+/-0.3 (datasheet); Digi-Key 4.10 max height",
+    "terminal_or_land_pattern": "Same QT49S drawing as candidate 3: leads 4.5 max, inner gap 4.88 max, overall 12.7+/-0.5; suggested pads 5.5 x 2.0, 4.0 mm gap.",
+    "footprint_fit": "yes (same package as QT49S-7.680MAHJ-T).",
+    "stock": [
+     {
+      "distributor": "Digi-Key",
+      "distributor_part_no": "4981-QT49S-7.680MBBK-TCT-ND (cut tape); 4981-QT49S-7.680MBBK-TTR-ND; 4981-QT49S-7.680MBBK-TDKR-ND",
+      "stock_qty": "216",
+      "unit_price_usd": "0.38 @1; 0.333 @10 (cut tape)",
+      "packaging_min_qty": "Cut tape from 1 pc",
+      "url": "https://www.digikey.com/en/products/detail/qst/QT49S-7-680MBBK-T/26975111",
+      "verified_live": true
+     }
+    ],
+    "datasheet_url": "https://www.qstproducts.com/Crystal/QT49S.pdf",
+    "concerns": "Weak fallback only: +/-50 ppm tolerance (worse than the preferred +/-30), CL 20 pF, -20..+70 C only, ESR 80 ohm at the limit."
+   },
+   {
+    "mpn": "ABLS-7.680MHZ-D-4-Y-T",
+    "maker": "Abracon LLC",
+    "frequency_mhz": "7.680",
+    "mode": "Fundamental (AT)",
+    "cl_pf": "18 (standard)",
+    "esr_max_ohm": "100 (standard ESR for 6.000-7.999 MHz per ABLS Table 1; Digi-Key and LCSC also show 100 ohm)",
+    "tolerance_ppm": "+/-30 (code 4)",
+    "stability_ppm": "+/-30 (code Y)",
+    "temp_range": "-40 to +85 C (code D)",
+    "package": "HC49/US (AT49) SMD",
+    "body_mm": "11.4+/-0.2 x 4.7+/-0.15 x 4.2 max",
+    "terminal_or_land_pattern": "Same ABLS drawing as candidate 2: lead inner ends 4.88+/-0.2 apart, overall 12.7+/-0.6; land 5.6 x 2.1 at 9.5 mm centres.",
+    "footprint_fit": "yes (same package as ABLS-7.680MHZ-R60-D4-T).",
+    "stock": [
+     {
+      "distributor": "Digi-Key",
+      "distributor_part_no": "535-14940-1-ND (cut tape); 535-14940-2-ND (T&R); 535-14940-6-ND (Digi-Reel)",
+      "stock_qty": "1,048",
+      "unit_price_usd": "0.25 @1; 0.217 @10 (cut tape)",
+      "packaging_min_qty": "Cut tape from 1 pc",
+      "url": "https://www.digikey.com/en/products/detail/abracon-llc/ABLS-7-680MHZ-D-4-Y-T/9997848",
+      "verified_live": true
+     },
+     {
+      "distributor": "LCSC",
+      "distributor_part_no": "C1986495",
+      "stock_qty": "0",
+      "unit_price_usd": "1.5465 @1 (listed, no stock)",
+      "packaging_min_qty": "min 1",
+      "url": "https://www.lcsc.com/product-detail/C1986495.html (API https://wmsc.lcsc.com/ftps/wm/product/detail?productCode=C1986495)",
+      "verified_live": true
+     }
+    ],
+    "datasheet_url": "https://abracon.com/Resonators/ABLS.pdf",
+    "concerns": "FAILS the <=80 ohm ESR requirement (100 ohm = the absolute maximum). Listed only for completeness; prefer the R60 (60 ohm) version of the same part."
+   }
+  ],
+  "original_part_status": "Huiyuan HY7680M49SSMDOB2R20 / LCSC C5265772 is OUT OF STOCK at LCSC as of 2026-12-14. The live LCSC product API (https://wmsc.lcsc.com/ftps/wm/product/detail?productCode=C5265772) returns stockNumber 0, domestic 0, overseas 0, hasThirdPartyStock false, isPreSale false. The listing is still active (min buy 5; reel 2,000; list price $0.0873 @5). The HTML product pages https://www.lcsc.com/product-detail/C5265772.html and https://jlcpcb.com/partdetail/C5265772 render stock with JavaScript, so their static HTML shows no stock figure. Findchips (https://www.findchips.com/search/HY7680M49SSMDOB2R20) still shows \"LCSC 6,445, $0.0448-0.0873\", but that is a stale cached figure and the live LCSC API contradicts it. No other distributor lists this part. Specs confirmed on the LCSC page: 7.68 MHz, CL 20 pF, ESR 60 ohm, +/-20 ppm, +/-50 ppm, -40..+85 C, HC-49S-SMD.",
+  "searched": "Pages that loaded:\n(1) Digi-Key keyword search \"7.68MHz crystal HC-49\" (https://www.digikey.com/en/products/result?keywords=7.68MHz%20crystal%20HC-49). It returned 32 results, about 25 of which I read; the rest showed 0 stock. I also read the Digi-Key product pages for ECS-76.8-18-5PXEN-TR, ECS-76.8-18-5PX-GM-TR, ABLS-7.680MHZ-R60-D4-T (via keyword search), QT49S-7.680MAHJ-T, QT49S-7.680MBBK-T, ABLS-7.680MHZ-D-4-Y-T, HCM497680000ABJT and 049S2-7.680F18DTLJK.\n(2) LCSC product API (wmsc.lcsc.com/ftps/wm/product/detail) for C5265772, C2875268, C2149327, C2149376, C1986495, C518086, C7201419, C5729136, C7206208, C7267549, C240984 and others. The LCSC search API returned 403, and the LCSC/JLCPCB HTML pages are JS-rendered (no stock in the static HTML). I found the LCSC part codes through web search.\n(3) Maker datasheets. I read the text and rendered the drawings to check the land pattern for: ECS CSM-7X, Abracon ABLS, QST QT49S, the JSCJ CJ03-076802020B20 spec sheet and the JYJE S1T series sheet.\n(4) Findchips (aggregator, possibly stale; marked verified_live=false) for the Newark/Avnet figures.\n\nPages that could not be read:\n- Mouser (all URLs HTTP 503, mouser.cn 403)\n- Farnell/element14/Newark direct (503)\n- Arrow (503)\n- Avnet search (400)\n- Octopart (403)\nA direct curl probe of distributor sites was refused by this session's permission system. So stock at Mouser, Farnell, element14 and Arrow is unverified for every candidate.\n\nRejected:\n- Citizen HCM497680000ABJT (Digi-Key 2,627): ESR 100 ohm and only -10..+60 C.\n- HCM497680000AGJT / HCM497680000BBET (LCSC, 0 stock).\n- Suzhou Hangjing 049S2-7.680F18DTLJK and 049SS2-7.680F20DTNJ-H32K: Digi-Key Marketplace only. They are third-party listings, about 45 days to ship, $88 flat shipping, non-returnable.\n- Suzhou Liming 49MD-7.680-18-10-10/B (C518086, 0 stock).\n- 49MD-7.6-20-20-20/A (C240984): this is 7.6 MHz, not 7.68.\n- Through-hole parts: ECS-76.8-20-4X, ECS-76.8-20-1, HC-49/U-S7680000ABJB, JYJE S1C76800ZWJAC (C2149376), TROQ RB07680225 (C7206208).\n- TXC 9C-7.680 (obsolete) and CTS TS076F (0 stock).\n\nFootprint note: the task text says \"inner pad edges 6.5 mm apart, outer 10.5 mm\", which contradicts 4.5 x 2.0 mm pads at 8.5 mm centres. The repo footprint libraries/footprints/Crystal.pretty/Crystal_SMD_HC49-SD.kicad_mod has pads at x=+/-4.25 with size 4.5 (along the long axis) x 2.0. So the copper spans |x| = 2.0 to 6.5 mm: inner edges 4.0 mm apart, outer edges 13.0 mm apart. I used that geometry for all fit checks; it matches the 4.0 mm gap / 2.0 mm wide pads that ECS and QST recommend.\n\nLoad-capacitance note (no numbers given, since none were on the pages I read): with 18 pF C26/C27 the circuit load is roughly 9 pF plus strays. Any 18 or 20 pF crystal will therefore run slightly above nominal. This only shifts the frequency by a few tens of ppm and does not affect ADS1256 operation, which is why the owner already accepted 20 pF."
+ },
+ "y1_finder_makers": {
+  "candidates": [
+   {
+    "mpn": "ECS-76.8-18-5PXEN-TR",
+    "maker": "ECS Inc. (series CSM-7X, package code 5PX)",
+    "frequency_mhz": "7.68",
+    "mode": "Fundamental",
+    "cl_pf": "18",
+    "esr_max_ohm": "60 (CSM-7X ESR table: 60 ohm max for 7.000-8.999 MHz)",
+    "tolerance_ppm": "+/-30 (code: tolerance blank = standard +/-30)",
+    "stability_ppm": "+/-50 (code E)",
+    "temp_range": "-40..+85 C (code N)",
+    "package": "HC-49/US SMD, CSM-7X (5PX), 4.3 mm max height",
+    "body_mm": "11.4 x 4.8 x 4.3 max (DigiKey: 11.40 x 4.80 mm, 4.30 mm seated)",
+    "terminal_or_land_pattern": "ECS CSM-7X datasheet (https://ecsxtal.com/store/pdf/csm-7x.pdf, Fig. 1/2): leads 13.2 mm max overall, 4.4 mm between the inner lead ends, base 11.4 +/-0.1. Suggested land: two pads 5.5 mm long x 2.0 mm wide, 4.0 mm gap between them, 15.0 mm overall. Drive level 500 uW max.",
+    "footprint_fit": "YES. The repo footprint file (libraries/footprints/Crystal.pretty/Crystal_SMD_HC49-SD.kicad_mod) puts pads at x = +/-4.25 mm, 4.5 mm along the axis x 2.0 mm wide. That gives copper from 2.0 to 6.5 mm on each side of centre: a 4.0 mm inner gap and 13.0 mm overall. The task text's '6.5 / 10.5 mm' figures do not match the file. ECS's own land pattern has the same 4.0 mm inner gap and the same 2.0 mm pad width; only the outer end is shorter (13.0 vs 15.0 mm). The leads (4.4 mm inner, 13.2 mm max outer) land fully on the board pads, except that the lead tip may overhang the outer pad edge by up to 0.1 mm at maximum tolerance. Expect a smaller toe fillet than with the maker's pattern; this is fine for reflow.",
+    "stock": [
+     {
+      "distributor": "DigiKey",
+      "distributor_part_no": "XC1688CT-ND (Cut Tape); XC1688TR-ND (T&R 1000); XC1688DKR-ND (Digi-Reel)",
+      "stock_qty": "10,787",
+      "packaging_min_qty": "Cut tape from 1 pc",
+      "unit_price_usd": "0.45 @1, 0.394 @10, 0.3428 @100; 0.29794 @1000 reel",
+      "url": "https://www.digikey.com/en/products/detail/ecs-inc/ECS-76-8-18-5PXEN-TR/2213790",
+      "verified_live": true
+     },
+     {
+      "distributor": "Avnet Americas (figure taken from the findchips aggregator)",
+      "distributor_part_no": "ECS-76.8-18-5PXEN-TR",
+      "stock_qty": "2,000 (aggregator, no timestamp)",
+      "packaging_min_qty": "unverified",
+      "unit_price_usd": "0.2192 - 0.3108 (aggregator range)",
+      "url": "https://www.findchips.com/search/ECS-76.8-18-5PXEN-TR",
+      "verified_live": false
+     },
+     {
+      "distributor": "Newark / element14 / Farnell group (figure taken from findchips; Newark pages returned 503)",
+      "distributor_part_no": "ECS-76.8-18-5PXEN-TR",
+      "stock_qty": "1,261 (aggregator, no timestamp)",
+      "packaging_min_qty": "unverified",
+      "unit_price_usd": "0.2045 - 0.2886 (aggregator range)",
+      "url": "https://www.findchips.com/search/ECS-76.8-18-5PXEN-TR",
+      "verified_live": false
+     },
+     {
+      "distributor": "Mouser",
+      "distributor_part_no": "unverified",
+      "stock_qty": "unverified (mouser.com returned HTTP 503)",
+      "url": "https://www.mouser.com/ProductDetail/ECS/ECS-76.8-18-5PXEN-TR",
+      "verified_live": false
+     }
+    ],
+    "datasheet_url": "https://ecsxtal.com/store/pdf/csm-7x.pdf",
+    "concerns": "Best overall. Tolerance is +/-30 ppm against the approved part's +/-20 ppm. CL 18 pF is at the top of the preferred range and closer to the design than the approved 20 pF part. ESR 60 ohm is the same as the approved Huiyuan part. Deepest stock found, at several authorised channels. Manufacturer lead time is 17 weeks, which does not matter while stock exists."
+   },
+   {
+    "mpn": "ABLS-7.680MHZ-R60-D4-T",
+    "maker": "Abracon LLC (ABLS series, same series as board crystal Y2 ABLS-8.000MHZ-B2-T)",
+    "frequency_mhz": "7.68",
+    "mode": "Fundamental",
+    "cl_pf": "18 (CL field blank = standard 18 pF)",
+    "esr_max_ohm": "60 (custom ESR code R60; the standard ABLS ESR at 6.000-7.999 MHz is 100 ohm)",
+    "tolerance_ppm": "+/-30 (code 4)",
+    "stability_ppm": "+/-50 (stability field blank = +/-50)",
+    "temp_range": "-40..+85 C (code D)",
+    "package": "HC-49/US SMD (HC49/US (AT49) SMD), 11.4 x 4.7 x 4.2 mm",
+    "body_mm": "11.4 x 4.7 x 4.2 max",
+    "terminal_or_land_pattern": "Abracon ABLS datasheet rev AD p.3 (https://abracon.com/Resonators/ABLS.pdf): leads 12.7 +/-0.6 mm overall, 4.88 +/-0.2 mm between the inner lead ends, lead 0.6 mm thick. Recommended land: pads 5.6 mm long x 2.1 mm wide at 9.5 mm centres (3.9 mm inner gap, 15.1 mm overall). Drive level 100 uW typ, 1000 uW max.",
+    "footprint_fit": "YES. Nominal leads span 2.44 to 6.35 mm from centre; the board pads span 2.0 to 6.5 mm. Inner lead ends are 0.44 mm inside the pad edge. At worst-case maximum length (13.3 mm overall) the lead tip could overhang the 6.5 mm outer pad edge by about 0.15 mm. Board pad width 2.0 mm against Abracon's 2.1 mm: OK.",
+    "stock": [
+     {
+      "distributor": "DigiKey",
+      "distributor_part_no": "535-ABLS-7.680MHZ-R60-D4-TCT-ND (Cut Tape); 535-ABLS-7.680MHZ-R60-D4-TTR-ND (T&R); 535-ABLS-7.680MHZ-R60-D4-TDKR-ND (Digi-Reel)",
+      "stock_qty": "1,000 (shared across packaging)",
+      "packaging_min_qty": "Cut tape from 1 pc",
+      "unit_price_usd": "0.61 @1, 0.532 @10, 0.4625 @100; 0.40194 @1000 reel",
+      "url": "https://www.digikey.com/en/products/result?keywords=ABLS-7.680MHZ-R60-D4-T",
+      "verified_live": true
+     },
+     {
+      "distributor": "Other distributors (findchips)",
+      "stock_qty": "none listed (findchips: 'No results were found')",
+      "url": "https://www.findchips.com/search/ABLS-7.680MHZ-R60-D4-T",
+      "verified_live": false
+     }
+    ],
+    "datasheet_url": "https://abracon.com/Resonators/ABLS.pdf",
+    "concerns": "Electrically equal to the ECS part (18 pF, 60 ohm, +/-30, +/-50, -40..+85) and from the same maker and series as Y2. Stock is a single DigiKey lot of 1,000, with a 25-week manufacturer lead time and no second source seen. Do NOT confuse it with ABLS-7.680MHZ-D-4-Y-T, which is the standard 100 ohm ESR version."
+   },
+   {
+    "mpn": "QT49S-7.680MAHJ-T",
+    "maker": "QST (QST Products, LLC); element14 lists it under TXC",
+    "frequency_mhz": "7.68",
+    "mode": "Fundamental",
+    "cl_pf": "18 (code J)",
+    "esr_max_ohm": "80 (QT49S datasheet: 80 ohm max for 5-10 MHz fundamental)",
+    "tolerance_ppm": "+/-30 (code A)",
+    "stability_ppm": "+/-30 over -40..+85 C (code H)",
+    "temp_range": "-40..+85 C",
+    "package": "HC-49/US SMD (QT49S), height 3.8 +/-0.3 mm per datasheet (DigiKey: 4.10 mm max)",
+    "body_mm": "11.4 x 4.8 (base 11.4 +/-0.05; leads 12.7 +/-0.5 overall)",
+    "terminal_or_land_pattern": "QST QT49S datasheet rev 1.05 p.2 (https://www.qstproducts.com/Crystal/QT49S.pdf): leads 12.7 +/-0.5 mm overall, 4.88 mm max between the inner lead ends, each lead 4.5 mm max long. Suggested layout: pads 5.5 mm x 2.0 mm with a 4.0 mm gap (15.0 mm overall). Drive level 100 uW typ, 1-500 uW.",
+    "footprint_fit": "YES. Same 4.0 mm inner gap and 2.0 mm pad width as the board. The leads reach at most 6.6 mm from centre against the 6.5 mm pad edge, so the overhang is at most 0.1 mm.",
+    "stock": [
+     {
+      "distributor": "DigiKey",
+      "distributor_part_no": "4981-QT49S-7.680MAHJ-TCT-ND (Cut Tape); 4981-QT49S-7.680MAHJ-TTR-ND (T&R); 4981-QT49S-7.680MAHJ-TDKR-ND",
+      "stock_qty": "1,277",
+      "packaging_min_qty": "Cut tape from 1 pc",
+      "unit_price_usd": "0.39 @1, 0.342 @10, 0.2976 @100; 0.25858 @1000 reel",
+      "url": "https://www.digikey.com/en/products/detail/qst/QT49S-7-680MAHJ-T/21689990",
+      "verified_live": true
+     },
+     {
+      "distributor": "Newark (figure taken from findchips)",
+      "distributor_part_no": "QT49S-7.680MAHJ-T",
+      "stock_qty": "108 (aggregator, no timestamp)",
+      "unit_price_usd": "0.2025 - 0.2992 (aggregator range)",
+      "url": "https://www.findchips.com/search/QT49S-7.680MAHJ-T",
+      "verified_live": false
+     },
+     {
+      "distributor": "element14 China (order code 4200040)",
+      "distributor_part_no": "4200040",
+      "stock_qty": "unverified (page returned 503; a search snippet said 318)",
+      "url": "https://cn.element14.com/en-CN/txc/qt49s-7-680mahj-t/xtal-7-68mhz-18pf-smd-12-7mm-x/dp/4200040",
+      "verified_live": false
+     }
+    ],
+    "datasheet_url": "https://www.qstproducts.com/Crystal/QT49S.pdf",
+    "concerns": "ESR 80 ohm sits exactly at the required limit (60 ohm parts above are better). Best temperature stability of the set (+/-30 ppm over -40..+85). Lower profile (3.8 mm). Note that LCSC's QT49S-7.680MAAJ-T (C7267549) is a different code (-20..+70 C), reported out of stock in a search snippet (unverified)."
+   },
+   {
+    "mpn": "ECS-76.8-18-5PX-GM-TR",
+    "maker": "ECS Inc. (CSM-7X)",
+    "frequency_mhz": "7.68",
+    "mode": "Fundamental",
+    "cl_pf": "18",
+    "esr_max_ohm": "60",
+    "tolerance_ppm": "+/-30 (standard)",
+    "stability_ppm": "+/-30 (code G)",
+    "temp_range": "-20..+70 C (code M)",
+    "package": "HC-49/US SMD, CSM-7X 5PX (4.3 mm max)",
+    "body_mm": "11.4 x 4.8 x 4.3 max",
+    "terminal_or_land_pattern": "Same CSM-7X drawing as candidate 1: leads 13.2 mm max overall, 4.4 mm inner; suggested pads 5.5 x 2.0 mm, 4.0 mm gap, 15.0 mm overall.",
+    "footprint_fit": "YES (identical package to candidate 1).",
+    "stock": [
+     {
+      "distributor": "DigiKey",
+      "distributor_part_no": "50-ECS-76.8-18-5PX-GM-TRCT-ND (Cut Tape); 50-ECS-76.8-18-5PX-GM-TR-ND (T&R); 50-ECS-76.8-18-5PX-GM-TRDKR-ND",
+      "stock_qty": "1,711",
+      "packaging_min_qty": "Cut tape from 1 pc",
+      "unit_price_usd": "0.42 @1, 0.364 @10, 0.3164 @100",
+      "url": "https://www.digikey.com/en/products/detail/ecs-inc/ECS-76-8-18-5PX-GM-TR/17802068",
+      "verified_live": true
+     },
+     {
+      "distributor": "Newark (figure taken from findchips)",
+      "distributor_part_no": "ECS-76.8-18-5PX-GM-TR",
+      "stock_qty": "428 (aggregator)",
+      "unit_price_usd": "0.2143 - 0.3215",
+      "url": "https://www.findchips.com/search/ECS-76.8-18-5PX-GM-TR",
+      "verified_live": false
+     },
+     {
+      "distributor": "Avnet Americas (findchips)",
+      "stock_qty": "0",
+      "url": "https://www.findchips.com/search/ECS-76.8-18-5PX-GM-TR",
+      "verified_live": false
+     }
+    ],
+    "datasheet_url": "https://ecsxtal.com/store/pdf/csm-7x.pdf",
+    "concerns": "Meets only the minimum temperature range (-20..+70 C), not the preferred -40..+85. Otherwise as good as candidate 1, with tighter stability (+/-30)."
+   },
+   {
+    "mpn": "QT49S-7.680MBBK-T",
+    "maker": "QST",
+    "frequency_mhz": "7.68",
+    "mode": "Fundamental",
+    "cl_pf": "20 (code K)",
+    "esr_max_ohm": "80",
+    "tolerance_ppm": "+/-50 (code B)",
+    "stability_ppm": "+/-50 (-20..+70 C, code B)",
+    "temp_range": "-20..+70 C",
+    "package": "HC-49/US SMD (QT49S)",
+    "body_mm": "11.4 x 4.8",
+    "terminal_or_land_pattern": "Same QT49S drawing as candidate 3.",
+    "footprint_fit": "YES (same QT49S package as candidate 3).",
+    "stock": [
+     {
+      "distributor": "DigiKey",
+      "stock_qty": "216",
+      "packaging_min_qty": "Cut tape (price shown at qty 1)",
+      "unit_price_usd": "0.38 @1; 0.25179 @1000",
+      "url": "https://www.digikey.com/en/products/filter/crystals/171?keywords=7.68MHz",
+      "verified_live": true
+     }
+    ],
+    "datasheet_url": "https://www.qstproducts.com/Crystal/QT49S.pdf",
+    "concerns": "Weak: the +/-50 ppm tolerance is worse than the preferred +/-30, the temperature range is the minimum, and CL 20 pF matches the approved part but is outside the 12-18 pF preference. Low stock (216). The DigiKey stock figure comes from the parametric list page, not the detail page."
+   },
+   {
+    "mpn": "S1T76800ZWJAC",
+    "maker": "JYJE (LCSC C2149327)",
+    "frequency_mhz": "7.68",
+    "mode": "unverified (not on LCSC page)",
+    "cl_pf": "20",
+    "esr_max_ohm": "70 (LCSC parameter table)",
+    "tolerance_ppm": "+/-20",
+    "stability_ppm": "+/-30",
+    "temp_range": "-40..+85 C",
+    "package": "HC-49S-SMD",
+    "body_mm": "unverified",
+    "terminal_or_land_pattern": "unverified: both LCSC datasheet PDFs returned only a title page through the fetcher",
+    "footprint_fit": "uncertain. Generic HC-49S-SMD, which normally fits, but no terminal dimensions could be read.",
+    "stock": [
+     {
+      "distributor": "LCSC",
+      "distributor_part_no": "C2149327",
+      "stock_qty": "unverified (the LCSC page renders no stock through the fetcher; findchips has no listing)",
+      "url": "https://www.lcsc.com/product-detail/C2149327.html",
+      "verified_live": false
+     }
+    ],
+    "datasheet_url": "https://lcsc.com/datasheet/lcsc_datasheet_2409272302_JYJE-S1T76800ZWJAC_C2149327.pdf",
+    "concerns": "Electrically closest to the approved Huiyuan part (20 pF, +/-20 ppm, ESR 70 ohm, -40..+85), and PCBWay can buy it locally through LCSC. However, stock, dimensions and land pattern are all unverified. Ask PCBWay to check whether it is in stock."
+   },
+   {
+    "mpn": "ABLS-7.680MHZ-D-4-Y-T",
+    "maker": "Abracon LLC",
+    "frequency_mhz": "7.68",
+    "mode": "Fundamental",
+    "cl_pf": "18 (standard)",
+    "esr_max_ohm": "100 (DigiKey listing; ABLS datasheet Table 1: 100 ohm for 6.000-7.999 MHz)",
+    "tolerance_ppm": "+/-30 (code 4)",
+    "stability_ppm": "+/-30 (code Y)",
+    "temp_range": "-40..+85 C (code D)",
+    "package": "HC-49/US SMD (ABLS)",
+    "body_mm": "11.4 x 4.7 x 4.2 max",
+    "terminal_or_land_pattern": "Same ABLS drawing as candidate 2 (leads 12.7 +/-0.6 overall, 4.88 inner; land 5.6 x 2.1 mm at 9.5 mm centres).",
+    "footprint_fit": "YES (same ABLS package as candidate 2).",
+    "stock": [
+     {
+      "distributor": "DigiKey",
+      "distributor_part_no": "535-14940-1-ND (Cut Tape); 535-14940-2-ND (T&R); 535-14940-6-ND (Digi-Reel)",
+      "stock_qty": "1,048",
+      "packaging_min_qty": "Cut tape from 1 pc",
+      "unit_price_usd": "0.25 @1, 0.217 @10, 0.189 @100",
+      "url": "https://www.digikey.com/en/products/detail/abracon-llc/ABLS-7-680MHZ-D-4-Y-T/9997848",
+      "verified_live": true
+     },
+     {
+      "distributor": "LCSC",
+      "distributor_part_no": "C1986495",
+      "stock_qty": "unverified (a search snippet said out of stock)",
+      "url": "https://www.lcsc.com/product-detail/C1986495.html",
+      "verified_live": false
+     }
+    ],
+    "datasheet_url": "https://abracon.com/Resonators/ABLS.pdf",
+    "concerns": "FAILS the ESR <= 80 ohm requirement: its standard ESR of 100 ohm equals the absolute maximum. Use only as a last resort. Listed so that PCBWay does not pick it by mistake in place of the R60 version (candidate 2)."
+   }
+  ],
+  "original_part_status": "Huiyuan HY7680M49SSMDOB2R20 (LCSC C5265772), checked 2026-12-14. The sources conflict and LCSC's live stock could not be confirmed. (1) LCSC's product page (https://www.lcsc.com/product-detail/C5265772.html and https://lcsc.com/product-detail/Crystals_Huiyuan-crystal-HY7680M49SSMDOB2R20_C5265772.html) confirms the specs (7.68 MHz, CL 20 pF, ESR 60 ohm, +/-20 ppm, +/-50 ppm, -40..+85 C, HC-49S-SMD). The page renders NO stock or price through the fetcher, so LCSC stock is UNVERIFIED. The page also contained embedded text addressed to AI readers, which was ignored. (2) JLCPCB (https://jlcpcb.com/partdetail/HuiyuanCrystal-HY7680M49SSMDOB2R20/C5265772) shows specs only, with no stock figure. (3) The findchips aggregator (https://www.findchips.com/search/HY7680M49SSMDOB2R20), fetched today, lists one offer: LCSC, 6,445 pcs, $0.0448-$0.0873, with no timestamp, so the data may be stale. (4) A search-engine snippet of an LCSC page said 'In-Stock: 9872' (cached, undated, unverified). (5) PCBWay's own BOM (row 64/Y1, 'PCBWay Note') says: \"It's out of stock. Please recommend substitutes or you can supply this part to us.\" No distributor other than LCSC lists this part. Conclusion: treat it as unavailable to PCBWay. It may be worth asking PCBWay to recheck LCSC directly, since the aggregator shows LCSC stock.",
+  "searched": "Footprint: read libraries/footprints/Crystal.pretty/Crystal_SMD_HC49-SD.kicad_mod. Pads are at x = +/-4.25 mm, each 4.5 mm along the axis x 2.0 mm wide. That gives copper from 2.0 to 6.5 mm on each side of centre: a 4.0 mm inner gap and 13.0 mm overall (the task's '6.5/10.5 mm' description is inconsistent with the file). Every maker drawing read (ECS CSM-7X, Abracon ABLS, QST QT49S) has a recommended land with the same ~4.0 mm inner gap and ~2.0 mm width, only longer outward (15.0-15.1 mm overall), so all of these terminals land on the board pads.\n\nRead successfully: DigiKey product pages for ECS-76.8-18-5PXEN-TR, ECS-76.8-18-5PX-GM-TR, ABLS-7.680MHZ-D-4-Y-T, ABLS-7.680MHZ-R60-D4-T (via exact keyword search), QT49S-7.680MAHJ-T, HCM497680000ABJT, TS076F33CDT, and Suzhou Hangjing 049S2-7.680F18DTLJK. Also the DigiKey crystal parametric list for 7.68 MHz (https://www.digikey.com/en/products/filter/crystals/171?keywords=7.68MHz; 37 results, all in-stock rows read). Datasheets read: ECS CSM-7X, Abracon ABLS rev AD (ordering code: freq-CL-R<ESR>-Temp-Tol-Stab-Mode-T; standard CL 18 pF; standard ESR 100 ohm at 6-7.999 MHz; Y2's code 'B2' = -20..+70 C, +/-20 ppm), QST QT49S rev 1.05, and TI ADS1256 SBAS288K. TI's Table 17 'Sample Crystals' lists only Citizen 7.68 MHz 'CIA/53383' (a custom code) and ECS 8.0 MHz 'ECS-80-5-4', with C1/C2 of 5-20 pF and the statement 'Any crystal should work'. findchips search pages read for several MPNs. LCSC/JLCPCB product pages read for specs only (C5265772, C7267549, C2875268, C2149327, C7201419, C518086).\n\nMaker sweep results:\n- ECS: 5PXEN and 5PX-GM are in stock; ECS-76.8-18-4XEN (LCSC C6844208) and ECS-76.8-20-4X are through-hole and do not fit.\n- Abracon: R60-D4 and D-4-Y in stock; ABLS-7.68MHZ-D-4-H-T and ABLS-7.68MHZ-20-D-4-Y-T exist with the standard 100 ohm ESR (not checked further). ABC2-7.680MHZ-4-T is a 4-pad SMD and does not fit.\n- Citizen HCM49: all codes 100 ohm. HCM497680000ABJT has 2,627 at DigiKey but is -10..+60 C; AGJT (LCSC C7201419, 100 ohm), BBET (12 pF) and AAIT (16 pF) are 100 ohm with 0 stock at DigiKey.\n- CTS ATS-SM (TS076F23/33 C/I D/E T codes): 80 ohm, 0 stock, made to order with a 16-week lead time.\n- TXC 9C-7.680MAAJ-T and 9C-7.680MBBK-T: obsolete, 0 stock.\n- QST QT49S: in stock.\n- Suzhou Hangjing 049S2-7.680F18DTLJK (18 pF, 80 ohm): DigiKey Marketplace only, about 45-day ship, non-returnable. Excluded.\n- JSCJ CJ03-076802020B20 (LCSC C2875268, 20 pF, ESR not listed) and Suzhou Liming 49MD-7.680-18-10-10/B (C518086, ESR not shown): stock unverified, not shortlisted.\n- Fox, IQD, Raltron: no 7.68 MHz HC-49 SMD code found.\n- Suntsu, Ecliptek, MtronPTI, Cardinal, Kyocera, NDK, Diodes/Saronix, YXC, TKD, JGHC, Hosonic: no 7.68 MHz HC-49/US SMD code found in DigiKey's 7.68 MHz list or in web searches (YXC X49SM exists at other frequencies only).\n- No in-stock 12-16 pF part with ESR <= 80 ohm was found.\n\nCould not read:\n- Mouser (all URLs HTTP 503); Farnell, element14 and Newark (503); Arrow (503); Avnet (400); Octopart (403); findchips detail pages (403, though findchips search pages worked).\n- LCSC and JLCPCB stock and prices (not rendered); m.lcsc.com (DNS not allowed).\n- A curl call to LCSC's product API was denied by the session's permission system and was not retried.\n- The JYJE S1T76800ZWJAC datasheet (title page only).\n- The Citizen HCM49 datasheet was not opened.\n\nStock figures for Avnet and Newark come from findchips (an aggregator without timestamps) and are marked verified_live=false."
+ },
+ "y1_verify": {
+  "verdicts": [
+   {
+    "mpn": "ECS-76.8-18-5PXEN-TR",
+    "rank": 1,
+    "exists_exact_code": true,
+    "meets_requirements": true,
+    "frequency_ok": true,
+    "fundamental": true,
+    "cl_pf_confirmed": "18 pF. Digi-Key page says 18pF, and the CSM-7X P/N guide reads '18' as 18 pF. https://ecsxtal.com/store/pdf/csm-7x.pdf ; https://www.digikey.com/en/products/detail/ecs-inc/ECS-76-8-18-5PXEN-TR/2213790",
+    "esr_confirmed": "60 ohm max. CSM-7X ESR table gives 7.000-8.999 MHz = 60 ohm, Fundamental. Digi-Key also says 60 Ohms.",
+    "tolerance_stability_temp": "Tolerance +/-30 ppm @25 C (datasheet 'Standard'; no tolerance letter in the P/N). Stability +/-50 ppm (option E) over -40..+85 C (option N). Digi-Key shows +/-30 ppm, +/-50 ppm, -40..85 C. Drive level 500 uW max. Aging +/-5 ppm in the first year.",
+    "fits_pads": "yes. Checked against the KiCad file libraries/footprints/Crystal.pretty/Crystal_SMD_HC49-SD.kicad_mod: pads at x=+/-4.25, size 4.5 (X) x 2.0 (Y), so the copper spans |x| = 2.0 to 6.5 mm (inner edges 4.0 mm apart, outer edges 13.0 mm apart). From the CSM-7X Fig.1, the lead inner ends are 4.4 mm apart (|x| = 2.2), the overall span is 13.2 max (|x| <= 6.6) and the leads are 0.63+/-0.12 wide, so each lead foot lies on its 2.0 mm wide pad. Worst-case toe overhang past the pad end is 0.1 mm. The ECS suggested land (Fig.2: 5.5 x 2.0 pads, 4.0 gap, 15.0 overall) has the same 4.0 mm gap and 2.0 mm width as the board; the board pads are only 1.0 mm shorter outboard. The base (11.4+/-0.1, can 11.35 max x 4.8 max) fits within the footprint's 11.4 x 4.7 fab outline and 13.5 x 5.7 courtyard.",
+    "stock_confirmed": "Digi-Key, read live: 10,787 in stock, Active. Cut tape XC1688CT-ND from 1 pc at $0.45 @1, $0.394 @10, $0.3732 @25. T&R XC1688TR-ND, Digi-Reel XC1688DKR-ND. Manufacturer lead time 17 weeks. https://www.digikey.com/en/products/detail/ecs-inc/ECS-76-8-18-5PXEN-TR/2213790 . Digi-Key China shows the same 10,787 at CNY 3.72 @1 incl. VAT: https://www.digikey.cn/en/products/detail/ecs-inc/ECS-76-8-18-5PXEN-TR/2213790",
+    "corrections": "All electrical and package claims are confirmed. Stock is confirmed at Digi-Key only. The Newark (1,261) and Avnet (2,000) figures from findchips are not verifiable: findchips now returns 'No results' for this MPN, Mouser returned 503 and a bot block, and Newark returned 503/403. Treat them as unverified. A correction to the task text, not to the researcher: the task says the pad inner edges are 6.5 mm apart and the outer edges 10.5 mm apart, which is wrong. The KiCad pad's 4.5 mm side runs along the crystal axis, so the inner edges are 4.0 mm apart and the outer edges 13.0 mm apart, as the researcher stated. I did not verify whether LCSC stocks this part, because the LCSC search API returned 403/404."
+   },
+   {
+    "mpn": "CJ03-076802020B20",
+    "rank": 2,
+    "exists_exact_code": true,
+    "meets_requirements": true,
+    "frequency_ok": true,
+    "fundamental": true,
+    "cl_pf_confirmed": "20 pF. JSCJ spec sheet item 3.2 says 20pF, and the LCSC product page and API also say 20 pF. This is the same CL as the approved Huiyuan part; it is accepted but outside the preferred 12-18 pF.",
+    "esr_confirmed": "70 ohm max (JSCJ spec sheet 3.5, 'Resonance Resistance 70ohms Max'). The LCSC page lists no ESR.",
+    "tolerance_stability_temp": "+/-20 ppm tolerance and +/-20 ppm stability (ref. 25 C) over -40..+85 C (spec sheet 3.3, 3.4 and 3.9; the LCSC API gives the same). Drive level <300 uW. Aging +/-3 ppm/year. Fundamental mode (3.6).",
+    "fits_pads": "yes. JSCJ package drawing (spec sheet p.4): lead inner ends 4.88+/-0.2 apart (|x| = 2.34-2.54), overall 12.7+/-0.6 (|x| = 6.05-6.65), lead width 0.75+/-0.3, base 11.4+/-0.3 x 4.8+/-0.2, height 4.0+/-0.5. The leads land on the board pads (|x| 2.0-6.5, 2.0 wide), with a worst-case toe overhang of 0.15 mm. JSCJ's suggested pads are 6.0 x 2.0 at 9.0 mm centres (|x| 1.5-7.5), which is a superset of the board pad. At worst-case tolerance the body (up to 11.7 x 5.0) slightly exceeds the 11.4 x 4.7 fab outline but stays inside the 13.5 x 5.7 courtyard, so there is no copper conflict.",
+    "stock_confirmed": "LCSC, read live from LCSC's product API (https://wmsc.lcsc.com/ftps/wm/product/detail?productCode=C2875268): C2875268, stock 4,875 (domestic, all 'ship immediately'), hasThirdPartyStock=false, minimum buy 5. Prices $0.0862 @5, $0.0763 @50, $0.0714 @150. Supplied on a 1,000-pc reel; small quantities are cut from it. Product page: https://www.lcsc.com/product-detail/C2875268.html (its HTML did not render stock). Authorised channel confirmed: LCSC's JSCJ brand page https://www.lcsc.com/brand-detail/64.html shows the 'Authorised' label (isAuthorizedBrand=true).",
+    "corrections": "All claims are confirmed. The researcher had left LCSC's authorisation unverified; LCSC does flag JSCJ as an 'Authorised' brand. The pad-layout reading (6.0 x 2.0 pads at 9.0 mm centres) is correct. Seated height can be up to 4.5 mm (4.0+/-0.5). Datasheet: https://datasheet.lcsc.com/datasheet/pdf/e92e8f5acd3d2be2d79ad4ecacef5982.pdf?productCode=C2875268"
+   },
+   {
+    "mpn": "ABLS-7.680MHZ-R60-D4-T",
+    "rank": 3,
+    "exists_exact_code": true,
+    "meets_requirements": true,
+    "frequency_ok": true,
+    "fundamental": true,
+    "cl_pf_confirmed": "18 pF. The ABLS standard CL is 18 pF (the CL field is blank in the P/N), and Digi-Key says 18pF.",
+    "esr_confirmed": "60 ohm, set by the custom ESR code R60 (ABLS P/N guide: 'R[]: specify a value in ohm'). Digi-Key lists ESR 60 Ohms. Without R60, the standard ABLS ESR for 6.000-7.999 MHz is 100 ohm.",
+    "tolerance_stability_temp": "D = -40..+85 C. 4 = +/-30 ppm tolerance. The stability field is blank, which means the +/-50 ppm standard. Digi-Key shows +/-30 ppm, +/-50 ppm, -40..85 C. Drive level 100 uW typ, 1000 uW max.",
+    "fits_pads": "yes. ABLS datasheet p.3: leads 4.88+/-0.2 apart at the inner ends (|x| 2.34-2.54), overall 12.7+/-0.6 (|x| 6.05-6.65), lead width 0.6 +0.2/-0.1, body 11.4+/-0.2 x 4.7+/-0.15 x 4.2 max. The leads sit on the board pads (|x| 2.0-6.5), with a worst-case 0.15 mm toe overhang. The recommended land is 5.6 x 2.1 at 9.5 mm centres (|x| 1.95-7.55).",
+    "stock_confirmed": "Digi-Key, read live from the keyword results page, which rendered the product (https://www.digikey.com/en/products/result?keywords=ABLS-7.680MHZ-R60-D4-T): 1,000 in stock, Active. Cut tape 535-ABLS-7.680MHZ-R60-D4-TCT-ND from 1 pc at $0.61 @1, $0.532 @10, $0.5032 @25. Manufacturer lead time 25 weeks.",
+    "corrections": "All claims are confirmed. Digi-Key is the only source seen. Warn PCBWay that the 'R60' suffix is essential: the standard-ESR sibling ABLS-7.680MHZ-D-4-Y-T is 100 ohm and fails the requirement."
+   },
+   {
+    "mpn": "ECS-76.8-18-5PX-GM-TR",
+    "rank": 4,
+    "exists_exact_code": true,
+    "meets_requirements": true,
+    "frequency_ok": true,
+    "fundamental": true,
+    "cl_pf_confirmed": "18 pF (Digi-Key, and the P/N field '18').",
+    "esr_confirmed": "60 ohm max (CSM-7X table for 7.000-8.999 MHz; Digi-Key 60 Ohms).",
+    "tolerance_stability_temp": "+/-30 ppm tolerance (standard). Stability +/-30 ppm (option G) over -20..+70 C (option M). Digi-Key shows +/-30 ppm, +/-30 ppm, -20..70 C. This only meets the minimum temperature range, not the preferred -40..+85 C.",
+    "fits_pads": "yes. Same CSM-7X 5PX package as ECS-76.8-18-5PXEN-TR: lead inner ends 4.4 apart, overall 13.2 max, ECS land 5.5x2.0 pads with a 4.0 gap, so the leads sit on the board pads (|x| 2.0-6.5).",
+    "stock_confirmed": "Digi-Key, read live: 1,711 in stock, Active. Cut tape 50-ECS-76.8-18-5PX-GM-TRCT-ND from 1 pc at $0.42 @1, $0.364 @10, $0.3444 @25. Lead time 17 weeks. https://www.digikey.com/en/products/detail/ecs-inc/ECS-76-8-18-5PX-GM-TR/17802068",
+    "corrections": "All electrical and package claims are confirmed. The Newark figure of 428 from findchips could not be reproduced: findchips now shows no results for this ECS MPN, and Newark is blocked (403/503). Treat it as unverified."
+   },
+   {
+    "mpn": "QT49S-7.680MAHJ-T",
+    "rank": 5,
+    "exists_exact_code": true,
+    "meets_requirements": true,
+    "frequency_ok": true,
+    "fundamental": true,
+    "cl_pf_confirmed": "18 pF. Ordering code J = 18 pF per the QT49S datasheet p.2, and Digi-Key says 18pF.",
+    "esr_confirmed": "80 ohm max (QT49S datasheet: 5-10 MHz fundamental, 80 ohm max; Digi-Key 80 Ohms). This is exactly at the 80 ohm limit, with no margin.",
+    "tolerance_stability_temp": "A = +/-30 ppm @25 C. H = +/-30 ppm over -40..+85 C. Digi-Key shows +/-30, +/-30, -40..85 C. Drive level 1-500 uW (100 uW typ).",
+    "fits_pads": "yes. QT49S datasheet p.2: leads 4.5 max each, inner gap 4.88 max, overall 12.7+/-0.5 (outer |x| <= 6.6), lead width 0.8+/-0.2, base 11.4+/-0.05 x 4.8 max, height 3.8+/-0.3. The suggested layout is 5.5 x 2.0 pads with a 4.0 gap, the same gap and width as the board pads, which are 1.0 mm shorter outboard. The leads land on the board pads; worst-case overhang is 0.1 mm.",
+    "stock_confirmed": "Digi-Key, read live: 1,277 in stock, Active, not marked as a Marketplace product. Cut tape 4981-QT49S-7.680MAHJ-TCT-ND from 1 pc at $0.39 @1, $0.342 @10, $0.3236 @25. Lead time 6 weeks. https://www.digikey.com/en/products/detail/qst/QT49S-7-680MAHJ-T/21689990",
+    "corrections": "Confirmed. findchips shows Newark with 108 (listed under TXC) and TME with 0, but the Newark and element14-China pages returned 403, so stock outside Digi-Key is unverified. ESR is at the 80 ohm limit, which is why this ranks below the 60 ohm parts despite its better temperature stability."
+   },
+   {
+    "mpn": "QT49S-7.680MBBK-T",
+    "rank": 6,
+    "exists_exact_code": true,
+    "meets_requirements": true,
+    "frequency_ok": true,
+    "fundamental": true,
+    "cl_pf_confirmed": "20 pF (code K; Digi-Key 20pF). Accepted, but not preferred.",
+    "esr_confirmed": "80 ohm max (QT49S 5-10 MHz; Digi-Key 80 Ohms). At the limit.",
+    "tolerance_stability_temp": "B = +/-50 ppm tolerance, which is worse than the preferred +/-30. B = +/-50 ppm stability over -20..+70 C. Digi-Key shows +/-50, +/-50, -20..70 C.",
+    "fits_pads": "yes (same QT49S package as QT49S-7.680MAHJ-T).",
+    "stock_confirmed": "Digi-Key, read live: 216 in stock. Cut tape 4981-QT49S-7.680MBBK-TCT-ND from 1 pc at $0.38 @1, $0.333 @10, $0.3152 @25. Lead time 6 weeks. https://www.digikey.com/en/products/detail/qst/QT49S-7-680MBBK-T/26975111",
+    "corrections": "Confirmed. It meets only the hard minimums (ESR 80 at the limit, -20..+70 C, CL 20, and +/-50 ppm tolerance, which misses the +/-30 preference). Use only as a last resort. findchips shows no other distributor."
+   },
+   {
+    "mpn": "S1T76800ZWJAC",
+    "exists_exact_code": true,
+    "meets_requirements": false,
+    "frequency_ok": true,
+    "fundamental": true,
+    "cl_pf_confirmed": "20 pF, but only from the LCSC parameter list. The JYJE datasheet is a generic S1T series sheet ('Load Capacitance: Suggested by customer') that does not decode this ordering code.",
+    "esr_confirmed": "Conflict. LCSC says 70 ohm; the series datasheet table says 60 ohm max for 7.000-10.000 MHz. Either value is within 80.",
+    "tolerance_stability_temp": "+/-20 ppm tolerance, +/-30 ppm stability, -40..+85 C, all from LCSC only and not confirmable from the maker sheet. The maker sheet gives drive level as '10uw~50uw Typical', below the >=100 uW typical asked for, so drive margin is unclear.",
+    "fits_pads": "yes, by terminal dimensions; the maker gives no land pattern. Leads are 3.75 long, inner gap 4.4 typ, overall 12.2+/-0.3, 0.75+/-0.1 wide, so they span |x| = 2.2 to 6.1-6.25, inside the board pads (|x| 2.0-6.5). The height variant (M 4.0, M2 3.5, M3 3.2 or M4 3.0 mm max) is not identified by the P/N.",
+    "stock_confirmed": "LCSC, read live from the API (https://wmsc.lcsc.com/ftps/wm/product/detail?productCode=C2149327): C2149327, 835 in stock, minimum buy 5, $0.1319 @5. However, the LCSC JYJE brand page https://www.lcsc.com/brand-detail/12202.html has isAuthorizedBrand=false and no 'Authorised' label, so this is NOT confirmed as an authorised channel.",
+    "corrections": "Rejected for three reasons: (1) LCSC does not flag JYJE as an authorised brand, unlike JSCJ; (2) CL, tolerance, stability and temperature cannot be confirmed from the maker's document, which is a generic series sheet; (3) the typical drive level is 10-50 uW and ESR is conflicting (60 vs 70). The body width on the drawing reads 4.5 or 4.6+/-0.1 (the drawing is low resolution). Do not confuse it with S1C76800ZWJAC, the through-hole version."
+   },
+   {
+    "mpn": "ABLS-7.680MHZ-D-4-Y-T",
+    "exists_exact_code": true,
+    "meets_requirements": false,
+    "frequency_ok": true,
+    "fundamental": true,
+    "cl_pf_confirmed": "18 pF (Digi-Key; LCSC API).",
+    "esr_confirmed": "100 ohm (ABLS Table 1 for 6.000-7.999 MHz; Digi-Key 100 Ohms; LCSC 100 ohm). This FAILS the <=80 ohm requirement.",
+    "tolerance_stability_temp": "D = -40..+85 C, 4 = +/-30 ppm, Y = +/-30 ppm (Digi-Key and LCSC agree).",
+    "fits_pads": "yes (same ABLS package as ABLS-7.680MHZ-R60-D4-T).",
+    "stock_confirmed": "Digi-Key, read live: 1,048 in stock. Cut tape 535-14940-1-ND at $0.25 @1, $0.217 @10, $0.2056 @25. Lead time 14 weeks. https://www.digikey.com/en/products/detail/abracon-llc/ABLS-7-680MHZ-D-4-Y-T/9997848 . LCSC C1986495 has 0 in stock ($1.5465 @1), per the API at https://wmsc.lcsc.com/ftps/wm/product/detail?productCode=C1986495",
+    "corrections": "Confirmed as failing on ESR (100 ohm). The researcher's Digi-Key cut-tape pricing is confirmed; I also read $0.2056 @25."
+   }
+  ],
+  "recommendation": "BEST: ECS Inc. ECS-76.8-18-5PXEN-TR (Digi-Key cut tape XC1688CT-ND, 10,787 in stock, $0.45 @1). It matches the requirement best: 7.68 MHz fundamental, CL 18 pF (inside the preferred 12-18 pF), ESR 60 ohm max, +/-30 ppm tolerance and +/-50 ppm stability over -40..+85 C. That is the same stability class as the approved Huiyuan part, with tolerance +/-30 vs +/-20. ECS's suggested land has the same 4.0 mm inner gap and 2.0 mm width as the board's KiCad pads. Digi-Key, an authorised source, has the deepest stock, and Digi-Key China shows the same stock.\n\nRUNNER-UP: JSCJ CJ03-076802020B20 (LCSC C2875268, 4,875 in stock, minimum 5, $0.0862 @5). LCSC shows JSCJ as an 'Authorised' brand. This is a local China source, which PCBWay buys from first, and it is the closest drop-in for the approved part: same CL 20 pF, which the owner already accepted, +/-20 ppm tolerance, a better +/-20 ppm stability over -40..+85 C, and ESR 70 ohm max. It also gives supply from a different channel than Digi-Key.\n\nIf an 18 pF part from a second maker is wanted, use ABLS-7.680MHZ-R60-D4-T (Abracon, Digi-Key 1,000 in stock, $0.61 @1). It is electrically equal to the ECS part, but the R60 suffix is mandatory: the standard ABLS is 100 ohm. ECS-76.8-18-5PX-GM-TR (-20..+70 C only) and QT49S-7.680MAHJ-T (ESR 80 ohm, at the limit) also pass but rank lower; QT49S-7.680MBBK-T is a last resort.\n\nRejected: ABLS-7.680MHZ-D-4-Y-T (ESR 100 ohm) and JYJE S1T76800ZWJAC (LCSC marks the brand as not authorised, the maker datasheet is generic, and the typical drive level is 10-50 uW). The original Huiyuan HY7680M49SSMDOB2R20 (C5265772) has 0 stock at LCSC, which confirms it is out of stock.\n\nFootprint note for the reply: the KiCad Crystal_SMD_HC49-SD pads are 4.5 mm along the crystal axis at +/-4.25 mm, so the copper spans 2.0 to 6.5 mm from centre on each side (inner edges 4.0 mm apart, outer edges 13.0 mm apart). The task text's '6.5 mm / 10.5 mm' description is wrong. All passing candidates' leads, with inner ends at 2.2-2.54 mm from centre and outer ends at no more than 6.6 mm, sit on these pads.\n\nOnly Digi-Key and LCSC stock could be read live; Mouser, Newark, element14, Arrow and Octopart blocked automated reads."
+ },
+ "prices_a": {
+  "lines": [
+   {
+    "designator": "J4,J5,J6,J7",
+    "mpn": "930147000",
+    "pcbway_unit_usd": 27.626,
+    "assessment": "very high",
+    "note": "About 25x TME's live 1-piece price of $1.09, which has 1,465 in stock. It is still about 13x the 200-piece factory price at Digi-Key. I found nothing that explains $27.6 each. A pack of 5 does not explain it: element14 sells the part only in packs of 5, but its pack prices seen in search snippets do not come near this figure. Ask PCBWay what exactly they quoted, or supply the sockets yourself, since the part is fitted mechanically with nuts and no solder. Digi-Key, Powell and RS USA list the part under 'Altech Corporation'. Bürklin, RS UK and element14 pages were blocked (403/503), so their prices are not used here.",
+    "sources": [
+     {
+      "distributor": "TME",
+      "unit_price_usd": "1.09 (net); 25+: 1.01; 100+: 0.93",
+      "at_qty": "1 (MOQ 1, multiple 1)",
+      "stock_qty": "1465",
+      "authorised": "likely: FindChips flags TME as an authorised distributor; not checked against Hirschmann's own list",
+      "url": "https://www.tme.eu/en/details/bu10/4mm-banana-sockets/hirschmann-t-and-m/930147000/",
+      "verified_live": true
+     },
+     {
+      "distributor": "Digi-Key (930147000-ND, listed under Altech Corporation)",
+      "unit_price_usd": "2.079",
+      "at_qty": "200 (the only price tier shown)",
+      "stock_qty": "Factory Stock: 200 (not on hand); lead time 5 weeks",
+      "authorised": "unknown: the listing names Altech Corporation as maker",
+      "url": "https://www.digikey.com/en/products/result?keywords=930147000",
+      "verified_live": true
+     },
+     {
+      "distributor": "Powell Electronics (Altech Corporation label)",
+      "unit_price_usd": "2.25",
+      "at_qty": "200 (MOQ)",
+      "stock_qty": "251",
+      "authorised": "flagged authorised by FindChips (aggregator snapshot only)",
+      "url": "https://www.findchips.com/search/930147000",
+      "verified_live": true
+     },
+     {
+      "distributor": "RS Americas (Altech Corp label)",
+      "unit_price_usd": "1.09",
+      "at_qty": "1",
+      "stock_qty": "100",
+      "authorised": "unknown: FindChips does not flag it; the RS page itself returned 403",
+      "url": "https://www.findchips.com/search/930147000",
+      "verified_live": true
+     }
+    ]
+   },
+   {
+    "designator": "U6,U7",
+    "mpn": "INA128P",
+    "pcbway_unit_usd": 47.817,
+    "assessment": "high",
+    "note": "2.14x Digi-Key's live 1-piece price of $22.35 (592 in stock, INA128P-ND, tube). TI's own list of authorised channels (ti.com/distributors) names Arrow, Digi-Key, Mouser, Macnica, TED (Japan) and TI.com; Rochester is named only for obsolete or surplus parts. The TI.com price table renders blank without JavaScript. Mouser and Arrow could not be read. TME and LCSC have zero stock, and LCSC's $4.97 reference price at zero stock is not a real offer. PCBWay's price is about double the authorised price for a part Digi-Key has in stock.",
+    "sources": [
+     {
+      "distributor": "Digi-Key (INA128P-ND)",
+      "unit_price_usd": "22.35; 10: 17.882; 50: 16.094; 100: 15.5402",
+      "at_qty": "1",
+      "stock_qty": "592",
+      "authorised": "yes: Digi-Key is named on ti.com/distributors",
+      "url": "https://www.digikey.com/en/products/detail/texas-instruments/INA128P/251085",
+      "verified_live": true
+     },
+     {
+      "distributor": "TI.com",
+      "unit_price_usd": "unverified (price table blank without JavaScript; page shows 'Not available' and asks for log-in to view inventory)",
+      "at_qty": "1",
+      "stock_qty": "unverified",
+      "authorised": "yes (the maker)",
+      "url": "https://www.ti.com/product/INA128/part-details/INA128P",
+      "verified_live": false
+     },
+     {
+      "distributor": "Rochester Electronics",
+      "unit_price_usd": "13.58",
+      "at_qty": "25 (MOQ)",
+      "stock_qty": "58673",
+      "authorised": "conditional: ti.com/distributors names Rochester only for obsolete or surplus TI products and says different warranty terms may apply",
+      "url": "https://www.findchips.com/search/INA128P",
+      "verified_live": true
+     },
+     {
+      "distributor": "TME",
+      "unit_price_usd": "21.07 (net); 5: 18.68; 10: 17.30",
+      "at_qty": "1",
+      "stock_qty": "0 ('Hardly available product')",
+      "authorised": "no: not on ti.com/distributors",
+      "url": "https://www.tme.eu/en/details/ina128p/tht-operational-amplifiers/texas-instruments/",
+      "verified_live": true
+     },
+     {
+      "distributor": "LCSC (C1348601)",
+      "unit_price_usd": "4.9693 reference price, but 0 stock",
+      "at_qty": "1",
+      "stock_qty": "0",
+      "authorised": "no: not on ti.com/distributors",
+      "url": "https://www.lcsc.com/product-detail/C1348601.html",
+      "verified_live": true
+     },
+     {
+      "distributor": "Mouser",
+      "unit_price_usd": "unverified (site returned 503 / Access Denied)",
+      "url": "https://www.mouser.com/c/?q=INA128P",
+      "verified_live": false
+     }
+    ]
+   },
+   {
+    "designator": "R10",
+    "mpn": "RS02B10R00BE12",
+    "pcbway_unit_usd": 22.085,
+    "assessment": "in line",
+    "note": "1.56x Digi-Key's live 1-piece price of $14.13 (86 in stock, bulk). That is at the top of 'in line' but under the 2x mark. Vishay's own inventory search also shows stock at Mouser (118) and TTI (120), but their prices could not be read. The factory-order prices at Avnet and RS need 100 pieces.",
+    "sources": [
+     {
+      "distributor": "Digi-Key (541-RS02B10R00BE12-ND)",
+      "unit_price_usd": "14.13; 10: 9.855; 25: 8.698",
+      "at_qty": "1",
+      "stock_qty": "86",
+      "authorised": "yes: listed in Vishay's own distributor inventory search",
+      "url": "https://www.digikey.com/en/products/detail/vishay-dale/RS02B10R00BE12/25879655",
+      "verified_live": true
+     },
+     {
+      "distributor": "Mouser",
+      "unit_price_usd": "unverified (mouser.com blocked)",
+      "at_qty": "1",
+      "stock_qty": "118 (Vishay inventory search)",
+      "authorised": "yes: listed in Vishay's own distributor inventory search",
+      "url": "https://www.vishay.com/search?query=RS02B10R00B%2A&type=inv",
+      "verified_live": true
+     },
+     {
+      "distributor": "TTI",
+      "unit_price_usd": "unverified (tti.com not readable)",
+      "stock_qty": "120 (Vishay inventory search)",
+      "authorised": "yes: listed in Vishay's own distributor inventory search",
+      "url": "https://www.vishay.com/search?query=RS02B10R00B%2A&type=inv",
+      "verified_live": true
+     },
+     {
+      "distributor": "Avnet Americas",
+      "unit_price_usd": "14.8421",
+      "at_qty": "100 (MOQ)",
+      "stock_qty": "0",
+      "authorised": "flagged authorised by FindChips",
+      "url": "https://www.findchips.com/search/RS02B10R00BE12",
+      "verified_live": true
+     },
+     {
+      "distributor": "RS Americas",
+      "unit_price_usd": "4.04",
+      "at_qty": "100 (MOQ, factory order)",
+      "stock_qty": "0",
+      "authorised": "unknown (not flagged by FindChips)",
+      "url": "https://www.findchips.com/search/RS02B10R00BE12",
+      "verified_live": true
+     }
+    ]
+   },
+   {
+    "designator": "U5",
+    "mpn": "OPA547T",
+    "pcbway_unit_usd": 10.238,
+    "assessment": "suspiciously low",
+    "note": "0.60x Digi-Key's live 1-piece price of $17.09 (1,686 in stock), and below even Digi-Key's 500-piece price of $10.966. Digi-Key is the only TI-authorised source whose price could be read: TI.com's price did not render, and Mouser and Arrow were blocked. Every other qty-1 offer read is also above PCBWay's price: LCSC $16.99 (81 in stock), TME $13.79 (0 stock) and Newark CAD 14.99. $10.24 sits in broker territory: FindChips shows Bristol at $8.80-$14.40 and Component Electronics at $8.46. The TI.com price is unknown and could be lower than Digi-Key's, so this is a caution flag rather than proof. Ask PCBWay for the source, or for TI-authorised sourcing with the date code and lot.",
+    "sources": [
+     {
+      "distributor": "Digi-Key (OPA547T-ND)",
+      "unit_price_usd": "17.09; 10: 13.56; 100: 11.7072; 500: 10.96596",
+      "at_qty": "1",
+      "stock_qty": "1686",
+      "authorised": "yes: Digi-Key is named on ti.com/distributors",
+      "url": "https://www.digikey.com/en/products/detail/texas-instruments/OPA547T/266164",
+      "verified_live": true
+     },
+     {
+      "distributor": "LCSC (C138711)",
+      "unit_price_usd": "16.9944; 10: 14.6137; 100: 11.9467",
+      "at_qty": "1",
+      "stock_qty": "81",
+      "authorised": "no: not on ti.com/distributors",
+      "url": "https://www.lcsc.com/product-detail/C138711.html",
+      "verified_live": true
+     },
+     {
+      "distributor": "TME",
+      "unit_price_usd": "13.79 (net); 10: 11.63; 250: 10.02",
+      "at_qty": "1",
+      "stock_qty": "0",
+      "authorised": "no: not on ti.com/distributors",
+      "url": "https://www.tme.eu/en/details/opa547t/tht-operational-amplifiers/texas-instruments/",
+      "verified_live": true
+     },
+     {
+      "distributor": "Newark",
+      "unit_price_usd": "CAD 14.99 (not converted)",
+      "at_qty": "1",
+      "stock_qty": "28",
+      "authorised": "no per ti.com/distributors (FindChips flags it authorised)",
+      "url": "https://www.findchips.com/search/OPA547T",
+      "verified_live": true
+     },
+     {
+      "distributor": "TI.com",
+      "unit_price_usd": "unverified (price table blank; page shows 'Not available', log-in for inventory)",
+      "url": "https://www.ti.com/product/OPA547/part-details/OPA547T",
+      "verified_live": false
+     }
+    ]
+   },
+   {
+    "designator": "U9",
+    "mpn": "STM32F411RET6",
+    "pcbway_unit_usd": 7.597,
+    "assessment": "in line",
+    "note": "0.94x ST's own eStore price of $8.11 for 1-9 pieces ('In stock'). 0.86x Digi-Key's $8.79 (3,523 in stock). About the same as TME's $7.49 (87 in stock). LCSC is dearer at $10.82.",
+    "sources": [
+     {
+      "distributor": "ST eStore (maker)",
+      "unit_price_usd": "8.11 (1-9); 10-24: 6.27; 100-249: 5.19",
+      "at_qty": "1",
+      "stock_qty": "'In stock' (no figure)",
+      "authorised": "yes (the maker)",
+      "url": "https://estore.st.com/stm32f411ret6-cpn.html",
+      "verified_live": true
+     },
+     {
+      "distributor": "Digi-Key (497-14909-ND)",
+      "unit_price_usd": "8.79; 10: 6.784; 100: 5.7285",
+      "at_qty": "1",
+      "stock_qty": "3523",
+      "authorised": "likely yes (franchised line); not cross-checked on ST's distributor list",
+      "url": "https://www.digikey.com/en/products/detail/stmicroelectronics/STM32F411RET6/4935722",
+      "verified_live": true
+     },
+     {
+      "distributor": "TME",
+      "unit_price_usd": "7.49 (net); 10: 5.71; 100: 4.70",
+      "at_qty": "1",
+      "stock_qty": "87",
+      "authorised": "unknown",
+      "url": "https://www.tme.eu/en/details/stm32f411ret6/st-microcontrollers/stmicroelectronics/",
+      "verified_live": true
+     },
+     {
+      "distributor": "LCSC (C94355)",
+      "unit_price_usd": "10.8212; 10: 9.5994; 100: 7.2894",
+      "at_qty": "1",
+      "stock_qty": "429",
+      "authorised": "unknown",
+      "url": "https://www.lcsc.com/product-detail/C94355.html",
+      "verified_live": true
+     },
+     {
+      "distributor": "Newark",
+      "unit_price_usd": "CAD 10.13 (not converted)",
+      "at_qty": "1",
+      "stock_qty": "1353",
+      "authorised": "flagged authorised by FindChips",
+      "url": "https://www.findchips.com/search/STM32F411RET6",
+      "verified_live": true
+     }
+    ]
+   },
+   {
+    "designator": "U3",
+    "mpn": "OPA2277U/2K5",
+    "pcbway_unit_usd": 6.416,
+    "assessment": "suspiciously low",
+    "note": "0.55x Digi-Key's live cut-tape price of $11.56 for 1 piece (6,580 in stock). It is also below Digi-Key's full 2,500-piece reel price of $6.87759. Digi-Key is the only TI-authorised source whose price was read; TI.com, Mouser and Arrow could not be read. PCBWay's price fits Chinese-market pricing: LCSC C485984 is $5.0058 at 1 piece with 836 in stock, but LCSC is not on TI's authorised list. FindChips also shows Maritex at $2.678 (3,020 in stock) flagged authorised, but Maritex is not on ti.com/distributors either. This is a precision part, so ask PCBWay for TI-authorised sourcing or the date code and lot, or accept that the parts come from the Chinese market. The TI.com price is unknown.",
+    "sources": [
+     {
+      "distributor": "Digi-Key (296-39113-1-ND cut tape; 296-39113-2-ND reel)",
+      "unit_price_usd": "11.56; 10: 9.053; 100: 7.7382; reel 2500: 6.87759",
+      "at_qty": "1 (cut tape)",
+      "stock_qty": "6580",
+      "authorised": "yes: Digi-Key is named on ti.com/distributors",
+      "url": "https://www.digikey.com/en/products/detail/texas-instruments/OPA2277U-2K5/301175",
+      "verified_live": true
+     },
+     {
+      "distributor": "LCSC (C485984)",
+      "unit_price_usd": "5.0058; 10: 4.2424; 100: 3.329",
+      "at_qty": "1",
+      "stock_qty": "836",
+      "authorised": "no: not on ti.com/distributors",
+      "url": "https://www.lcsc.com/product-detail/C485984.html",
+      "verified_live": true
+     },
+     {
+      "distributor": "Newark",
+      "unit_price_usd": "CAD 11.56 (not converted)",
+      "at_qty": "1",
+      "stock_qty": "1500",
+      "authorised": "no per ti.com/distributors (FindChips flags it authorised)",
+      "url": "https://www.findchips.com/search/OPA2277U",
+      "verified_live": true
+     },
+     {
+      "distributor": "Maritex",
+      "unit_price_usd": "2.678",
+      "at_qty": "1",
+      "stock_qty": "3020",
+      "authorised": "no per ti.com/distributors (FindChips flags it authorised)",
+      "url": "https://www.findchips.com/search/OPA2277U",
+      "verified_live": true
+     },
+     {
+      "distributor": "TI.com",
+      "unit_price_usd": "unverified (price table blank; page shows out of stock / log-in)",
+      "url": "https://www.ti.com/product/OPA2277/part-details/OPA2277U/2K5",
+      "verified_live": false
+     }
+    ]
+   },
+   {
+    "designator": "C17,C18",
+    "mpn": "TCJB106M035R0200",
+    "pcbway_unit_usd": 4.977,
+    "assessment": "high",
+    "note": "2.93x Digi-Key's live 1-piece cut-tape price of $1.70 (65,955 in stock), just under the 3x mark for 'very high'. It is 6.2x LCSC's $0.7964 (3,807 in stock), and LCSC's authorisation for Kyocera AVX is unknown. FindChips returned no rows for this part, and TME has no listing that I could find.",
+    "sources": [
+     {
+      "distributor": "Digi-Key (478-9409-1-ND cut tape)",
+      "unit_price_usd": "1.70; 10: 1.114; 100: 0.8129",
+      "at_qty": "1",
+      "stock_qty": "65955",
+      "authorised": "likely yes (franchised line); not cross-checked on Kyocera AVX's list",
+      "url": "https://www.digikey.com/en/products/detail/kyocera-avx/TCJB106M035R0200/5001383",
+      "verified_live": true
+     },
+     {
+      "distributor": "LCSC (C6880185)",
+      "unit_price_usd": "0.7964; 10: 0.6513; 100: 0.5062",
+      "at_qty": "1",
+      "stock_qty": "3807",
+      "authorised": "unknown",
+      "url": "https://www.lcsc.com/product-detail/C6880185.html",
+      "verified_live": true
+     }
+    ]
+   },
+   {
+    "designator": "R30",
+    "mpn": "PR02000201000FR500",
+    "pcbway_unit_usd": 4.848,
+    "assessment": "unknown",
+    "note": "I could not read a 1-piece price for this exact code anywhere. Vishay's own inventory search shows Mouser with 2,284 of the reel code in stock, but mouser.com is blocked. The only authorised prices read are full-reel factory prices: Avnet $0.1176 each at 5,000 and Newark CAD 0.125 at 5,000, both with 0 stock. Against those, PCBWay's $4.848 is about 41x, but a 1-piece price would be higher than a reel price, so this cannot be rated without Mouser's price. Digi-Key returns no results for either FR500 or FA100. The BOM's ammo code PR02000201000FA100 has 0 stock (Avnet $0.104 at 1,000).",
+    "sources": [
+     {
+      "distributor": "Mouser",
+      "unit_price_usd": "unverified (mouser.com returned 503 / Access Denied)",
+      "at_qty": "1",
+      "stock_qty": "2284 (Vishay inventory search)",
+      "authorised": "yes: listed in Vishay's own distributor inventory search",
+      "url": "https://www.vishay.com/search?query=PR02000201000F%2A&type=inv",
+      "verified_live": true
+     },
+     {
+      "distributor": "Avnet Americas",
+      "unit_price_usd": "0.1176",
+      "at_qty": "5000 (MOQ, reel)",
+      "stock_qty": "0",
+      "authorised": "flagged authorised by FindChips",
+      "url": "https://www.findchips.com/search/PR02000201000FR500",
+      "verified_live": true
+     },
+     {
+      "distributor": "Newark",
+      "unit_price_usd": "CAD 0.125 (not converted)",
+      "at_qty": "5000 (MOQ)",
+      "stock_qty": "0",
+      "authorised": "flagged authorised by FindChips",
+      "url": "https://www.findchips.com/search/PR02000201000FR500",
+      "verified_live": true
+     },
+     {
+      "distributor": "Digi-Key",
+      "unit_price_usd": "not listed (search returns no results)",
+      "url": "https://www.digikey.com/en/products/result?keywords=PR02000201000FR500",
+      "verified_live": true
+     }
+    ]
+   },
+   {
+    "designator": "C1",
+    "mpn": "TAJB106K025RNJ",
+    "pcbway_unit_usd": 4.101,
+    "assessment": "very high",
+    "note": "5.5x TME's live $0.74 for 1 piece (7,774 in stock). 5.1x Digi-Key's $0.80 (71,831 in stock). 7.4x LCSC's $0.5565 (154,125 in stock), and LCSC's authorisation is unknown. This is a common, widely stocked part.",
+    "sources": [
+     {
+      "distributor": "TME",
+      "unit_price_usd": "0.74 (net); 10: 0.53; 100: 0.32",
+      "at_qty": "1",
+      "stock_qty": "7774",
+      "authorised": "flagged authorised by FindChips; not cross-checked on Kyocera AVX's list",
+      "url": "https://www.tme.eu/en/details/tajb106k025r/smd-tantalum-capacitors/kyocera-avx/tajb106k025rnj/",
+      "verified_live": true
+     },
+     {
+      "distributor": "Digi-Key (478-5257-1-ND cut tape)",
+      "unit_price_usd": "0.80; 10: 0.50; 100: 0.3433",
+      "at_qty": "1",
+      "stock_qty": "71831",
+      "authorised": "likely yes (franchised line); not cross-checked",
+      "url": "https://www.digikey.com/en/products/result?keywords=TAJB106K025RNJ",
+      "verified_live": true
+     },
+     {
+      "distributor": "LCSC (C7194)",
+      "unit_price_usd": "0.5565; 10: 0.4857; 100: 0.4238",
+      "at_qty": "1",
+      "stock_qty": "154125",
+      "authorised": "unknown",
+      "url": "https://www.lcsc.com/product-detail/C7194.html",
+      "verified_live": true
+     },
+     {
+      "distributor": "Newark",
+      "unit_price_usd": "CAD 0.611 (not converted)",
+      "at_qty": "1",
+      "stock_qty": "685",
+      "authorised": "flagged authorised by FindChips",
+      "url": "https://www.findchips.com/search/TAJB106K025RNJ",
+      "verified_live": true
+     }
+    ]
+   },
+   {
+    "designator": "C9",
+    "mpn": "GRM188Z71C475KE21D",
+    "pcbway_unit_usd": 3.524,
+    "assessment": "very high",
+    "note": "13x Digi-Key's 1-piece price of $0.27, which is on backorder: 0 in stock, 4,000 expected 28-Dec-2026. 7.2x TME's $0.49, also 0 in stock. 19x LCSC's $0.1829, which has 28,660 in stock but a 5-piece minimum (about $0.91 for 5); LCSC's authorisation is unknown. No authorised source with stock could be confirmed, because Mouser was blocked and Digi-Key, TME and Newark show 0. Even so, $3.52 for one 0603 MLCC is far above any price read.",
+    "sources": [
+     {
+      "distributor": "Digi-Key (490-GRM188Z71C475KE21DCT-ND cut tape)",
+      "unit_price_usd": "0.27; 10: 0.159; 100: 0.1008",
+      "at_qty": "1",
+      "stock_qty": "0 (backorder; 4,000 expected 28-Dec-2026)",
+      "authorised": "likely yes (franchised line); not cross-checked on Murata's list",
+      "url": "https://www.digikey.com/en/products/result?keywords=GRM188Z71C475KE21D",
+      "verified_live": true
+     },
+     {
+      "distributor": "TME",
+      "unit_price_usd": "0.49 (net); 10: 0.32; 100: 0.18",
+      "at_qty": "1",
+      "stock_qty": "0",
+      "authorised": "flagged authorised by FindChips",
+      "url": "https://www.tme.eu/en/details/grm188z71c475ke21d/mlcc-smd-capacitors/murata/",
+      "verified_live": true
+     },
+     {
+      "distributor": "LCSC (C389010)",
+      "unit_price_usd": "0.1829; 50: 0.1498; 500: 0.1192",
+      "at_qty": "5 (minimum buy)",
+      "stock_qty": "28660",
+      "authorised": "unknown",
+      "url": "https://www.lcsc.com/product-detail/C389010.html",
+      "verified_live": true
+     },
+     {
+      "distributor": "Newark",
+      "unit_price_usd": "CAD 0.277 (not converted)",
+      "at_qty": "1",
+      "stock_qty": "0",
+      "authorised": "flagged authorised by FindChips",
+      "url": "https://www.findchips.com/search/GRM188Z71C475KE21D",
+      "verified_live": true
+     }
+    ]
+   }
+  ],
+  "could_not_check": "Read on 2026-12-14 (about 17:10-17:20 UTC). Mouser: every page returned 503 or 'Access Denied' (bot protection), so there are no Mouser prices. Mouser stock for R10 and R30 comes only from Vishay's own inventory search. Arrow: 503 or timeout. Newark, Farnell and element14 product pages: 403 or 503, so their figures are FindChips snapshots only, in CAD and not converted, since I read no FX rate. TI.com: the part-details pages for INA128P, OPA547T and OPA2277U/2K5 render the price table blank without JavaScript and show 'Not available' with a log-in prompt for inventory; the TI store page returned an Akamai block. TI.com prices are therefore unverified, and TI.com may be cheaper than Digi-Key, which matters most for the two 'suspiciously low' calls on U5 and U3. RS (UK and US), Bürklin, Octopart and OEMsecrets: 403. TTI: not readable. ST eStore read OK. LCSC prices come from the JSON embedded in its product pages (the visible page renders by JavaScript). The search-endpoint API was refused by the permission system and not used. No 1-piece price for PR02000201000FR500 was readable anywhere, so R30 is rated 'unknown'. 'Authorised' for TI parts is taken from ti.com/distributors (read live): Arrow, Digi-Key, Mouser, Macnica, TED (Japan) and TI.com, plus Rochester for obsolete or surplus parts only. Newark, TME, LCSC and Maritex are not on that list even where FindChips flags them. For Kyocera AVX, Murata, ST and Hirschmann I did not read the makers' own distributor lists. Authorisation for those makers rests on FindChips flags or on Digi-Key being a franchised line, and is labelled 'likely' or 'unknown'. For Vishay parts it rests on Vishay's own inventory search. The FindChips script used is the project's own manufacturing/jlcpcb/procurement/scripts/findchips.py, and Vishay stock came from vishay_stock.py in the same folder. The LCSC JSON parser is at <scratch dir>"
+ },
+ "prices_b": {
+  "lines": [
+   {
+    "designator": "U8",
+    "mpn": "ADS1256IDBR",
+    "pcbway_unit_usd": 4.955,
+    "assessment": "suspiciously low",
+    "note": "PCBWay's $4.955 is 26% of TI.com's 1-99 price ($19.087) and 43% of TI's own 1,000+ price ($11.498). It is in the range of non-authorised Chinese and broker offers (LCSC $4.63 at 30 pcs, Win Source $5.05-7.58), so PCBWay is almost certainly buying outside TI's authorised channel. Counterfeit and grey-market risk is high for this widely cloned ADC. Ask PCBWay to buy from TI.com, DigiKey, Mouser or Arrow (about $19-25 for 1 pc) and show the source, or consign the part. DigiKey's standard lead time is 26 weeks, but DigiKey has 4,217 in stock.",
+    "sources": [
+     {
+      "distributor": "TI.com store (manufacturer direct)",
+      "unit_price_usd": "19.087 (qty 1-99); 16.672 (100-249); 12.855 (250-999); 11.498 (1000+)",
+      "at_qty": "1-99",
+      "stock_qty": "47,334 (TI store inventory endpoint https://www.ti.com/storeservices/cart/opninventory?opn=ADS1256IDBR)",
+      "authorised": "yes - manufacturer direct",
+      "url": "https://www.ti.com/product/ADS1256/part-details/ADS1256IDBR",
+      "verified_live": true
+     },
+     {
+      "distributor": "DigiKey",
+      "unit_price_usd": "24.68 (qty 1, cut tape); 19.807 (10); 17.5919 (100)",
+      "at_qty": "1",
+      "stock_qty": "4,217",
+      "authorised": "yes - listed on ti.com/distributors (https://www.ti.com/distributors)",
+      "url": "https://www.digikey.com/en/products/detail/texas-instruments/ADS1256IDBR/1689177",
+      "verified_live": true
+     },
+     {
+      "distributor": "Newark (via findchips)",
+      "unit_price_usd": "CAD 19.11 at qty 1 (findchips showed CAD only; USD not shown)",
+      "at_qty": "1",
+      "stock_qty": "1,066",
+      "authorised": "no for TI - not on ti.com/distributors (findchips labels Newark 'Authorized Distributor' generically)",
+      "url": "https://www.findchips.com/search/ADS1256IDBR",
+      "verified_live": true
+     },
+     {
+      "distributor": "LCSC (C28186)",
+      "unit_price_usd": "5.7691 (qty 1); 5.0761 (10); 4.6328 (30); 4.2061 (100)",
+      "at_qty": "1",
+      "stock_qty": "6,439",
+      "authorised": "no - LCSC is not on ti.com/distributors",
+      "url": "https://www.lcsc.com/product-detail/C28186.html",
+      "verified_live": true
+     },
+     {
+      "distributor": "Win Source Electronics (via findchips)",
+      "unit_price_usd": "7.5782 (qty 7) down to 5.0521 (qty 60)",
+      "at_qty": "7",
+      "stock_qty": "40,000",
+      "authorised": "no - independent broker, not on TI list",
+      "url": "https://www.findchips.com/search/ADS1256IDBR",
+      "verified_live": true
+     },
+     {
+      "distributor": "Maritex (via findchips)",
+      "unit_price_usd": "12.151 (qty 1); 7.585 (100)",
+      "at_qty": "1",
+      "stock_qty": "500",
+      "authorised": "no per ti.com/distributors (findchips labels it 'Authorized Distributor')",
+      "url": "https://www.findchips.com/search/ADS1256IDBR",
+      "verified_live": true
+     },
+     {
+      "distributor": "Mouser",
+      "unit_price_usd": "unverified - mouser.com returned HTTP 503 / access denied",
+      "url": "https://www.mouser.com/ProductDetail/Texas-Instruments/ADS1256IDBR",
+      "verified_live": false
+     }
+    ]
+   },
+   {
+    "designator": "U4",
+    "mpn": "DAC8552IDGKR",
+    "pcbway_unit_usd": 3.301,
+    "assessment": "suspiciously low",
+    "note": "PCBWay's $3.301 is 39% of TI.com's 1-99 price ($8.365) and 73% of TI's 1,000+ price ($4.546). It almost exactly matches LCSC's 1,000-pc price ($3.3453) and broker offers, which suggests a non-authorised source. Ask PCBWay to buy from an authorised source (TI.com $8.365, DigiKey $10.59) or consign the part. Your BOM also accepts DAC8552IDGKT: TI.com $10.037 at 1-99, 81,999 in TI inventory.",
+    "sources": [
+     {
+      "distributor": "TI.com store (manufacturer direct)",
+      "unit_price_usd": "8.365 (qty 1-99); 6.819 (100-249); 5.36 (250-999); 4.546 (1000+)",
+      "at_qty": "1-99",
+      "stock_qty": "13,058 (TI store inventory endpoint)",
+      "authorised": "yes - manufacturer direct",
+      "url": "https://www.ti.com/product/DAC8552/part-details/DAC8552IDGKR",
+      "verified_live": true
+     },
+     {
+      "distributor": "DigiKey",
+      "unit_price_usd": "10.59 (qty 1, cut tape); 8.267 (10); 7.0502 (100)",
+      "at_qty": "1",
+      "stock_qty": "6,431",
+      "authorised": "yes - listed on ti.com/distributors",
+      "url": "https://www.digikey.com/en/products/result?keywords=DAC8552IDGKR",
+      "verified_live": true
+     },
+     {
+      "distributor": "LCSC (C136020)",
+      "unit_price_usd": "5.4018 (qty 1); 4.7367 (10); 3.6133 (100); 3.3453 (1000)",
+      "at_qty": "1",
+      "stock_qty": "1,579",
+      "authorised": "no - not on ti.com/distributors",
+      "url": "https://www.lcsc.com/product-detail/C136020.html",
+      "verified_live": true
+     },
+     {
+      "distributor": "TME (via findchips)",
+      "unit_price_usd": "8.12 (qty 1)",
+      "at_qty": "1",
+      "stock_qty": "0",
+      "authorised": "no per ti.com/distributors (findchips labels TME 'Authorized Distributor')",
+      "url": "https://www.findchips.com/search/DAC8552IDGKR",
+      "verified_live": true
+     },
+     {
+      "distributor": "Maritex (via findchips)",
+      "unit_price_usd": "5.802 (qty 1)",
+      "at_qty": "1",
+      "stock_qty": "46",
+      "authorised": "no per ti.com/distributors",
+      "url": "https://www.findchips.com/search/DAC8552IDGKR",
+      "verified_live": true
+     },
+     {
+      "distributor": "Win Source Electronics (via findchips)",
+      "unit_price_usd": "5.3951 (qty 10) down to 4.0118 (qty 63); DAC8552IDGKRG4 3.4647 at 73",
+      "at_qty": "10",
+      "stock_qty": "16,270",
+      "authorised": "no - independent broker",
+      "url": "https://www.findchips.com/search/DAC8552IDGKR",
+      "verified_live": true
+     }
+    ]
+   },
+   {
+    "designator": "U2",
+    "mpn": "REF5025AIDGKT",
+    "pcbway_unit_usd": 3.22,
+    "assessment": "in line",
+    "note": "PCBWay's price is 0.83x TI.com's qty-1 price for IDGKT ($3.88) and equal to TI.com's qty-1 price for REF5025AIDGKR ($3.234), which your BOM marks as equally acceptable. That is not alarming. TI.com has only 54 IDGKT in stock but 12,590 IDGKR. LCSC is cheaper ($1.93) but is not TI-authorised.",
+    "sources": [
+     {
+      "distributor": "TI.com store (manufacturer direct)",
+      "unit_price_usd": "REF5025AIDGKT: 3.88 (1-99); 3.40 (100-249); 1.921 (1000+). REF5025AIDGKR: 3.234 (1-99); 2.834 (100-249); 1.601 (1000+)",
+      "at_qty": "1-99",
+      "stock_qty": "IDGKT 54; IDGKR 12,590 (TI inventory endpoint). Product-page HTML/schema shows 'Out of stock' for IDGKT",
+      "authorised": "yes - manufacturer direct",
+      "url": "https://www.ti.com/product/REF50/part-details/REF5025AIDGKT",
+      "verified_live": true
+     },
+     {
+      "distributor": "DigiKey",
+      "unit_price_usd": "4.86 (qty 1, cut tape); 3.698 (10); 3.0865 (100). REF5025AIDGKR shown in a related-products list at 4.13",
+      "at_qty": "1",
+      "stock_qty": "2,559",
+      "authorised": "yes - listed on ti.com/distributors",
+      "url": "https://www.digikey.com/en/products/result?keywords=REF5025AIDGKT",
+      "verified_live": true
+     },
+     {
+      "distributor": "LCSC (C75881)",
+      "unit_price_usd": "1.9291 (qty 1); 1.6479 (10); 1.4708 (30)",
+      "at_qty": "1",
+      "stock_qty": "102",
+      "authorised": "no - not on ti.com/distributors",
+      "url": "https://www.lcsc.com/product-detail/C75881.html",
+      "verified_live": true
+     },
+     {
+      "distributor": "Win Source Electronics (via findchips)",
+      "unit_price_usd": "1.37 (qty 40) down to 1.0187 (qty 250)",
+      "at_qty": "40",
+      "stock_qty": "11,730",
+      "authorised": "no - independent broker",
+      "url": "https://www.findchips.com/search/REF5025AIDGKT",
+      "verified_live": true
+     }
+    ]
+   },
+   {
+    "designator": "U11",
+    "mpn": "TMUX1101DBVR",
+    "pcbway_unit_usd": 2.463,
+    "assessment": "in line",
+    "note": "1.20x TI.com's qty-1 price, slightly below DigiKey's $2.50 and below LCSC's $2.779. TI's inventory endpoint returned 183,928, but the page's schema.org data says OutOfStock, so TI.com availability is uncertain.",
+    "sources": [
+     {
+      "distributor": "TI.com store (manufacturer direct)",
+      "unit_price_usd": "2.045 (1-99); 1.689 (100-249); 1.213 (250-999); 0.913 (1000+)",
+      "at_qty": "1-99",
+      "stock_qty": "183,928 (TI inventory endpoint; page schema says OutOfStock)",
+      "authorised": "yes - manufacturer direct",
+      "url": "https://www.ti.com/product/TMUX1101/part-details/TMUX1101DBVR",
+      "verified_live": true
+     },
+     {
+      "distributor": "DigiKey",
+      "unit_price_usd": "2.50 (qty 1, cut tape); 1.856 (10); 1.5187 (100)",
+      "at_qty": "1",
+      "stock_qty": "7,407",
+      "authorised": "yes - listed on ti.com/distributors",
+      "url": "https://www.digikey.com/en/products/result?keywords=TMUX1101DBVR",
+      "verified_live": true
+     },
+     {
+      "distributor": "LCSC (C1852057)",
+      "unit_price_usd": "2.779 (qty 1); 2.3489 (10)",
+      "at_qty": "1",
+      "stock_qty": "186",
+      "authorised": "no - not on ti.com/distributors",
+      "url": "https://www.lcsc.com/product-detail/C1852057.html",
+      "verified_live": true
+     },
+     {
+      "distributor": "TME (via findchips)",
+      "unit_price_usd": "1.85 (qty 1)",
+      "at_qty": "1",
+      "stock_qty": "202",
+      "authorised": "no per ti.com/distributors",
+      "url": "https://www.findchips.com/search/TMUX1101DBVR",
+      "verified_live": true
+     }
+    ]
+   },
+   {
+    "designator": "U12",
+    "mpn": "TLP176AM(TPL,E",
+    "pcbway_unit_usd": 2.857,
+    "assessment": "in line",
+    "note": "At the upper end: 1.82x DigiKey's qty-1 price ($1.57) and 2.56x LCSC's ($1.1177). Newark lists it as TLP176AM(TPL,E(T and Bristol as TLP176AM(TPL,E(O; these are distributor delivery suffixes on the same part.",
+    "sources": [
+     {
+      "distributor": "DigiKey",
+      "unit_price_usd": "1.57 (qty 1, cut tape); 1.399 (10); 1.2463 (100)",
+      "at_qty": "1",
+      "stock_qty": "17,987",
+      "authorised": "yes - DigiKey's help page says its components are 'factory warranted, top-quality, manufacturer authorized' (https://www.digikey.com/en/help/authorized-distributor); Toshiba's own list not checked",
+      "url": "https://www.digikey.com/en/products/result?keywords=TLP176AM(TPL,E",
+      "verified_live": true
+     },
+     {
+      "distributor": "LCSC (C5370540)",
+      "unit_price_usd": "1.1177 (qty 1); 0.9193 (10); 0.6862 (100)",
+      "at_qty": "1",
+      "stock_qty": "8,708",
+      "authorised": "unknown",
+      "url": "https://www.lcsc.com/product-detail/C5370540.html",
+      "verified_live": true
+     },
+     {
+      "distributor": "Newark (via findchips)",
+      "unit_price_usd": "CAD 2.12 at qty 1 (CAD only shown)",
+      "at_qty": "1",
+      "stock_qty": "614",
+      "authorised": "findchips label 'Authorized Distributor'; not checked against Toshiba's list",
+      "url": "https://www.findchips.com/search/TLP176AM%28TPL%2CE",
+      "verified_live": true
+     },
+     {
+      "distributor": "TME (via findchips)",
+      "unit_price_usd": "1.10 at 3000 (no small-qty price)",
+      "at_qty": "3000",
+      "stock_qty": "0",
+      "authorised": "findchips label 'Authorized Distributor'",
+      "url": "https://www.findchips.com/search/TLP176AM%28TPL%2CE",
+      "verified_live": true
+     }
+    ]
+   },
+   {
+    "designator": "C7",
+    "mpn": "UWT1V101MCL1GS",
+    "pcbway_unit_usd": 2.958,
+    "assessment": "very high",
+    "note": "5.9x DigiKey's qty-1 price ($0.50) and 8.7x TME's ($0.34). LCSC sells it at $0.111 (minimum 5). This is a commodity part with huge stock.",
+    "sources": [
+     {
+      "distributor": "DigiKey",
+      "unit_price_usd": "0.50 (qty 1, cut tape)",
+      "at_qty": "1",
+      "stock_qty": "696,512",
+      "authorised": "yes - DigiKey help page (manufacturer authorized)",
+      "url": "https://www.digikey.com/en/products/result?keywords=UWT1V101MCL1GS",
+      "verified_live": true
+     },
+     {
+      "distributor": "TME (via findchips)",
+      "unit_price_usd": "0.34 (qty 1); 0.185 (10)",
+      "at_qty": "1",
+      "stock_qty": "4,839",
+      "authorised": "findchips label 'ECIA Member - Authorized Distributor'; Nichicon list not checked",
+      "url": "https://www.findchips.com/search/UWT1V101MCL1GS",
+      "verified_live": true
+     },
+     {
+      "distributor": "LCSC (C125975)",
+      "unit_price_usd": "0.111 (qty 5, minimum 5); 0.0887 (50)",
+      "at_qty": "5",
+      "stock_qty": "127,805",
+      "authorised": "unknown",
+      "url": "https://www.lcsc.com/product-detail/C125975.html",
+      "verified_live": true
+     }
+    ]
+   },
+   {
+    "designator": "C5,C6",
+    "mpn": "50SGV100M8X10.5",
+    "pcbway_unit_usd": 2.275,
+    "assessment": "high",
+    "note": "2.77x DigiKey's qty-1 price ($0.82), close to the 'very high' threshold. LCSC sells it at $0.2378 (minimum 5). Findchips' static page showed only a broker listing (ComSIT, 500 pcs, no price) under 50SGV100M8X105.",
+    "sources": [
+     {
+      "distributor": "DigiKey",
+      "unit_price_usd": "0.82 (qty 1, cut tape); tape & reel 0.2746 at 500",
+      "at_qty": "1",
+      "stock_qty": "27,147",
+      "authorised": "yes - DigiKey help page (manufacturer authorized)",
+      "url": "https://www.digikey.com/en/products/result?keywords=50SGV100M8X10.5",
+      "verified_live": true
+     },
+     {
+      "distributor": "LCSC (C700843)",
+      "unit_price_usd": "0.2378 (qty 5, minimum 5); 0.188 (50)",
+      "at_qty": "5",
+      "stock_qty": "41,960",
+      "authorised": "unknown",
+      "url": "https://www.lcsc.com/product-detail/C700843.html",
+      "verified_live": true
+     }
+    ]
+   },
+   {
+    "designator": "R9",
+    "mpn": "CRCW120610R0FKEAHP",
+    "pcbway_unit_usd": 1.884,
+    "assessment": "very high",
+    "note": "7.85x DigiKey's qty-1 price ($0.24). LCSC sells it at $0.0614 (minimum 10).",
+    "sources": [
+     {
+      "distributor": "DigiKey",
+      "unit_price_usd": "0.24 (qty 1, cut tape)",
+      "at_qty": "1",
+      "stock_qty": "478,864",
+      "authorised": "yes - DigiKey help page (manufacturer authorized)",
+      "url": "https://www.digikey.com/en/products/result?keywords=CRCW120610R0FKEAHP",
+      "verified_live": true
+     },
+     {
+      "distributor": "Newark (via findchips), 41R4834",
+      "unit_price_usd": "CAD 0.228 (qty 1); CAD 0.099 (25)",
+      "at_qty": "1",
+      "stock_qty": "168,328",
+      "authorised": "findchips label 'Authorized Distributor'; Vishay list not checked",
+      "url": "https://www.findchips.com/search/CRCW120610R0FKEAHP",
+      "verified_live": true
+     },
+     {
+      "distributor": "LCSC (C511457)",
+      "unit_price_usd": "0.0614 (qty 10, minimum 10); 0.0509 (100)",
+      "at_qty": "10",
+      "stock_qty": "43,830",
+      "authorised": "unknown",
+      "url": "https://www.lcsc.com/product-detail/C511457.html",
+      "verified_live": true
+     }
+    ]
+   },
+   {
+    "designator": "F1,F2",
+    "mpn": "0ZRM0010FF1E",
+    "pcbway_unit_usd": 1.525,
+    "assessment": "high",
+    "note": "2.38x DigiKey's list price, but nobody authorised has stock: DigiKey 0 (its estimated in-stock date of 10-Dec-2026 has passed), and Avnet, Newark, Sager and TME all show 0 with a 3,000-pc minimum. LCSC also shows 0. The premium (about $1.77 for 2 pcs) is probably the cost of finding any stock, so it is acceptable if PCBWay can actually supply genuine Bel parts. Correction to the earlier note: DigiKey does list a qty-1 price ($0.64, box packaging), so it is no longer 'box of 3000 only' there, but it has no stock.",
+    "sources": [
+     {
+      "distributor": "DigiKey (5923-0ZRM0010FF1E-ND)",
+      "unit_price_usd": "0.64 (qty 1); 0.491 (10); 0.3759 (100); 0.25255 (3000)",
+      "at_qty": "1",
+      "stock_qty": "0 - '3,000 past due; estimated in-stock on 10-Dec-2026'; manufacturer lead time 12 weeks",
+      "authorised": "yes - DigiKey help page (manufacturer authorized)",
+      "url": "https://www.digikey.com/en/products/result?keywords=0ZRM0010FF1E",
+      "verified_live": true
+     },
+     {
+      "distributor": "Avnet Americas (via findchips)",
+      "unit_price_usd": "0.2298 at 3000 (no small-qty price)",
+      "at_qty": "3000",
+      "stock_qty": "0",
+      "authorised": "findchips label 'Authorized Distributor'",
+      "url": "https://www.findchips.com/search/0ZRM0010FF1E",
+      "verified_live": true
+     },
+     {
+      "distributor": "Sager (via findchips)",
+      "unit_price_usd": "0.2223 at 3000",
+      "at_qty": "3000",
+      "stock_qty": "0",
+      "authorised": "findchips label 'ECIA (NEDA) Authorized Distributor'",
+      "url": "https://www.findchips.com/search/0ZRM0010FF1E",
+      "verified_live": true
+     },
+     {
+      "distributor": "Newark / TME (via findchips)",
+      "unit_price_usd": "Newark CAD 0.245 at 3000; TME 0.26 at 3000",
+      "at_qty": "3000",
+      "stock_qty": "0 at both",
+      "authorised": "findchips label 'Authorized Distributor'",
+      "url": "https://www.findchips.com/search/0ZRM0010FF1E",
+      "verified_live": true
+     },
+     {
+      "distributor": "LCSC (C3762076)",
+      "unit_price_usd": "0.1839 (qty 1)",
+      "at_qty": "1",
+      "stock_qty": "0",
+      "authorised": "unknown",
+      "url": "https://www.lcsc.com/product-detail/C3762076.html",
+      "verified_live": true
+     },
+     {
+      "distributor": "Mouser",
+      "unit_price_usd": "unverified - mouser.com returned HTTP 503",
+      "url": "https://www.mouser.com/en/ProductDetail/Bel-Fuse/0ZRM0010FF1E",
+      "verified_live": false
+     }
+    ]
+   },
+   {
+    "designator": "J3",
+    "mpn": "USB4085-GF-A",
+    "pcbway_unit_usd": 1.42,
+    "assessment": "in line",
+    "note": "1.56x DigiKey's qty-1 price ($0.91) and 1.69x TME's ($0.84). About the same as LCSC's $1.4458.",
+    "sources": [
+     {
+      "distributor": "DigiKey",
+      "unit_price_usd": "0.91 (qty 1, cut tape)",
+      "at_qty": "1",
+      "stock_qty": "135,760",
+      "authorised": "yes - DigiKey help page (manufacturer authorized)",
+      "url": "https://www.digikey.com/en/products/result?keywords=USB4085-GF-A",
+      "verified_live": true
+     },
+     {
+      "distributor": "TME (via findchips)",
+      "unit_price_usd": "0.84 (qty 1); 0.696 (10)",
+      "at_qty": "1",
+      "stock_qty": "16,342",
+      "authorised": "findchips label 'ECIA Member - Authorized Distributor'; GCT list not checked",
+      "url": "https://www.findchips.com/search/USB4085-GF-A",
+      "verified_live": true
+     },
+     {
+      "distributor": "Newark (via findchips)",
+      "unit_price_usd": "CAD 1.16 (qty 1, 74AC2280); CAD 1.01 (qty 1, 72AC6905)",
+      "at_qty": "1",
+      "stock_qty": "14,968 / 815",
+      "authorised": "findchips label 'Authorized Distributor'",
+      "url": "https://www.findchips.com/search/USB4085-GF-A",
+      "verified_live": true
+     },
+     {
+      "distributor": "LCSC (C7095263)",
+      "unit_price_usd": "1.4458 (qty 1); 1.2035 (10)",
+      "at_qty": "1",
+      "stock_qty": "331",
+      "authorised": "unknown",
+      "url": "https://www.lcsc.com/product-detail/C7095263.html",
+      "verified_live": true
+     }
+    ]
+   },
+   {
+    "designator": "C2,C29",
+    "mpn": "TAJB106K016RNJ",
+    "pcbway_unit_usd": 1.875,
+    "assessment": "high",
+    "note": "2.80x DigiKey's qty-1 price ($0.67) and 2.72x TME's ($0.69). LCSC sells it at $0.2582 (minimum 2). Not in my assigned list and not checked: C1 TAJB106K025RNJ is quoted at $4.101 in the same PCBWay file, which looks like a much bigger outlier.",
+    "sources": [
+     {
+      "distributor": "DigiKey (478-1673-1-ND)",
+      "unit_price_usd": "0.67 (qty 1, cut tape); 0.412 (10); 0.2787 (100)",
+      "at_qty": "1",
+      "stock_qty": "229,449",
+      "authorised": "yes - DigiKey help page (manufacturer authorized)",
+      "url": "https://www.digikey.com/en/products/detail/kyocera-avx/TAJB106K016RNJ/563779",
+      "verified_live": true
+     },
+     {
+      "distributor": "TME (via findchips)",
+      "unit_price_usd": "0.69 (qty 1); 0.382 (10)",
+      "at_qty": "1",
+      "stock_qty": "28,753",
+      "authorised": "findchips label 'ECIA Member - Authorized Distributor'",
+      "url": "https://www.findchips.com/search/TAJB106K016RNJ",
+      "verified_live": true
+     },
+     {
+      "distributor": "LCSC (C7193)",
+      "unit_price_usd": "0.2582 (qty 2, minimum 2); 0.2248 (20)",
+      "at_qty": "2",
+      "stock_qty": "290,498",
+      "authorised": "unknown",
+      "url": "https://www.lcsc.com/product-detail/C7193.html",
+      "verified_live": true
+     }
+    ]
+   },
+   {
+    "designator": "C49",
+    "mpn": "GRM2195C1H103JA01D",
+    "pcbway_unit_usd": 1.279,
+    "assessment": "very high",
+    "note": "6.4x DigiKey's qty-1 price ($0.20). LCSC sells it at $0.048 (minimum 10). Findchips' static page returned no distributor rows for this part.",
+    "sources": [
+     {
+      "distributor": "DigiKey",
+      "unit_price_usd": "0.20 (qty 1, cut tape)",
+      "at_qty": "1",
+      "stock_qty": "214,741",
+      "authorised": "yes - DigiKey help page (manufacturer authorized)",
+      "url": "https://www.digikey.com/en/products/result?keywords=GRM2195C1H103JA01D",
+      "verified_live": true
+     },
+     {
+      "distributor": "LCSC (C97905)",
+      "unit_price_usd": "0.048 (qty 10, minimum 10); 0.0396 (100)",
+      "at_qty": "10",
+      "stock_qty": "120,420",
+      "authorised": "unknown",
+      "url": "https://www.lcsc.com/product-detail/C97905.html",
+      "verified_live": true
+     }
+    ]
+   },
+   {
+    "designator": "R38",
+    "mpn": "CRCW0805100RFKEAHP",
+    "pcbway_unit_usd": 1.174,
+    "assessment": "very high",
+    "note": "6.2x DigiKey's qty-1 price ($0.19). LCSC sells it at $0.0441 (minimum 10).",
+    "sources": [
+     {
+      "distributor": "DigiKey (541-100TCT-ND)",
+      "unit_price_usd": "0.19 (qty 1, cut tape)",
+      "at_qty": "1",
+      "stock_qty": "42,818",
+      "authorised": "yes - DigiKey help page (manufacturer authorized)",
+      "url": "https://www.digikey.com/en/products/result?keywords=CRCW0805100RFKEAHP",
+      "verified_live": true
+     },
+     {
+      "distributor": "Newark (via findchips), 24T7241",
+      "unit_price_usd": "CAD 0.18 (qty 1); CAD 0.07 (25)",
+      "at_qty": "1",
+      "stock_qty": "29,669",
+      "authorised": "findchips label 'Authorized Distributor'",
+      "url": "https://www.findchips.com/search/CRCW0805100RFKEAHP",
+      "verified_live": true
+     },
+     {
+      "distributor": "Avnet Americas (via findchips), 24T7241 row",
+      "unit_price_usd": "0.18 (qty 1)",
+      "at_qty": "1",
+      "stock_qty": "0",
+      "authorised": "findchips label 'Authorized Distributor'",
+      "url": "https://www.findchips.com/search/CRCW0805100RFKEAHP",
+      "verified_live": true
+     },
+     {
+      "distributor": "LCSC (C844813)",
+      "unit_price_usd": "0.0441 (qty 10, minimum 10); 0.0357 (100)",
+      "at_qty": "10",
+      "stock_qty": "8,530",
+      "authorised": "unknown",
+      "url": "https://www.lcsc.com/product-detail/C844813.html",
+      "verified_live": true
+     }
+    ]
+   }
+  ],
+  "could_not_check": "Mouser, Arrow and Newark/Farnell's own sites returned HTTP 503 or access-denied pages to WebFetch and curl. I did not try to get around those blocks, so no Mouser or Arrow price or stock is reported, and Newark figures come only from findchips. Findchips' static HTML showed Newark prices in CAD only, with no USD. That same static page leaves out the DigiKey, Mouser and Arrow rows (it shows 'Authorized (0)'), so DigiKey was read directly from digikey.com (WebFetch summaries of the search pages, which open the product page) and TI from ti.com. TI.com prices are from the price tables in the part-details page HTML. TI stock is from TI's store inventory endpoint (https://www.ti.com/storeservices/cart/opninventory?opn=...). For REF5025AIDGKT and TMUX1101DBVR the page's own schema.org data and static text say 'Out of stock' while the endpoint returned 54 and 183,928, so live cart availability is not confirmed. The REF5025 part page lives at ti.com/product/REF50/part-details/REF5025AIDGKT; ti.com/product/REF5025/part-details/... returns 404. TI-authorised status comes from ti.com/distributors (https://www.ti.com/en-us/support/faqs/purchasing-online/authorized-distributors). That list names TI.com, Arrow (outside Japan), DigiKey, Mouser, Macnica and TED, so Newark, TME, Maritex, LCSC and Win Source are not TI-authorised. For the non-TI makers (Toshiba, Nichicon, Rubycon, Vishay, Bel Fuse, GCT, Kyocera AVX, Murata) I did not check the makers' own distributor lists. Authorised status there rests on DigiKey's general statement (https://www.digikey.com/en/help/authorized-distributor) and on findchips' 'Authorized Distributor' labels; LCSC is marked unknown. The LCSC C-numbers come from the project's existing BOM; each LCSC page was fetched live and shows the same manufacturer part number. Out of scope and not checked: C1 TAJB106K025RNJ, quoted at $4.101 in the same PCBWay file."
+ },
+ "price_verify": {
+  "checks": [
+   {
+    "designator": "J4,J5,J6,J7",
+    "claim_confirmed": true,
+    "corrected_assessment": "very high",
+    "corrected_cheapest_authorised_usd": "1.09 (TME, qty 1, 1,465 in stock; Hirschmann authorisation of TME not checked on Hirschmann's own list)",
+    "evidence_url": "https://www.tme.eu/en/details/bu10/4mm-banana-sockets/hirschmann-t-and-m/930147000/",
+    "note": "Re-read live. TME page shows 930147000 (Hirschmann T&M, symbol BU10) at USD 1.09 at 1+, 1.01 at 25+ and 0.93 at 100+, with 1,465 in stock and MOQ 1. Digi-Key search shows one result, 930147000-ND, under Altech Corporation: Factory Stock 200, lead time 5 weeks, one price tier of $2.079 at 200. PCBWay's $27.626 (confirmed in the quote file, row 30, delivery 7-10 workdays) is 25.3x TME and 13.3x Digi-Key's 200-piece price. The FindChips page now also shows a Newark row labelled Hirschmann with 5,107 in stock at $3.516-$4.2864 (no qty breaks shown) and RS (Altech label) at $1.09 with 100 in stock. Even the highest of these is about 6x below PCBWay. element14, Newark and Bürklin product pages returned 503/403, so the pack-of-5 theory cannot be checked directly. $27.6 is plausibly a per-pack price (5 x about $5.5) entered as a per-piece price. Ask PCBWay to confirm."
+   },
+   {
+    "designator": "U6,U7",
+    "claim_confirmed": true,
+    "corrected_assessment": "high",
+    "corrected_cheapest_authorised_usd": "22.35 (Digi-Key INA128P-ND, qty 1, 592 in stock); TI.com price unverified",
+    "evidence_url": "https://www.digikey.com/en/products/detail/texas-instruments/INA128P/251085",
+    "note": "Re-read live. Digi-Key INA128P-ND (tube) lists $22.35 at 1, $17.882 at 10, $16.094 at 50 and $15.5402 at 100, with 592 in stock. PCBWay's $47.817 (quote file row 58) is 2.14x that. ti.com/distributors names Arrow (all regions except Japan), Digi-Key, Mouser, Macnica and TED (Japan only). It lists Rochester under select channels 'for obsolete or surplus TI semiconductor products', where different warranty terms may apply. TME's page shows 0 stock, 'Hardly available product', and $21.07 at 1. FindChips shows no Arrow, Mouser or Digi-Key rows. Its Rochester row shows 58,673 in stock at $10.86-$13.58. Mouser and Arrow were not readable. LCSC was not re-read."
+   },
+   {
+    "designator": "U5",
+    "claim_confirmed": true,
+    "corrected_assessment": "suspiciously low",
+    "corrected_cheapest_authorised_usd": "17.09 (Digi-Key OPA547T-ND, qty 1, 1,716 in stock now); TI.com price unverified",
+    "evidence_url": "https://www.digikey.com/en/products/detail/texas-instruments/OPA547T/266164",
+    "note": "Re-read live. Digi-Key OPA547T-ND lists $17.09 at 1, $13.56 at 10, $11.7072 at 100 and $10.96596 at 500. Stock is now 1,716; the claim's 1,686 was a slightly older reading. PCBWay's $10.238 (quote file row 57) is 0.60x the qty-1 price and below even the 500-piece price. TME's own page confirms $13.79 at 1 with 0 stock. FindChips shows a TME row with 116 at $8.90-$14.01, which contradicts TME's own page, so I treat that row as stale. FindChips also shows brokers in PCBWay's price range: Bristol $6.60-$8.80 and $10.08-$14.40, Win Source $10.49-$15.74, Component Electronics $5.50-$8.46. LCSC and Newark were not re-read directly. The assessment stands, with the same caveat that the TI.com price is unknown."
+   },
+   {
+    "designator": "U3",
+    "claim_confirmed": true,
+    "corrected_assessment": "suspiciously low",
+    "corrected_cheapest_authorised_usd": "11.56 (Digi-Key 296-39113-1-ND cut tape, qty 1, 6,580 in stock); TI.com price unverified",
+    "evidence_url": "https://www.digikey.com/en/products/detail/texas-instruments/OPA2277U-2K5/301175",
+    "note": "Re-read live. Digi-Key lists cut tape at $11.56 at 1, $9.053 at 10 and $7.7382 at 100. Tape and reel 296-39113-2-ND is $6.87759 at 2,500. Stock is 6,580. PCBWay's $6.416 (quote file row 55) is 0.55x the qty-1 price and below the full-reel price. Correction to the supporting data: my FindChips read of OPA2277U shows no Maritex row. For OPA2277U/2K5 it shows Newark with 1,500 in stock at $4.9378-$8.0966 (Newark is not on ti.com/distributors) and Win Source with 25,000 at $0.57-$0.74, an implausibly low broker offer. For OPA2277U (tube, the BOM's accepted alternative) it shows TME with 135 at $8.54-$12.86. The LCSC C485984 page did not render a price for me, so the $5.0058 is unverified by me. The assessment is unchanged."
+   },
+   {
+    "designator": "C17,C18",
+    "claim_confirmed": true,
+    "corrected_assessment": "high",
+    "corrected_cheapest_authorised_usd": "1.70 (Digi-Key 478-9409-1-ND cut tape, qty 1, 65,955 in stock)",
+    "evidence_url": "https://www.digikey.com/en/products/detail/kyocera-avx/TCJB106M035R0200/5001383",
+    "note": "Re-read live. Digi-Key cut tape lists $1.70 at 1, $1.114 at 10, $0.884 at 50 and $0.8129 at 100, with 65,955 in stock. PCBWay's $4.977 (quote file row 10, blank delivery time) is 2.93x. FindChips returns no results for this part. LCSC C6880185 was not re-read."
+   },
+   {
+    "designator": "R30",
+    "claim_confirmed": true,
+    "corrected_assessment": "unknown",
+    "corrected_cheapest_authorised_usd": "unverified (Mouser holds the only stock and was unreadable, HTTP 503)",
+    "evidence_url": "https://www.vishay.com/search?query=PR02000201000F%2A&type=inv",
+    "note": "Re-read live. Vishay's inventory search shows one row, Mouser Electronics, PR02000201000FR500, 2,284 in stock, with no price. Mouser and Arrow returned 503 and Future Electronics 403. Digi-Key says PR02000201000FR500 'did not return any results'. Correction to the reel prices: FindChips now shows Newark at $0.0756-$0.0875 and Avnet Americas at $0.1141-$0.1176 ('$' sign, no currency code, no qty breaks shown), both with 0 stock, not 'Newark CAD 0.125 at 5000'. The quote file (row 47) confirms PCBWay's $4.848 and an Actual Purchase Mfg Part # of PR02000201000FR500, which the BOM accepts. Without a qty-1 Mouser price the line cannot be rated. It is about 41-64x any reel price, so it is very likely high, but that is unproven."
+   },
+   {
+    "designator": "C1",
+    "claim_confirmed": true,
+    "corrected_assessment": "very high",
+    "corrected_cheapest_authorised_usd": "0.74 (TME, qty 1, 7,774 in stock); Digi-Key 0.80 (71,831 in stock)",
+    "evidence_url": "https://www.tme.eu/en/details/tajb106k025r/smd-tantalum-capacitors/kyocera-avx/tajb106k025rnj/",
+    "note": "Re-read live. TME lists TAJB106K025RNJ at USD 0.74 at 1, 0.61 at 5, 0.53 at 10 and 0.32 at 100, with 7,774 in stock and MOQ 1. Digi-Key 478-5257-1-ND lists $0.80 at 1, $0.50 at 10 and $0.3433 at 100, with 71,831 in stock. PCBWay's $4.101 (quote file row 1) is 5.5x TME and 5.1x Digi-Key. It is also odd next to C2/C29 TAJB106K016RNJ at $1.875 from the same family. LCSC was not re-read."
+   },
+   {
+    "designator": "C9",
+    "claim_confirmed": true,
+    "corrected_assessment": "very high",
+    "corrected_cheapest_authorised_usd": "0.27 list (Digi-Key cut tape, qty 1), but 0 stock; 4,000 due 28-Dec-2026",
+    "evidence_url": "https://www.digikey.com/en/products/result?keywords=GRM188Z71C475KE21D",
+    "note": "Re-read live. Digi-Key 490-GRM188Z71C475KE21DCT-ND lists $0.27 at 1, $0.159 at 10 and $0.1008 at 100. It has 0 in stock, 4,000 expected 28-Dec-2026, a backorder option and a 17-week lead time. TME shows 0 stock, 'Hardly available', USD 0.49 at 1. FindChips returned no results. Mouser was not readable and LCSC was not re-read. PCBWay's $3.524 (quote file row 7) is 13x Digi-Key's list price. Because no authorised source with stock was confirmed, part of the premium may be the cost of scarcity. A 4.7 uF/16 V X7R 0603 from another maker is a reasonable fallback if the owner allows one."
+   },
+   {
+    "designator": "U8",
+    "claim_confirmed": true,
+    "corrected_assessment": "suspiciously low",
+    "corrected_cheapest_authorised_usd": "24.68 (Digi-Key cut tape, qty 1, 4,217 in stock); TI.com $19.087 not re-verified",
+    "evidence_url": "https://www.digikey.com/en/products/detail/texas-instruments/ADS1256IDBR/1689177",
+    "note": "Digi-Key was re-read live. 296-25898-1-ND lists $24.68 at 1, $19.807 at 10, $18.5908 at 25 and $17.5919 at 100, with 4,217 in stock and a 26-week standard lead time. PCBWay's $4.955 (quote file row 59) is 20% of Digi-Key's qty-1 price. The TI.com part page renders empty price tables and shows 'Out of stock' with inventory behind a log-in. I could not re-read the TI store price ($19.087) or the 47,334 inventory figure; my attempt to query the TI store inventory endpoint was refused. The TI.com figures in the finding are therefore unverified by me. The LCSC C28186 and JLCPCB pages rendered no stock or prices for me. The assessment holds on the Digi-Key price alone."
+   },
+   {
+    "designator": "U4",
+    "claim_confirmed": true,
+    "corrected_assessment": "suspiciously low",
+    "corrected_cheapest_authorised_usd": "10.59 (Digi-Key cut tape, qty 1, 6,431 in stock); TI.com $8.365 not re-verified",
+    "evidence_url": "https://www.digikey.com/en/products/result?keywords=DAC8552IDGKR",
+    "note": "Digi-Key was re-read live. 296-46082-1-ND lists $10.59 at 1, $8.267 at 10 and $7.0502 at 100, with 6,431 in stock. PCBWay's $3.301 (quote file row 56) is 31% of that. The TI.com page shows empty price tables and 'Out of stock' (log-in for inventory), so I could not re-verify TI's $8.365 and 13,058 or the DAC8552IDGKT figures. The LCSC C136020 page rendered no prices for me. The assessment holds on the Digi-Key price alone."
+   },
+   {
+    "designator": "C7",
+    "claim_confirmed": true,
+    "corrected_assessment": "very high",
+    "corrected_cheapest_authorised_usd": "0.50 (Digi-Key 493-2203-1-ND cut tape, qty 1, 696,512 in stock)",
+    "evidence_url": "https://www.digikey.com/en/products/result?keywords=UWT1V101MCL1GS",
+    "note": "Re-read live. Digi-Key lists Nichicon UWT1V101MCL1GS at $0.50 at 1, $0.31 at 10 and $0.2024 at 100, with 696,512 in stock. PCBWay's $2.958 (quote file row 5) is 5.9x. The TME and LCSC figures were not re-read by me."
+   },
+   {
+    "designator": "C5,C6",
+    "claim_confirmed": true,
+    "corrected_assessment": "high",
+    "corrected_cheapest_authorised_usd": "0.82 (Digi-Key 1189-2468-1-ND cut tape, qty 1, 27,147 in stock)",
+    "evidence_url": "https://www.digikey.com/en/products/result?keywords=50SGV100M8X10.5",
+    "note": "Re-read live. Digi-Key lists Rubycon 50SGV100M8X10.5 at $0.82 at 1, $0.515 at 10 and $0.3453 at 100. Tape and reel starts at $0.2746 at 500. Stock is 27,147. PCBWay's $2.275 (quote file row 4) is 2.77x. LCSC was not re-read."
+   },
+   {
+    "designator": "R9",
+    "claim_confirmed": true,
+    "corrected_assessment": "very high",
+    "corrected_cheapest_authorised_usd": "0.24 (Digi-Key 541-10.0UCT-ND cut tape, qty 1, 478,864 in stock)",
+    "evidence_url": "https://www.digikey.com/en/products/result?keywords=CRCW120610R0FKEAHP",
+    "note": "Re-read live. Digi-Key lists Vishay Dale CRCW120610R0FKEAHP at $0.24 at 1, $0.126 at 10 and $0.0739 at 100, with 478,864 in stock. PCBWay's $1.884 (quote file row 37) is 7.85x."
+   },
+   {
+    "designator": "F1,F2",
+    "claim_confirmed": true,
+    "corrected_assessment": "high",
+    "corrected_cheapest_authorised_usd": "0.64 list (Digi-Key 5923-0ZRM0010FF1E-ND, qty 1), but 0 stock",
+    "evidence_url": "https://www.digikey.com/en/products/result?keywords=0ZRM0010FF1E",
+    "note": "Re-read live. Digi-Key lists Bel Fuse 0ZRM0010FF1E at $0.64 at 1, $0.532 at 5, $0.491 at 10, $0.3759 at 100 and $0.25255 at 3,000, packaged in a box. It has 0 in stock: '3,000 past due', estimated in stock 10-Dec-2026 (already passed), with a 12-week lead time. PCBWay's $1.525 (quote file row 25, delivery 7-10 workdays) is 2.38x the list price. FindChips returned no results on my read, so the Avnet, Sager, Newark and TME 3,000-piece rows could not be re-confirmed. With no authorised stock, the premium is probably acceptable if PCBWay can supply genuine Bel parts."
+   },
+   {
+    "designator": "C2,C29",
+    "claim_confirmed": true,
+    "corrected_assessment": "high",
+    "corrected_cheapest_authorised_usd": "0.67 (Digi-Key 478-1673-1-ND cut tape, qty 1, 229,449 in stock)",
+    "evidence_url": "https://www.digikey.com/en/products/detail/kyocera-avx/TAJB106K016RNJ/563779",
+    "note": "Re-read live. Digi-Key lists $0.67 at 1, $0.412 at 10 and $0.2787 at 100, with 229,449 in stock. PCBWay's $1.875 (quote file row 2) is 2.80x. TME ($0.69) and LCSC were not re-read, and FindChips returned no rows. The finding's aside about C1 is stale, since C1 is covered as its own finding (5.1-5.5x, very high)."
+   },
+   {
+    "designator": "C49",
+    "claim_confirmed": true,
+    "corrected_assessment": "very high",
+    "corrected_cheapest_authorised_usd": "0.20 (Digi-Key 490-1642-1-ND cut tape, qty 1, 214,680 in stock)",
+    "evidence_url": "https://www.digikey.com/en/products/result?keywords=GRM2195C1H103JA01D",
+    "note": "Re-read live. Digi-Key lists Murata GRM2195C1H103JA01D at $0.20 at 1, $0.117 at 10 and $0.0728 at 100. Stock is 214,680; the claim's 214,741 was a slightly older reading. PCBWay's $1.279 (quote file row 19) is 6.4x. LCSC was not re-read."
+   },
+   {
+    "designator": "R38",
+    "claim_confirmed": true,
+    "corrected_assessment": "very high",
+    "corrected_cheapest_authorised_usd": "0.19 (Digi-Key 541-100TCT-ND cut tape, qty 1, 42,818 in stock)",
+    "evidence_url": "https://www.digikey.com/en/products/result?keywords=CRCW0805100RFKEAHP",
+    "note": "Re-read live. Digi-Key lists CRCW0805100RFKEAHP at $0.19 at 1, $0.093 at 10 and $0.0533 at 100, with 42,818 in stock. PCBWay's $1.174 (quote file row 50) is 6.2x. The Newark, Avnet and LCSC figures were not re-read by me."
+   }
+  ]
+ },
+ "policy": "PCBWay research report (pages fetched 2026-12-14 as raw HTML and converted to text; every quote below is copied word for word, PCBWay's own typos included)\n\n## 1. Customer-supplied (consigned) parts in a turnkey order\n\n**How the order handles it.** The quote form (https://www.pcbway.com/quotesmt.aspx) offers three supply modes: \"Turnkey / PCBWay supply parts\", \"Kitted or Consigned / Customer supply parts\" and \"Combo / You supply some parts we do the rest\".\n- Help article (https://www.pcbway.com/helpcenter/pcb_assembly_ordering/Do_you_accept_me_to_provide_components_.html): \"Yes, we accept customers to provide components. You can provide some of them or all of them.\"\n- FAQ Q7 (https://www.pcbway.com/assembly-faq.html): \"Yes. This practice is called partial Turn-key. You can supply some parts, and we source the rest of the parts on your behalf. We will ask for your approval for anything that is not sure at our side. In case parts crossing or substitution is needed, we will again ask for your final approval.\"\n- Capabilities page (https://www.pcbway.com/assembly-capabilities.html): \"Partial Turn-key/Combo — This is our regular practice which you offer the main devices and components, while we source the rest for you.\"\n\n**Main source on shipping parts in.** The help article \"What issues should be paid attention to for customer-supplied components?\" (https://www.pcbway.com/helpcenter/pcb_assembly_ordering/What_issues_should_be_paid_attention_to_for_customer_supplied_components_.html, last updated 13/05/2020) says:\n- \"Markings: Each packaging should include part number, package, value information same as the ones in BOM. It's better to add designators to each packaging if you can. If there is anything different from information in BOM, you should contact us to correct BOM in advance.\"\n- \"Parts Overages: ... A small number of excess (1-5 pieces based on the total quantity of assemblies) is requested for expensive parts such as IC, BGA, QFP, Connectors, etc., this will ensure smooth assembling and ship your assembled boards on time.\"\n- \"Package: SMT parts which are not supplied on reels should be on one continuous strip of tape. If you need to assemble the same SMT part in different boards, do not cut them into strips , please keep them in the continuous strip of tape or on the reels. Components on tube or tray is good for assembly as well.\"\n- \"Shipping: Please send components to correct address with correct contact person name and telephone or mob phone number. And please also add your PCB order number to the package or waybill. You should share the tracking number with your service representative after shipping is done.\"\n- \"Quality: Please send components with good quality, do not send oxidized or bad components in case of increasing assembly cost and delay shipping.\"\n- \"Package Invoice: Please include country of origin, qty, unit price, total price, HS code information in the invoice for shipping.\"\n- \"Declared Value of Components: You should declare real value for shipping. Package with wrong value may be returned back or stuck in customs.\"\n- \"Cost: You have to undertake any potential cost arise when they are shipped to China.\"\n\n**Marking and packing list.**\n- FAQ Q5 (https://www.pcbway.com/assembly-faq.html): \"We hope you can mark on any individual package or box with the corresponding line number on BOM, manufacturer's part# or customer's part#, quantities. A detailed packing list is preferred to enable us to count and check upon receipt of your parts.\"\n- https://www.pcbway.com/pcb_prototype/PCB_assembly_Capabilities.html: \"please send us all the components with BOM file and detailed packing list indicating item number, customer or manufacturer's part number and quantity in kit.\"\n\n**Address.** No PCBWay page gives a receiving address.\n- The only answer is a PCBWay Team reply on 2026-08-11 in the community thread https://www.pcbway.com/project/question/what_address_address_to_ship_parts_to_pcbway_.html. The reply loads through member.pcbway.com/Project/GetProjectComment, objid 3050: \"You can contact your sale rep to get the address.\"\n- A PCBWay Team comment from 2023-09-12 on https://www.pcbway.com/pcb_prototype/Electronic_Components.html: \"You can express a component/part that is out of stock for PCBWay to your sales representative.\"\n\n**Spare-quantity table relevant to a crystal.** \"SMT Ordering Necessary Files & Info\" (https://www.pcbway.com/smt_ordering_guide.html) contains \"PCBA material preparation specifications\", Serial number PCBWay20181230-01, dated December 30, 2018.\n- \"For each material that needs to be mounted, it is necessary to reserve a blank tape with a length greater than 50mm before it can be installed on the machine for production. Regardless of whether 1PCS or 1000PCS is produced, there will be 10-20PCS for each material to be removed to make enough space for the loading feeders ... (materials larger than 1206 size need to be manually patched after the materials are removed)\".\n- Table row \"SMD: coil inductance/aluminum solution capacitor/crystal oscillator\", spare parts by assembly quantity: 1-20 PCS \">2 PCS\"; 20-1000 PCS \">5 PCS\"; >1000 \"2%\"; >5000 \"3‰\"; \"Materials with a delivery date of more than 3 days must have the quantity of spare parts\" column \"5 PCS\".\n- Row 8: \"Materials that are out of stock and need to be ordered, and the unit price is less than $1, must be prepared according to the maximum number of spare parts；Materials with a unit price greater than $1 must be prepared according to the minimum number of spare parts and indicate the value of the material and the delivery time.\"\n\n**Fees.** I found no handling, consignment or receiving fee anywhere. The only cost statements are:\n- the \"Cost:\" line above;\n- https://www.pcbway.com/helpcenter/pcb_assembly_ordering/Why_the_unit_cost_of_components_is_higher_than_suppliers_such_as_Digiky_.html (updated 20/07/2024): \"You can send some parts to us for assembly If you could get them with much better price, but the shipping cost and customs fee, extra parts cost will be paid by you too.\"\n\n**Lead time.**\n- FAQ Q11 and the capabilities page: \"turn-time begins immediately after all the parts and PCBs are ready and all the PCB files ... are complete for our assembly work.\"\n- FAQ Q17: \"As we need to source all the parts for Turn-key orders, the turn time largely depends on how quick we can get all the parts. ... Before all parts are ready, we will fabricate the PCBs and start to make the stencil so that we can start assembly immediately after we get the parts.\"\n- https://www.pcbway.com/helpcenter/pcb_assembly_ordering/Why_the_lead_time_of_assembly_order_is_long_.html suggests: \"2. Please send some components to us for assembly if you have stock.\"\n- https://www.pcbway.com/helpcenter/pcb_assembly_ordering/Why_is_online_lead_time_different_from_final_lead_time_for_assembly_order_.html: \"for some components, we need to import them into China, which will take us 5-7 working days at least. Sometimes, the components maybe stuck in customs which delay the whole process.\"\n- https://www.pcbway.com/helpcenter/pcb_assembly_ordering/Do_you_offer_expedited_service_.html: \"We can expedite assembly service (mounting the components) when all components ready, but can't expedite components procurement at it is out of our control.\"\n\n**Incoming inspection.** https://www.pcbway.com/assembly-process.html, step 3 IQC, checks \"model number and quantities according to BOM list\" and \"If above defect or discrepancy occurs, we will return full incoming materials to supplier or customer.\"\n\n## 2. DNP positions and buying parts that are not assembled\n\n**DNP.**\n- https://www.pcbway.com/helpcenter/SMT_Engineering_Questions/What_should_I_do_to_change_gerber_file__parts_and_BOM_during_soldering_.html: \"d: Please write \"DNP\" for those parts that do not need us to solder and it is better to add Strikethrough on that line.\"\n- https://www.pcbway.com/helpcenter/pcb_assembly_ordering/Common_factors_that_affect_the_efficiency_of_Assembly_service_.html, under \"Note: Special requirements in BOM\": \"1). Components should be purchased but no need to be soldered to PCB.\" and \"2). Components should not be purchased or soldered so you can mark them as DNP or DNS.\" Item 1 is the only PCBWay text suggesting they might buy a part they don't fit. It is a 2020 list of requirements a customer may state, and it does not say what happens to such parts.\n- https://www.pcbway.com/helpcenter/SMT_Engineering_Questions/How_to_avoid_the_problem_that_missing_to_solder_the_parts_on_centroid_file_but_not_show_on_BOM_.html: \"Normally we purchased and solder the parts according to your BOM.\"\n- https://www.pcbway.com/helpcenter/SMT_Engineering_Questions/If_we_have_some_pads_that_not_soldered_by_you_and_do_not_need_paste__what_should_we_do_.html: \"A. It is important to not design the opening of those pads on paste layer that do not need us to solder and add paste. B.Add a note for your SMT order that do not add paste for those pads not soldered by us.\"\n- The uploaded quote itself (not a web page) already marks R14 in the PCBWay Note column: \"[DNS/DO NOT FIT/Not fitted] components[DNP不要贴];\"\n\n**No standalone component sales.** This supports the rep's statement.\n- Terms of Service (https://www.pcbway.com/terms_service.html, \"Effective as of Dec 08, 2026\"): \"PCBWay does not provide standalone electronic component sales. Components are procured on a project basis from authorized or reputable suppliers and are used solely for assembly in customer PCBA orders.\"\n- https://www.pcbway.com/pcb_prototype/Electronic_Components.html: \"PCBWay is a professional manufacturing enterprise. We are not a trading company and therefore do not provide standalone component sales. All components are procured exclusively from authorized distributors on a project basis and are used solely for assembly in customer PCBA orders.\"\n- PCBWay Team, 2025-02-10, https://www.pcbway.com/project/question/PCB___Assembly_Question.html, answering a request to send the parts loose: \"Sorry, PCBWay does not sell components separately, but we can provide PCB + Assembly services. We can source the components for you and solder them onto the board.\"\n\n**Unused parts.** Older pages conflict with the rep's \"will not return unused parts\".\n- FAQ Q6 and https://www.pcbway.com/assembly-special-remind.html: \"Unused and excessive parts supplied by you or purchased by us will not be returned by default. If you want the parts to be sent back to you with the assembled boards, please contact your service representitive or make a note on your related order, and let us know which parts to send.\"\n- FAQ Q9: \"You can either ask us to ship back to you these unused parts together with the loaded boards, or keep them in our shelf for your next order. All up to you.\"\n- assembly-process.html step 13: \"Any unused components are returned in accordance with customer instructions.\"\n- None of these pages are dated. The rep's email and the Dec 2026 Terms are the most recent statements.\n\n## 3. Cleaning and washing of assembled boards\n\n**Default method: not found.** No PCBWay page says what cleaning PCBWay applies to customer orders by default. I also found no published \"no cleaning\" option and no published offer of alcohol-only cleaning on request.\n\nWhat PCBWay does say:\n- https://www.pcbway.com/assembly-process.html, step \"12.Washing and Drying\". This is the full text and it names no method: \"Suffice it to say, the manufacturing process can be a filthy one. Soldering paste leaves behind some amount of flux, while human handling can transfer oils and dirt from fingers and clothing to the surface of the board. Once all is said and done, the results can look a little dingy, which is both an aesthetic and a practical issue.\"\n- PCBWay blog \"PCB Cleaning\", Aug 29, 2024 (https://www.pcbway.com/blog/PCB_Basic_Information/PCB_Cleaning_1bf769ec.html):\n  - \"Rosin-Based: This type of flux requires cleaning with solvents (such as isopropyl alcohol) to remove rosin and other residues. Currently, our factory primarily uses rosin-based flux in the soldering process.\"\n  - \"The main cleaning methods include ultrasonic cleaning and alcohol brushing.\"\n  - \"Ultrasonic Cleaning: This method is commonly used for cleaning water-soluble and rosin-based fluxes.\"\n  - \"Alcohol Brushing: This method is sometimes used for small batches or manual cleaning, especially for rosin-based flux cleaning.\"\n  - The first ultrasonic step: \"Check for any components prone to detachment or requiring special handling, and select an appropriate cleaning solution based on the type of contaminants.\"\n- PCBWay blog Nov 23, 2018 (https://www.pcbway.com/blog/Engineering_Technical/Brief_Introduction_of_PCB_Cleaning_Technologies.html): \"2. Ultrasonic Cleaning Machine: The cleaning effect is good, but the ultrasonic stress may cause internal damage to the components (such as crystal vibration, etc.), so it cannot be applied to PCB cleaning in the electronic industry.\"\n\n**Where a customer can ask for a restriction.**\n- https://www.pcbway.com/helpcenter/pcb_assembly_ordering/Common_factors_that_affect_the_efficiency_of_Assembly_service_.html lists \"6). PCB can't be washed by ultrasonic due to some sensitive components.\" as a special requirement to state in the BOM.\n- The quote form's \"Contains sensitive components/parts\" field has this tooltip: \"Due to the diversity of components, there are usually many things need to be paid attention to while doing assembly, such as whether it needs to be baked before mounting, whether there are special requirements about welding temperature, corrosion resistance, humidity, etc. Our engineers will check all the information, but it is still inevitable that there will be omissions. So it'll be much better that you can hightlight the special requirements in advance.\"\n- The same field's example text includes: \"Mfg Part No., it is forbidden to use plate washer water to avoid corrosion\".\n- Free-text field \"Detailed information of assembly\", and https://www.pcbway.com/helpcenter/Components_question/Special_requests_for_PCB_and_assembly_making.html: \"If it is not listed, you can remark in \"Other Special request\" and \"Detailed information of assembly\".\"\n\n**Also listed, purpose not stated.** The equipment list on https://www.pcbway.com/pcb-assembly.html includes a \"Dry Ice Cleaning Machine\".\n\n## 4. BOM quotation, \"Customer Reply\" column, substitutes, validity and purchase timing\n\n**\"Customer Reply\" column: not found.** No PCBWay web page describes it. The only description is the rep's email. The uploaded file is titled \"PCBWay Bom Quotation, Product No.:T-2Y4W1214178A\" and has the columns \"*Unit Price(1 unit) | *Total | *Delivery Time | *Actual Purchase Mfg Part # | *PCBWay Note | Customer Reply | PCBWay Update\". Its footer shows \"Component Cost 326.78\", \"PCBA Unit Price 326.78\", \"All Total 1 Units 326.78\", with Assembly Cost and PCB Cost blank. It has no validity statement.\n\n**Substitutes.**\n- https://www.pcbway.com/helpcenter/pcb_assembly_ordering/Will_you_recommend_substitutes_when_you_quote_.html: \"If you accept to use substitutes for assembly, please list a column of substitutes (Yes or No) in BOM and detailed specification of components is a must.\"\n- https://www.pcbway.com/helpcenter/pcb_assembly_ordering/Failure_Reasons_of_online_Assembly_Inquiry.html: \"Usually we will send you quotation by email, pls check and advise accordingly. ... 2.Some parts without stock Suggestion: Pls advise if there is any substitute parts and send them to your sales for checking again.\"\n- Electronic_Components page: \"Attention: No substitutes will be used without getting your approval.\"\n- Capabilities page (Turn-key): \"We will always ask for your approval before making any decisions.\"\n- The quote form asks \"Do you accept alternatives/substitutes made in China?\" (default No).\n- Unit-cost article suggestions: \"3.Please check if there are any alternatives and send part numbers for checking. 4.Please ask PCBWay to check some alternatives made in China. We will send you relative part number for checking first.\"\n- Unit-cost article on what the quoted price includes: \"1.The cost we quoted includes the shipping cost, customs charge, Labor procurement cost and so on. 2.Some parts are easily damaged or lost during assembly, so we consider the cost to buy more parts for assembly in.\"\n\n**Buying from a specific supplier.**\n- https://www.pcbway.com/helpcenter/pcb_assembly_ordering/Can_we_buy_components_from_specific_supplier_or_provide_link_for_purchasing_.html: \"Yes, please remark the supplier name or include the link in the BOM.\"\n- Electronic_Components page: \"we accept to buy components from your recommended suppliers. But please understand that we won't guarantee the quality of components.\"\n\n**Updating the BOM.**\n- https://www.pcbway.com/helpcenter/pcb_assembly_ordering/How_should_I_do_if_I_want_to_update_Gerber_or_BOM_.html: \"If you have anything update to Gerber or BOM, just send new Gerber or new BOM to your Service Representative. If the change is very small, you can just tell your Service Representative the change directly. You don't need to create another new order online.\"\n- The BOM-change article: \"If you need to update the BOM, please highlight the new parts added on the BOM and we will quote the new parts that you added on BOM.\"\n\n**Review and payment order.**\n- https://www.pcbway.com/helpcenter/pcb_assembly_ordering/Why_the_assembly_order_is_still_under_review_.html: \"Generally, it takes 1-2 days to collect the components price. If all are ok, we will pass review and send the complete quotation to you for confirmation via Email.\" and \"If there are some problems to confirm on pcb or assembly, we will send email to confirm before passing review\".\n- https://www.pcbway.com/helpcenter/pcb_assembly_ordering/How_to_Upload_PCB_Assembly_PCBA__Inquiry.html: \"You could proceed payment when the review is done.\"\n- https://www.pcbway.com/helpcenter/pcb_assembly_ordering/Assembly_cost_will_be_showed_after_submit_order_is_components_cost_included_.html: \"Before SMT order get approved, the assembly cost is just the estimated price for assembly only, it doesn't include components cost. ... We will make a final offer and show you the whole lead time after reviewing all your assembly files to pass review then.\"\n- Terms Section 8: \"The price shown during online quotation is based on the information submitted by you and becomes binding only after PCBWay confirms the order and reviews the submitted files where applicable.\" and \"PCBWay may revise the price, request additional payment, or cancel the order if the submitted files, specifications, materials, quantities, delivery requirements, or other details differ from the information used for the quotation.\" The possible extra charges listed include \"storage fees\".\n\n**Cancellation.**\n- https://www.pcbway.com/helpcenter/checkingorders/How_do_I_cancel_an_order_.html (updated 21/11/2024): \"As PCBs are customized products, the orders can't be canceled after payment. ... 2. If the orders are paid but don't start to produce, please contact your sales representative. Maybe the orders can be canceled.\"\n- https://www.pcbway.com/return_policy.html: \"We accept order cancellation before the product is reviewing or produced.\"\n\n**After production starts.**\n- https://www.pcbway.com/pcb-assembly.html: \"During the manufacturing process, we will send sample pictures to confirm.\"\n- https://www.pcbway.com/helpcenter/pcb_assembly_ordering/When_can_you_ship_out_the_assembled_pcbs_after_sample_photos_confirmation_.html: \"If it's the prototype order, we usually finish all in 3 working days after the sample photos confirmed\".\n\n## Not found\n\n- A receiving address for consigned parts. The only answer is \"contact your sale rep\".\n- Any handling or consignment fee for customer-supplied parts.\n- Any lead-time rule specific to customer-supplied parts beyond \"turn-time begins ... after all the parts ... are ready\".\n- Packaging rules specific to a turnkey (Combo) order versus a fully consigned one. The same rules are given for both.\n- PCBWay's default cleaning for customer boards, a \"no cleaning\" option, and any published commitment to use only alcohol brushing or to avoid ultrasonic when asked. The only hooks are the BOM special-requirement wording and the free-text quote fields above.\n- Any PCBWay page explaining the \"Customer Reply\" or \"Actual Purchase Mfg Part #\" columns.\n- How long a quotation is valid.\n- Whether parts are bought before or after payment.\n- Whether PCBWay buys parts it does not assemble. The only mention is the 2020 BOM-requirement wording \"Components should be purchased but no need to be soldered to PCB\", which says nothing about what happens to those parts.\n\n## Working files\n\nDownloaded copies are under <scratch dir>\n- faq.txt\n- articles_body.txt (all assembly help-centre articles)\n- art2_bodies.txt\n- the pages/ and blog/ folders (each page with a .txt version)\n- pages/ec_comments_all.txt (PCBWay Team comment answers)"
+}
