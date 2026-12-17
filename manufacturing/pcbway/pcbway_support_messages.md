@@ -14,6 +14,7 @@ Where to send: PCBWay's online chat or **service@pcbway.com**, or the message th
 | 6 | Reply to the component quotation T-2Y4W1214178A (received 2026-12-14) | Y1 replacement, R14 and R30 confirmations, price and sourcing questions, and the two instruction changes forced by PCBWay's policies (no loose parts, no returned parts) | Send now, as a reply to PCBWay's e-mail |
 | 7 | After PCBWay's answer of 2026-12-15 (notes PDF revision 2 uploaded; BOM and cleaning being checked) | Make sure only the revision 2 PDF is used, confirm the order's assembly text was replaced, and get the open answers (cleaning, torque tool, jack nuts) with the updated quotation | Send now, as a reply to PCBWay's e-mail of 2026-12-15 |
 | 8 | After PCBWay's updated quotation of 2026-12-16 (Y1 = ECS-76.8-18-5PXEN-TR; TI parts from Mouser; jacks with nuts; cleaning as requested; no torque tool) | Accept the quotation (prices accepted as quoted: owner's decision), have the PCB size checked (107.25 x 62.25 mm, not the page default 100 x 100 mm) and remind of the sample photos | Send, then pay |
+| 9 | Engineering question of 2026-12-17 (order W1214178AS2Y3): solder mask openings cannot be made 1:1 | Accept PCBWay's 0.05 mm per side mask expansion on pads; keep vias tented; accept the lost dams on U2, U4, U8, U9, J3 without trimming pads | Send now: PCBWay restarts the build time when the EQ is answered |
 
 ## 1. Before ordering: process questions
 
@@ -190,3 +191,24 @@ Thank you,
 ```
 
 When PCBWay confirms which Y1 it buys, update the order of record (`quote_reply/README.md` §6).
+
+## 9. Answer to the solder-mask engineering question
+
+No attachments. Checked on the board: the board sets 0 mask expansion (no per-pad overrides); every other-net track and via is at least 0.20 mm from the nearest pad, so a 0.05 mm expansion exposes none; vias are tented on both sides; pin gaps under 0.29 mm (PCBWay's 0.19 mm dam plus 2 x 0.05 mm) are J3, U2, U4 0.15 mm, U9 0.20 mm, U8 0.25 mm.
+
+```
+Hello Clara,
+
+yes, that is OK: please make each solder mask opening 0.05 mm larger than its pad on each side.
+
+Please keep these two points:
+1. Only the pad openings change. The vias stay tented (covered with solder mask), as in the Gerber files.
+2. Between the fine-pitch pins of U2, U4, U8, U9 and J3, the larger openings will leave no solder mask dam. That is OK; please do not trim or shrink the pads to keep a dam.
+
+Everything else stays as in my files.
+
+Thank you,
+<name>
+```
+
+Nothing to change in the design files: PCBWay edits its own mask data.

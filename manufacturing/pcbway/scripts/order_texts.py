@@ -434,3 +434,29 @@ MESSAGES.append(dict(
           "After this, message 2 is not needed: PCBWay already has every file, the notes PDF revision 2 and a "
           "Chinese note for its factory.",
     after="When PCBWay confirms which Y1 it buys, update the order of record (`quote_reply/README.md` §6)."))
+
+MSG_EQ_MASK = """Hello Clara,
+
+yes, that is OK: please make each solder mask opening 0.05 mm larger than its pad on each side.
+
+Please keep these two points:
+1. Only the pad openings change. The vias stay tented (covered with solder mask), as in the Gerber files.
+2. Between the fine-pitch pins of U2, U4, U8, U9 and J3, the larger openings will leave no solder mask dam. That is OK; please do not trim or shrink the pads to keep a dam.
+
+Everything else stays as in my files.
+
+Thank you,
+<name>"""
+
+MESSAGES.append(dict(
+    n=9, when="Engineering question of 2026-12-17 (order W1214178AS2Y3): solder mask openings cannot be made 1:1",
+    title="Answer to the solder-mask engineering question",
+    purpose="Accept PCBWay's 0.05 mm per side mask expansion on pads; keep vias tented; accept the lost dams on "
+            "U2, U4, U8, U9, J3 without trimming pads",
+    needed="Send now: PCBWay restarts the build time when the EQ is answered",
+    text=MSG_EQ_MASK,
+    intro="No attachments. Checked on the board: the board sets 0 mask expansion (no per-pad overrides); every "
+          "other-net track and via is at least 0.20 mm from the nearest pad, so a 0.05 mm expansion exposes none; "
+          "vias are tented on both sides; pin gaps under 0.29 mm (PCBWay's 0.19 mm dam plus 2 x 0.05 mm) are "
+          "J3, U2, U4 0.15 mm, U9 0.20 mm, U8 0.25 mm.",
+    after="Nothing to change in the design files: PCBWay edits its own mask data."))

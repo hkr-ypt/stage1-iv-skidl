@@ -441,6 +441,7 @@ Likely engineering questions and the answers:
 | 6/6 mil not enough, 5/5 needed | Accept, if the price change is stated |
 | 6.10 mm holes milled, surcharge | Accept |
 | No fiducials / copper near the edge: add rails? | Yes, rails on the two long edges, removed before delivery; do not change the board |
+| Solder mask openings cannot be made 1:1; enlarge by 0.05 mm per side? (asked 2026-12-17) | **Yes** (message 9). Every other-net track and via is at least 0.20 mm from a pad, so none is exposed; vias stay tented; U8 and U9 lose their dams as U2, U4 and J3 already had; no pad trimming |
 | Centroid: one file for both sides / bottom-side convention | One file by choice; the Layer column says Top or Bottom. Origin at the board's lower-left corner (Gerber point X 69.25 / Y -95.00), Y up; bottom X not mirrored, viewed from the top; rotation as KiCad writes it; the Pad X/Y columns give pin 1 (the cathode of D7 and D9) |
 | Reference designators missing on the silkscreen | 37 fitted parts have no designator on the silkscreen (and H1-H3, TP3, TP5, TP6, which are not parts); all are on the assembly drawings, the last two pages of the notes PDF |
 | Drawing or ODB++ shows another value or part number than the BOM | The BOM governs (the ODB++ carries the schematic's values; the drawings show designators only) |
