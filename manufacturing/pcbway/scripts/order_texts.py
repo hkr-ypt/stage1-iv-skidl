@@ -460,3 +460,23 @@ MESSAGES.append(dict(
           "vias are tented on both sides; pin gaps under 0.29 mm (PCBWay's 0.19 mm dam plus 2 x 0.05 mm) are "
           "J3, U2, U4 0.15 mm, U9 0.20 mm, U8 0.25 mm.",
     after="Nothing to change in the design files: PCBWay edits its own mask data."))
+
+MSG_TORQUE = """Hello,
+
+thank you for confirming the board size and the sample photos.
+
+Good news about the torque tool. Please use it for J4-J7 instead of tightening by hand: collar on the top side, nut and lock nut on the bottom side, each tightened at 0.6 Nm or less (never more), no washers and no solder, as in section 4 of the PDF (revision 2).
+
+Thank you,
+<name>"""
+
+MESSAGES.append(dict(
+    n=10, when="After the factory's answer of 2026-12-17 (size 107.25 x 62.25 mm and sample photos confirmed; "
+              "a 0.6 Nm torque tool is available after all)",
+    title="Use the torque tool for the jacks",
+    purpose="Replace the hand-tightening fallback: J4-J7 nuts tightened with the torque tool at 0.6 Nm or less",
+    needed="Send now",
+    text=MSG_TORQUE,
+    intro="No attachments. Reply in the thread the factory used.",
+    after="On arrival, check the nuts as in the receipt document §1.3 and after the bake (W4); no need to tighten "
+          "them yourself unless one is loose."))

@@ -15,6 +15,7 @@ Where to send: PCBWay's online chat or **service@pcbway.com**, or the message th
 | 7 | After PCBWay's answer of 2026-12-15 (notes PDF revision 2 uploaded; BOM and cleaning being checked) | Make sure only the revision 2 PDF is used, confirm the order's assembly text was replaced, and get the open answers (cleaning, torque tool, jack nuts) with the updated quotation | Send now, as a reply to PCBWay's e-mail of 2026-12-15 |
 | 8 | After PCBWay's updated quotation of 2026-12-16 (Y1 = ECS-76.8-18-5PXEN-TR; TI parts from Mouser; jacks with nuts; cleaning as requested; no torque tool) | Accept the quotation (prices accepted as quoted: owner's decision), have the PCB size checked (107.25 x 62.25 mm, not the page default 100 x 100 mm) and remind of the sample photos | Send, then pay |
 | 9 | Engineering question of 2026-12-17 (order W1214178AS2Y3): solder mask openings cannot be made 1:1 | Accept PCBWay's 0.05 mm per side mask expansion on pads; keep vias tented; accept the lost dams on U2, U4, U8, U9, J3 without trimming pads | Send now: PCBWay restarts the build time when the EQ is answered |
+| 10 | After the factory's answer of 2026-12-17 (size 107.25 x 62.25 mm and sample photos confirmed; a 0.6 Nm torque tool is available after all) | Replace the hand-tightening fallback: J4-J7 nuts tightened with the torque tool at 0.6 Nm or less | Send now |
 
 ## 1. Before ordering: process questions
 
@@ -212,3 +213,20 @@ Thank you,
 ```
 
 Nothing to change in the design files: PCBWay edits its own mask data.
+
+## 10. Use the torque tool for the jacks
+
+No attachments. Reply in the thread the factory used.
+
+```
+Hello,
+
+thank you for confirming the board size and the sample photos.
+
+Good news about the torque tool. Please use it for J4-J7 instead of tightening by hand: collar on the top side, nut and lock nut on the bottom side, each tightened at 0.6 Nm or less (never more), no washers and no solder, as in section 4 of the PDF (revision 2).
+
+Thank you,
+<name>
+```
+
+On arrival, check the nuts as in the receipt document §1.3 and after the bake (W4); no need to tighten them yourself unless one is loose.

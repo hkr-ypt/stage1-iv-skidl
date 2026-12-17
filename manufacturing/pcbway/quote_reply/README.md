@@ -273,3 +273,5 @@ supersedes them.
 | 2026-12-16 | You | Message 8 (no attachments): quotation accepted (prices as quoted, your decision); PCB size to be checked (107.25 x 62.25 mm, not the page default 100 x 100 mm); sample photos of both sides. Then pay. Message 2 is no longer needed |
 | 2026-12-17 | PCBWay (EQ, Clara) | Order W1214178AS2Y3: "the soldermask opening cannot be fabricated 1:1"; proposes openings 0.05 mm larger than the pad on each side |
 | 2026-12-17 | You | Message 9 (no attachments): accepted; vias stay tented; no dam between the pins of U2, U4, U8, U9, J3 is OK, pads not trimmed |
+| 2026-12-17 | PCBWay (factory, separate thread) | Confirms the board size 107.25 x 62.25 mm from the Gerbers and sample photos of both sides before through-hole soldering; **the factory does have a torque tool settable to 0.6 Nm or less** |
+| 2026-12-17 | You | Message 10 (no attachments): use the torque tool for J4-J7 (0.6 Nm or less, nut and lock nut below, no washers, no solder) instead of hand-tightening |

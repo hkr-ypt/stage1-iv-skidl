@@ -303,7 +303,9 @@ buys only the parts it assembles; §16.) Message 1, or the reply to the
 quotation (message 6), asks which of the two PCBWay will do.
 
 **PCBWay's answer (2026-12-16): it will clean as requested (variant W) and,
-having no torque tool, tighten the jack nuts by hand only.**
+having no torque tool, tighten the jack nuts by hand only. Corrected by the
+factory on 2026-12-17: it does have a torque tool set to 0.6 N·m or less,
+and message 10 asks it to use it.**
 
 | PCBWay's answer to message 1, questions 1-3 | Effect | What you do on arrival |
 |---|---|---|
